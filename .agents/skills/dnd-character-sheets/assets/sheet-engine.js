@@ -126,7 +126,10 @@
   for(const key of [...cantrips,...prepared,...spellbook,...originCantrips,...(originMagic?.spell?[originMagic.spell]:[]),...(druid?['speak-with-animals']:[])])if(!spells[key])throw Error('Нет полного описания '+key+' в справочнике.');
   if(druid&&cantrips.length!==profile.cantrips+Number(magician))throw Error('Проверьте число заговоров друида и выбранный первобытный орден.');
   const spellmod=stats[profile.ability].mod;
-  const speed=Number(value(s.vitality?.speed)||30),equipment=inventory(source);
+  const standardSpeedSpecies=['Гном','Дварф','Дварф (Дворф)','Дворф','Халфлинг (Полурослик)','Халфлинг','Полурослик','Человек','Эльф'];
+  const woodElf=species==='Эльф'&&[f.subrace,f.elfLineageUI].includes('Лесной эльф');
+  const baseSpeed=woodElf?35:standardSpeedSpecies.includes(species)?30:Number(value(s.vitality?.speed)||30);
+  const speed=config.speedFeet??baseSpeed,equipment=inventory(source);
   const vitality={hpMax:profile.die+stats.con.mod+(level-1)*Math.max(1,Math.floor(profile.die/2)+1+stats.con.mod),hitDice:level+'d'+profile.die,hitDie:profile.die,temp:Number(value(s.vitality?.['hp-temp'])||0)};
    const weaponRows=attacks(source,stats,pb,config,level,profile.kind);
   const coinNames={cp:'мм',sp:'см',ep:'эм',gp:'зм',pp:'пм'};

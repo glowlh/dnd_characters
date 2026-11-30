@@ -1,4 +1,55 @@
 @charset "UTF-8";
+@media print {
+    #sheets {
+        position: relative;
+        isolation: isolate;
+    }
+    #sheets::before {
+        content: "";
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 32.5mm;
+        height: 32.5mm;
+        background: url("../assets/print-watermark.png") left bottom / contain no-repeat;
+        opacity: 0.06;
+        z-index: -1;
+        pointer-events: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    #sheets > .sheet { background: transparent; }
+}
+.character-print-header { display: none; }
+@media print {
+    #sheets .character-print-header {
+        display: block;
+        margin: 0 0 6pt;
+        text-align: right;
+        font: 8pt/1.2 Arial, sans-serif;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}
+/* Let long character sheets continue naturally across printed pages. */
+@media print {
+    #sheets.sheets { width: 100%; max-width: 190mm; }
+    #sheets > .sheet {
+        width: 100%;
+        max-width: 100%;
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+    #sheets > .sheet > :is(.masthead, header, footer) { display: none; }
+    #sheets .print-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #sheets .print-columns.columns-1 { grid-template-columns: minmax(0, 1fr); }
+    #sheets .sheet-column { min-width: 0; }
+    #sheets .panel { max-width: 100%; overflow-wrap: anywhere; }
+    #sheets .data-table { table-layout: fixed; max-width: 100%; }
+    #sheets .skills-table col:first-child { width: 10pt; }
+    #sheets .skills-table col:last-child { width: 24pt; }
+    #sheets .data-table :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
+}
 * {
     box-sizing: border-box
 }

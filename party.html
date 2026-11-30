@@ -216,7 +216,7 @@
 
       const scores = character.abilities.map(ability => `${ability.score} (${ability.mod})`);
       const values = [...scores, character.perception, character.hp, character.armorClass,
-        character.spellDc ?? '—', character.abilities[2].mod];
+        character.spellDc ?? '-', character.abilities[2].mod];
       for (const value of values) row.insertCell().textContent = value;
     }
 
@@ -224,7 +224,7 @@
       // D&D 2024 encounter XP budget for one level 1 character.
       const [low, moderate, high] = [50, 75, 100].map(xp => xp * party.length);
       document.getElementById('party-budget').textContent =
-        `Бюджет противников по D&D 2024 — ${low} XP для низкой сложности, ${moderate} XP для средней и ${high} XP для высокой.`;
+        `Бюджет противников по D&D 2024 - ${low} XP для низкой сложности, ${moderate} XP для средней и ${high} XP для высокой.`;
 
       const sum = select => party.reduce((total, character) => total + select(character), 0);
       // Compare effective HP against a +4 attack with four level 1 characters at 9 HP and AC 13.
@@ -247,8 +247,8 @@
       const averageArmor = format.format(sum(character => character.armorClass) / party.length);
       const bestPerception = Math.max(...party.map(character => character.perception));
       document.getElementById('party-profile').textContent =
-        `Наибольшие средние значения — ${extremes(Math.max)}, наименьшие — ${extremes(Math.min)}. ` +
-        `Запас группы — ${sum(character => character.hp)} хитов, средний КД — ${averageArmor}, максимальное пассивное Восприятие — ${bestPerception}.`;
+        `Наибольшие средние значения - ${extremes(Math.max)}, наименьшие - ${extremes(Math.min)}. ` +
+        `Запас группы - ${sum(character => character.hp)} хитов, средний КД - ${averageArmor}, максимальное пассивное Восприятие - ${bestPerception}.`;
     } else {
       document.getElementById('party-budget').textContent = 'В группе пока нет персонажей.';
     }

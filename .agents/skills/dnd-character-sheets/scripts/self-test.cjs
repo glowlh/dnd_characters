@@ -33,7 +33,7 @@ assert.equal(first.main[0].columns.length,2);
 assert.equal(first.main[0].columns[0].length,2,'слева только боевые показатели и навыки');
 assert.equal(first.main[0].columns[0][0].title,'Боевые показатели');
 assert.equal(first.main[0].columns[0][1].title,'Навыки · итоговые бонусы');
-assert(first.main[0].columns[1].some(b=>b.title==='Ченжлинг'),'особенности вида — во второй колонке');
+assert(first.main[0].columns[1].some(b=>b.title==='Ченжлинг'),'особенности вида - во второй колонке');
 assert(first.main[0].columns[1].some(b=>b.title==='Характер'));
 assert.deepEqual(first.main[1].columns[0].slice(0,2).map(block=>block.title),[
  'Заклинания · краткий список',
@@ -41,11 +41,11 @@ assert.deepEqual(first.main[1].columns[0].slice(0,2).map(block=>block.title),[
 ],'правила использования идут сразу после краткого списка');
 assert.equal(first.main[0].columns[0][1].rows[0].header,'Сила −1');
 assert.equal(first.main[0].columns[0][1].rows.filter(r=>r.header).length,6);
-assert(first.main[0].columns[0][1].paragraphs[0].startsWith('● — владение'));
+assert(first.main[0].columns[0][1].paragraphs[0].startsWith('● - владение'));
 assert.equal(first.main[0].columns[1][0].title,'Атаки');
 assert.equal(sections.find(b=>b.title==='Атаки').rows[0][3],'1d4+2');
 assert.equal(sections.find(b=>b.title==='Атаки').rows[0][4],'колющий');
-assert(sections.find(b=>b.title==='Владения и языки').paragraphs.join(' ').includes('простое оружие — владение есть'));
+assert(sections.find(b=>b.title==='Владения и языки').paragraphs.join(' ').includes('простое оружие - владение есть'));
 assert.deepEqual(first.main.map(p=>p.label.split(' · ')[0]),['Основной лист','Способности и заклинания','Снаряжение']);
 assert(!first.main[0].columns.flat().some(b=>b.title==='Бардовское вдохновение'),'классовая черта ушла на страницу способностей');
 assert(first.main[1].columns.flat().some(b=>b.title==='Бардовское вдохновение'));
@@ -57,7 +57,7 @@ assert(sections.find(b=>b.title==='Снаряжение').paragraphs.at(-1).star
 assert.equal(first.base.vitality.hitDie,8);
 // No short rest: hit dice never displayed; durations carry turn counts (1 turn = 6 seconds).
 assert(!sections.find(b=>b.title==='Боевые показатели').rows.flat().includes('Кости хитов'));
-assert(sections.find(b=>b.title==='Боевые показатели').rows.some(r=>r[0]==='Ячейки 1-го уровня'&&r[1]===2),'максимум ячеек — в боевых показателях');
+assert(sections.find(b=>b.title==='Боевые показатели').rows.some(r=>r[0]==='Ячейки 1-го уровня'&&r[1]===2),'максимум ячеек - в боевых показателях');
 assert(!sections.find(b=>b.title==='Использование заклинаний').paragraphs[0].includes('ячеек 1-го уровня {{'),'число ячеек не дублируется в использовании заклинаний');
 assert(!first.appendix.flatMap(p=>p.columns.flat()).find(b=>b.title==='Что изменяется').rows.flat().includes('Кости хитов'));
 const rest=sections.find(b=>b.title==='Боевые показатели').paragraphs[0];
@@ -83,7 +83,7 @@ assert.equal(E.withTurns('1 раунд'), '1 раунд (1 ход)');
 assert(!sections.find(b=>b.title==='Боевые показатели').rows.flat().includes('Бонус владения'));
 assert(!JSON.stringify(first.main[0]).includes('Сильные стороны'));
 assert(!first.main[0].columns.flat().some(b=>b.title==='Использование заклинаний'),'параметры магии не на первой странице');
-assert(first.main[1].columns.flat().filter(b=>b.title==='Использование заклинаний').length===1,'параметры магии — на странице способностей');
+assert(first.main[1].columns.flat().filter(b=>b.title==='Использование заклинаний').length===1,'параметры магии - на странице способностей');
 assert(sections.find(b=>b.title==='Компоненты заклинаний')===undefined);
 const changeling=sections.find(b=>b.title==='Ченжлинг');
 assert(changeling.paragraphs.join(' ').includes('Перевёртыш')&&!changeling.paragraphs.join(' ').includes('Инстинкты подменыша'));
@@ -95,7 +95,7 @@ assert(unchanged&&!/\d/.test(unchanged.paragraphs.join(' ')));
 assert(first.main[0].columns[0][0].summary===true&&first.main[0].columns[0][1].summary===true);
 assert(first.main[1].columns[0][0].summary===true&&first.main[1].columns.flat().find(b=>b.title==='Использование заклинаний').summary===true);
 assert(first.appendix[0].columns.flat().find(b=>b.title==='Что изменяется').summary===true);
-assert(!sections.find(b=>b.title==='Героизм').summary,'карточки заклинаний — не сводные');
+assert(!sections.find(b=>b.title==='Героизм').summary,'карточки заклинаний - не сводные');
 assert(!JSON.stringify([...first.main,...first.appendix].map(p=>[p.title,p.subtitle,p.label])).includes('JSON'),'на страницах нет текста про формат данных');
 assert(!first.main[2].subtitle);
 assert.equal(first.base.vitality.hpMax,10);assert.equal(first.next.vitality.hpMax,17);

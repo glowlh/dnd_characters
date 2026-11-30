@@ -14,6 +14,12 @@
  function textParagraph(value){const p=document.createElement('p');p.textContent=engine.normalize(value);return p;}
  function tableView(block){
   const fragment=instantiate('table-template',{}),table=fragment.querySelector('table');
+  if(block.rows.some(row=>row?.header)){
+   table.classList.add('skills-table');
+   const columns=document.createElement('colgroup');
+   for(let index=0;index<3;index++)columns.append(document.createElement('col'));
+   table.prepend(columns);
+  }
   if(block.header?.includes('Урон')&&block.header?.includes('Тип атаки'))table.classList.add('attacks-table');
   if(block.header?.length){const row=document.createElement('tr');for(const h of block.header){const th=document.createElement('th');th.textContent=engine.normalize(h);if(h==='Урон')th.className='damage-heading';row.append(th);}table.tHead.append(row);}else table.tHead.remove();
   const span=block.header?.length||Math.max(0,...block.rows.filter(Array.isArray).map(r=>r.length));
@@ -35,8 +41,12 @@
   if(block.rows?.length)body.append(tableView(block));
   return fragment;
  }
- function pageView(page,index,count){
+ function pageView(page,index,count,printIdentity){
   const fragment=instantiate('page-template',{...page,number:index+1,count}),abilitySlot=fragment.querySelector('[data-slot="abilities"]');
+  const printHeader=document.createElement('p');
+  printHeader.className='character-print-header';
+  printHeader.textContent=printIdentity;
+  fragment.querySelector('.sheet').prepend(printHeader);
   if(page.scores?.length)for(const ability of page.scores)abilitySlot.append(instantiate('ability-template',ability));else abilitySlot.remove();
   const columns=fragment.querySelector('[data-slot="columns"]');columns.classList.add('columns-'+page.columns.length);
   const wideBlocks=page.columns.flat().filter(block=>block.span===2);
@@ -59,9 +69,11 @@
   const views=await readCharacter();
   const mode=document.documentElement.dataset.mode,pages=mode==='advancement'?views.appendix:views.main;
   document.title=views.main[0].title+' · '+(mode==='advancement'?'2-й':'1-й')+' уровень';
-  const target=document.getElementById('sheets');target.replaceChildren(...pages.map((page,i)=>pageView(page,i,pages.length)));
+  const ancestryAndClass=views.main[0].subtitle.split(' · ').slice(0,2).join(' · ').replace(/ \d+-го уровня$/, '');
+  const printIdentity=document.title+' · '+ancestryAndClass;
+  const target=document.getElementById('sheets');target.replaceChildren(...pages.map((page,i)=>pageView(page,i,pages.length,printIdentity)));
   document.documentElement.dataset.ready='true';
-  globalThis.dndSheet={views,render:()=>target.replaceChildren(...pages.map((page,i)=>pageView(page,i,pages.length)))};
+  globalThis.dndSheet={views,render:()=>target.replaceChildren(...pages.map((page,i)=>pageView(page,i,pages.length,printIdentity)))};
  }
  start().catch(error=>{const target=document.getElementById('load-error');target.hidden=false;target.textContent='Лист не заполнен: '+error.message;document.documentElement.dataset.ready='error';});
 })();

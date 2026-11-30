@@ -14,7 +14,7 @@ function validateBindings(views){
  }
 }
 function packageSheets(input,configFile,output){
- const source=load(input),config=configFile?readJson(configFile):{};
+ const config=configFile?readJson(configFile):{},source=load(input,config.sourceDocumentIndex);
  if(config.main||config.appendix||config.meta)throw Error('Static sheet models are no longer accepted. Supply rules/choices with --config, not prefilled pages.');
  const spells={...readJson(path.join(assetDir,'spells.json')),...config.spells};
  const rules={...config,itemRules:{...readJson(path.join(assetDir,'items.json')),...config.itemRules}};

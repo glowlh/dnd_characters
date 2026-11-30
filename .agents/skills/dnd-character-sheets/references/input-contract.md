@@ -8,6 +8,8 @@
 
 ## Внутренний лист
 
+Если файл содержит несколько экспортов подряд, явно выбери нужный после сравнения данных и запиши индекс (с нуля) в `sourceDocumentIndex` в `rules.json`. Сборщик проверяет каждый объект и использует выбранный. Исходный файл сохраняй. Если между экспортами расходятся игровые выборы, уточни версию у пользователя.
+
 - `name.value`: имя. `info.charClass.value`, `charSubclass`, `level`, `background`, `race`, `size`, `playerName`, `alignment`, `experience`: личность и правила. Не восстанавливать имя игрока из имени файла без запроса.
 - `stats.<str|dex|con|int|wis|cha>.score`: значение, не модификатор. `proficiency`: PB.
 - `skills.<key> = {baseStat,name,isProf?}`: отсутствие/0 - нет владения, 1 - владение, 2 - компетентность. `isProf` здесь не boolean. Ключи с пробелами `sleight of hand`, `animal handling` сохраняются.

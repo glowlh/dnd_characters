@@ -1,0 +1,327 @@
+{
+  "tags": [],
+  "rooms": [],
+  "disabledBlocks": {
+    "info-left": [],
+    "info-right": [],
+    "subinfo-left": [],
+    "subinfo-right": [],
+    "notes-left": [],
+    "notes-right": [],
+    "_id": "3cb1b24483c4d00000000000"
+  },
+  "edition": "2024",
+  "sheetEdition": "2024",
+  "spells": {
+    "mode": "cards",
+    "prepared": [],
+    "book": [],
+    "granted": [],
+    "slotless": [],
+    "edition": "2024"
+  },
+  "linkAccess": "none",
+  "dndBratislavaBuilder": {
+    "schemaVersion": 1,
+    "builderVersion": "5.50",
+    "fields": {
+      "campaignSetting": "faerun",
+      "characterName": "Клэм",
+      "level": "1",
+      "background": "Стражник",
+      "speciesFilter": "phb",
+      "race": "Человек",
+      "speciesSize": "Средний",
+      "humanOriginFeat": "Дебошир",
+      "subrace": "",
+      "className": "Воин",
+      "subclass": "",
+      "classDecision0": "Перехват",
+      "weaponMastery0": "Цеп",
+      "weaponMastery1": "Двуручный меч",
+      "weaponMastery2": "Метательное копьё",
+      "advancedAbilities": true,
+      "abilityMethod": "best",
+      "str": "15",
+      "strRolled": "",
+      "dex": "13",
+      "dexRolled": "",
+      "con": "14",
+      "conRolled": "",
+      "int": "10",
+      "intRolled": "",
+      "wis": "12",
+      "wisRolled": "",
+      "cha": "8",
+      "chaRolled": "",
+      "backgroundBonusMode": "2+1",
+      "backgroundPlus2": "wis",
+      "backgroundPlus1": "str",
+      "speciesSkill0": "Запугивание",
+      "classSkill0": "Проницательность",
+      "classSkill1": "Акробатика",
+      "language0": "Орочий",
+      "language1": "Дварфийский",
+      "tool0": "Карты",
+      "equipmentMode": "package",
+      "equipmentPackageChoice": "Набор А",
+      "extraEquipment": "",
+      "characterHook": "На развилке спрашивает совета у ворона. Если ворона нет, высказывает его мнение сам.",
+      "characterReason": "Проиграл гусю семейный герб. Ищет свидетелей, чтобы доказать, что гусь жульничал.",
+      "characterPast": "Служил в городской страже, но ушёл после того, как отказался подписать ложный рапорт.",
+      "characterWeakness": "Соглашается на просьбу раньше, чем успевает понять, по силам ли она ему.\n\nЭффект: Если герой берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.",
+      "appearance": "Высокий крепко сложенный парень лет 25. Темно русые седеющие волосы небрежно обрезаны, чтобы не попадали в глаза и не путались в доспехах. На шее под подбородком старый ожог скрываемый льняным платком",
+      "preview": "{\n  \"tags\": [],\n  \"rooms\": [],\n  \"disabledBlocks\": {\n    \"info-left\": [],\n    \"info-right\": [],\n    \"subinfo-left\": [],\n    \"subinfo-right\": [],\n    \"notes-left\": [],\n    \"notes-right\": [],\n    \"_id\": \"a11169851226800000000000\"\n  },\n  \"edition\": \"2024\",\n  \"sheetEdition\": \"2024\",\n  \"spells\": {\n    \"mode\": \"cards\",\n    \"prepared\": [],\n    \"book\": [],\n    \"granted\": [],\n    \"slotless\": [],\n    \"edition\": \"2024\"\n  },\n  \"linkAccess\": \"none\",\n  \"dndBratislavaBuilder\": {\n    \"schemaVersion\": 1,\n    \"builderVersion\": \"5.50\",\n    \"fields\": {\n      \"campaignSetting\": \"faerun\",\n      \"characterName\": \"Клэм\",\n      \"level\": \"1\",\n      \"background\": \"Стражник\",\n      \"speciesFilter\": \"phb\",\n      \"race\": \"Человек\",\n      \"speciesSize\": \"Средний\",\n      \"humanOriginFeat\": \"Дебошир\",\n      \"subrace\": \"\",\n      \"className\": \"Воин\",\n      \"subclass\": \"\",\n      \"classDecision0\": \"Перехват\",\n      \"weaponMastery0\": \"Цеп\",\n      \"weaponMastery1\": \"Двуручный меч\",\n      \"weaponMastery2\": \"Метательное копьё\",\n      \"advancedAbilities\": true,\n      \"abilityMethod\": \"best\",\n      \"str\": \"15\",\n      \"strRolled\": \"\",\n      \"dex\": \"13\",\n      \"dexRolled\": \"\",\n      \"con\": \"14\",\n      \"conRolled\": \"\",\n      \"int\": \"10\",\n      \"intRolled\": \"\",\n      \"wis\": \"12\",\n      \"wisRolled\": \"\",\n      \"cha\": \"8\",\n      \"chaRolled\": \"\",\n      \"backgroundBonusMode\": \"2+1\",\n      \"backgroundPlus2\": \"wis\",\n      \"backgroundPlus1\": \"str\",\n      \"speciesSkill0\": \"Запугивание\",\n      \"classSkill0\": \"Проницательность\",\n      \"classSkill1\": \"Акробатика\",\n      \"language0\": \"Орочий\",\n      \"language1\": \"Дварфийский\",\n      \"tool0\": \"Карты\",\n      \"equipmentMode\": \"package\",\n      \"equipmentPackageChoice\": \"Набор А\",\n      \"extraEquipment\": \"\",\n      \"characterHook\": \"На развилке спрашивает совета у ворона. Если ворона нет, высказывает его мнение сам.\",\n      \"characterReason\": \"Проиграл гусю семейный герб. Ищет свидетелей, чтобы доказать, что гусь жульничал.\",\n      \"characterPast\": \"Служил в городской страже, но ушёл после того, как отказался подписать ложный рапорт.\",\n      \"characterWeakness\": \"Соглашается на просьбу раньше, чем успевает понять, по силам ли она ему.\\n\\nЭффект: Если герой берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.\",\n      \"appearance\": \"\",\n      \"preview\": \"\"\n    },\n    \"state\": {\n      \"abilityApplied\": true,\n      \"baseAbilities\": {\n        \"str\": 15,\n        \"dex\": 13,\n        \"con\": 14,\n        \"int\": 10,\n        \"wis\": 12,\n        \"cha\": 8\n      },\n      \"finalAbilities\": {\n        \"str\": 16,\n        \"dex\": 13,\n        \"con\": 14,\n        \"int\": 10,\n        \"wis\": 14,\n        \"cha\": 8\n      },\n      \"backgroundBonuses\": {\n        \"str\": 1,\n        \"dex\": 0,\n        \"con\": 0,\n        \"int\": 0,\n        \"wis\": 2,\n        \"cha\": 0\n      },\n      \"equipmentPackage\": \"Набор А\",\n      \"spellClass\": \"\",\n      \"spells\": {\n        \"cantrips\": [],\n        \"prepared\": [],\n        \"spellbook\": [],\n        \"bardDiscoveries\": []\n      },\n      \"originMagic\": {\n        \"background\": {\n          \"source\": \"\",\n          \"ability\": \"\",\n          \"cantrips\": [],\n          \"spell\": \"\"\n        },\n        \"human\": {\n          \"source\": \"\",\n          \"ability\": \"\",\n          \"cantrips\": [],\n          \"spell\": \"\"\n        }\n      },\n      \"levelFeats\": {\n        \"Воин\": {\n          \"4\": {\n            \"name\": \"\",\n            \"choices\": {}\n          },\n          \"6\": {\n            \"name\": \"\",\n            \"choices\": {}\n          },\n          \"8\": {\n            \"name\": \"\",\n            \"choices\": {}\n          },\n          \"12\": {\n            \"name\": \"\",\n            \"choices\": {}\n          },\n          \"14\": {\n            \"name\": \"\",\n            \"choices\": {}\n          },\n          \"16\": {\n            \"name\": \"\",\n            \"choices\": {}\n          }\n        }\n      },\n      \"wildShapeForms\": [],\n      \"customResources\": [],\n      \"customBonuses\": [],\n      \"customWeapons\": [],\n      \"subclassSelections\": {},\n      \"activeSubclassClass\": \"Воин\"\n    }\n  },\n  \"data\": \"{\\\"jsonType\\\":\\\"character\\\",\\\"template\\\":\\\"default\\\",\\\"name\\\":{\\\"value\\\":\\\"Клэм\\\"},\\\"info\\\":{\\\"charClass\\\":{\\\"name\\\":\\\"charClass\\\",\\\"value\\\":\\\"Воин\\\"},\\\"charSubclass\\\":{\\\"name\\\":\\\"charSubclass\\\",\\\"value\\\":\\\"\\\"},\\\"level\\\":{\\\"name\\\":\\\"level\\\",\\\"value\\\":1},\\\"background\\\":{\\\"name\\\":\\\"background\\\",\\\"value\\\":\\\"Стражник\\\"},\\\"playerName\\\":{\\\"name\\\":\\\"playerName\\\",\\\"value\\\":\\\"\\\"},\\\"race\\\":{\\\"name\\\":\\\"race\\\",\\\"value\\\":\\\"Человек\\\"},\\\"alignment\\\":{\\\"name\\\":\\\"alignment\\\",\\\"value\\\":\\\"\\\"},\\\"experience\\\":{\\\"name\\\":\\\"experience\\\",\\\"value\\\":\\\"\\\"},\\\"size\\\":{\\\"value\\\":\\\"medium\\\"}},\\\"subInfo\\\":{\\\"age\\\":{\\\"name\\\":\\\"age\\\",\\\"value\\\":\\\"\\\"},\\\"height\\\":{\\\"name\\\":\\\"height\\\",\\\"value\\\":\\\"\\\"},\\\"weight\\\":{\\\"name\\\":\\\"weight\\\",\\\"value\\\":\\\"\\\"},\\\"eyes\\\":{\\\"name\\\":\\\"eyes\\\",\\\"value\\\":\\\"\\\"},\\\"skin\\\":{\\\"name\\\":\\\"skin\\\",\\\"value\\\":\\\"\\\"},\\\"hair\\\":{\\\"name\\\":\\\"hair\\\",\\\"value\\\":\\\"\\\"}},\\\"spellsInfo\\\":{\\\"base\\\":{\\\"name\\\":\\\"base\\\",\\\"value\\\":\\\"\\\",\\\"code\\\":\\\"int\\\"},\\\"save\\\":{\\\"name\\\":\\\"save\\\",\\\"value\\\":\\\"\\\"},\\\"mod\\\":{\\\"name\\\":\\\"mod\\\",\\\"value\\\":\\\"\\\"},\\\"available\\\":{\\\"classes\\\":[]}},\\\"spells\\\":{},\\\"spellsPact\\\":{},\\\"bonuses\\\":[],\\\"proficiency\\\":2,\\\"stats\\\":{\\\"str\\\":{\\\"name\\\":\\\"str\\\",\\\"score\\\":16},\\\"dex\\\":{\\\"name\\\":\\\"dex\\\",\\\"score\\\":13},\\\"con\\\":{\\\"name\\\":\\\"con\\\",\\\"score\\\":14},\\\"int\\\":{\\\"name\\\":\\\"int\\\",\\\"score\\\":10},\\\"wis\\\":{\\\"name\\\":\\\"wis\\\",\\\"score\\\":14},\\\"cha\\\":{\\\"name\\\":\\\"cha\\\",\\\"score\\\":8}},\\\"saves\\\":{\\\"str\\\":{\\\"name\\\":\\\"str\\\",\\\"isProf\\\":true},\\\"dex\\\":{\\\"name\\\":\\\"dex\\\",\\\"isProf\\\":false},\\\"con\\\":{\\\"name\\\":\\\"con\\\",\\\"isProf\\\":true},\\\"int\\\":{\\\"name\\\":\\\"int\\\",\\\"isProf\\\":false},\\\"wis\\\":{\\\"name\\\":\\\"wis\\\",\\\"isProf\\\":false},\\\"cha\\\":{\\\"name\\\":\\\"cha\\\",\\\"isProf\\\":false}},\\\"skills\\\":{\\\"acrobatics\\\":{\\\"baseStat\\\":\\\"dex\\\",\\\"name\\\":\\\"acrobatics\\\",\\\"isProf\\\":1},\\\"investigation\\\":{\\\"baseStat\\\":\\\"int\\\",\\\"name\\\":\\\"investigation\\\"},\\\"athletics\\\":{\\\"baseStat\\\":\\\"str\\\",\\\"name\\\":\\\"athletics\\\",\\\"isProf\\\":1},\\\"perception\\\":{\\\"baseStat\\\":\\\"wis\\\",\\\"name\\\":\\\"perception\\\",\\\"isProf\\\":1},\\\"survival\\\":{\\\"baseStat\\\":\\\"wis\\\",\\\"name\\\":\\\"survival\\\"},\\\"performance\\\":{\\\"baseStat\\\":\\\"cha\\\",\\\"name\\\":\\\"performance\\\"},\\\"intimidation\\\":{\\\"baseStat\\\":\\\"cha\\\",\\\"name\\\":\\\"intimidation\\\",\\\"isProf\\\":1},\\\"history\\\":{\\\"baseStat\\\":\\\"int\\\",\\\"name\\\":\\\"history\\\"},\\\"sleight of hand\\\":{\\\"baseStat\\\":\\\"dex\\\",\\\"name\\\":\\\"sleight of hand\\\"},\\\"arcana\\\":{\\\"baseStat\\\":\\\"int\\\",\\\"name\\\":\\\"arcana\\\"},\\\"medicine\\\":{\\\"baseStat\\\":\\\"wis\\\",\\\"name\\\":\\\"medicine\\\"},\\\"deception\\\":{\\\"baseStat\\\":\\\"cha\\\",\\\"name\\\":\\\"deception\\\"},\\\"nature\\\":{\\\"baseStat\\\":\\\"int\\\",\\\"name\\\":\\\"nature\\\"},\\\"insight\\\":{\\\"baseStat\\\":\\\"wis\\\",\\\"name\\\":\\\"insight\\\",\\\"isProf\\\":1},\\\"religion\\\":{\\\"baseStat\\\":\\\"int\\\",\\\"name\\\":\\\"religion\\\"},\\\"stealth\\\":{\\\"baseStat\\\":\\\"dex\\\",\\\"name\\\":\\\"stealth\\\"},\\\"persuasion\\\":{\\\"baseStat\\\":\\\"cha\\\",\\\"name\\\":\\\"persuasion\\\"},\\\"animal handling\\\":{\\\"baseStat\\\":\\\"wis\\\",\\\"name\\\":\\\"animal handling\\\"}},\\\"vitality\\\":{\\\"hp-dice-current\\\":{\\\"value\\\":1},\\\"hp-dice-multi\\\":{},\\\"hp-max-con-bonus\\\":{\\\"value\\\":0},\\\"darkvision\\\":{\\\"value\\\":0},\\\"hp-current\\\":{\\\"value\\\":12},\\\"hp-temp\\\":{\\\"value\\\":0},\\\"isDying\\\":false,\\\"deathFails\\\":0,\\\"deathSuccesses\\\":0,\\\"hp-max\\\":{\\\"value\\\":12},\\\"speed\\\":{\\\"value\\\":\\\"30\\\"},\\\"initiative\\\":{\\\"value\\\":3},\\\"shield\\\":{\\\"value\\\":false},\\\"ac\\\":{\\\"value\\\":16},\\\"hit-die\\\":{\\\"value\\\":\\\"d10\\\"}},\\\"attunementsList\\\":[{\\\"id\\\":\\\"attunement-1796069133043-b390e7\\\",\\\"checked\\\":false,\\\"value\\\":\\\"\\\"}],\\\"weaponsList\\\":[{\\\"id\\\":\\\"weapon-1796069133043-547d54\\\",\\\"name\\\":{\\\"value\\\":\\\"Копьё\\\"},\\\"mod\\\":{\\\"value\\\":\\\"+5\\\"},\\\"dmg\\\":{\\\"value\\\":\\\"1к6+3\\\"},\\\"ability\\\":\\\"str\\\",\\\"isProf\\\":true,\\\"dmgType\\\":{\\\"value\\\":\\\"колющ.\\\"}},{\\\"id\\\":\\\"weapon-1796069133043-20bc36\\\",\\\"name\\\":{\\\"value\\\":\\\"Лёгкий арбалет\\\"},\\\"mod\\\":{\\\"value\\\":\\\"+3\\\"},\\\"dmg\\\":{\\\"value\\\":\\\"1к8+1\\\"},\\\"ability\\\":\\\"dex\\\",\\\"isProf\\\":true,\\\"dmgType\\\":{\\\"value\\\":\\\"колющ.\\\"}},{\\\"id\\\":\\\"weapon-1796069133044-b78515\\\",\\\"name\\\":{\\\"value\\\":\\\"Цеп\\\"},\\\"mod\\\":{\\\"value\\\":\\\"+5\\\"},\\\"dmg\\\":{\\\"value\\\":\\\"1к8+3\\\"},\\\"ability\\\":\\\"str\\\",\\\"isProf\\\":true,\\\"dmgType\\\":{\\\"value\\\":\\\"дробящ.\\\"}},{\\\"id\\\":\\\"weapon-1796069133044-d616dc\\\",\\\"name\\\":{\\\"value\\\":\\\"Двуручный меч\\\"},\\\"mod\\\":{\\\"value\\\":\\\"+5\\\"},\\\"dmg\\\":{\\\"value\\\":\\\"2к6+3\\\"},\\\"ability\\\":\\\"str\\\",\\\"isProf\\\":true,\\\"dmgType\\\":{\\\"value\\\":\\\"рубящ.\\\"}},{\\\"id\\\":\\\"weapon-1796069133044-8d613b\\\",\\\"name\\\":{\\\"value\\\":\\\"Метательное копьё\\\"},\\\"mod\\\":{\\\"value\\\":\\\"+5\\\"},\\\"dmg\\\":{\\\"value\\\":\\\"1к6+3\\\"},\\\"ability\\\":\\\"str\\\",\\\"isProf\\\":true,\\\"dmgType\\\":{\\\"value\\\":\\\"колющ.\\\"}}],\\\"text\\\":{\\\"prof\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-prof-1796069133044-36fb3b\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Инструменты:\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" Карты\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Языки:\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" Общий, Орочий, Дварфийский\\\"}]}]}},\\\"size\\\":9},\\\"equipment\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-equipment-1796069133043-326c93\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Кольчуга\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Двуручный меч\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Цеп\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"8 метательных копий\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Набор исследователя подземелий: Рюкзак, Калтропы, Ломик, 2 фляги масла, Рационы на 10 дней, Верёвка, Трутница, 10 факелов, Бурдюк\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Предыстория: Копьё, лёгкий арбалет, 20 болтов, игровой набор, фонарь с капюшоном, кандалы, колчан, дорожная одежда\\\"}]}]}},\\\"size\\\":9},\\\"features\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-features-1796069133041-d08d65\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":9,\\\"customLabel\\\":\\\"ДОПОЛНИТЕЛЬНЫЕ СПОСОБНОСТИ И УМЕНИЯ\\\"},\\\"attacks\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-attacks-1796069133044-d9cf32\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Мастерство Цеп: Ослабляющее.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"После попадания следующий бросок атаки этой цели до начала вашего следующего хода совершается с \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Помехой\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\".\\\"}]},{\\\"type\\\":\\\"paragraph\\\"},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Мастерство Двуручный меч: Секущее.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Если атака этим оружием промахнулась, цель всё равно получает урон, равный модификатору характеристики атаки. Тип урона остаётся таким же, как у оружия.\\\"}]},{\\\"type\\\":\\\"paragraph\\\"},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Мастерство Метательное копьё: Замедляющее.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"После попадания и нанесения урона Скорость цели можно уменьшить на 10 футов до начала вашего следующего хода.\\\"}]}]}},\\\"size\\\":9},\\\"traits\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-traits-1796069133041-3add38\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"resource\\\",\\\"attrs\\\":{\\\"id\\\":\\\"resource-1796069133040-be2c1c\\\",\\\"textName\\\":\\\"traits\\\"}},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Боевой стиль.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Выбранный стиль: Перехват. \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Реакцией\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" можешь уменьшить урон, который получает находящийся рядом союзник, если держишь щит или оружие.\\\"}]},{\\\"type\\\":\\\"paragraph\\\"},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Бонусным действием\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" тратишь одно использование и восстанавливаешь 1к10 + уровень Воина Хитов. Это твоя быстрая личная аптечка в бою.\\\"}]}]}},\\\"size\\\":9},\\\"personality\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-personality-1796069133044-2d7d6f\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":10},\\\"ideals\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-ideals-1796069133044-6d0f06\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":9},\\\"flaws\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-flaws-1796069133044-4620a7\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":10},\\\"bonds\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-bonds-1796069133044-12b543\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":9},\\\"allies\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-allies-1796069133041-2c4613\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Находчивый.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"После каждого \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Продолжительного отдыха\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" ты получаешь Героическое вдохновение. Это отдельный полезный ресурс, который помогает исправить неудачный бросок по правилам Героического вдохновения.\\\"}]},{\\\"type\\\":\\\"paragraph\\\"},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Умелый.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Выбери один навык. Ты получаешь владение этим навыком, поэтому добавляешь к связанным с ним проверкам свой \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Бонус владения\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\".\\\"}]},{\\\"type\\\":\\\"paragraph\\\"},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Гибкий.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Ты получаешь одну дополнительную Черту Происхождения. Она идёт сверх черты, которую уже даёт предыстория, поэтому у Человека на старте будет две Черты Происхождения.\\\"}]}]}},\\\"size\\\":9,\\\"customLabel\\\":\\\"СПОСОБНОСТИ РАСЫ\\\"},\\\"quests\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-quests-1796069133044-5ae91c\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Проиграл гусю семейный герб. Ищет свидетелей, чтобы доказать, что гусь жульничал.\\\"}]}]}},\\\"size\\\":9,\\\"customLabel\\\":\\\"Цели и квесты\\\"},\\\"items\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-items-1796069133041-b093dd\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":9,\\\"customLabel\\\":\\\"ДОПОЛНИТЕЛЬНЫЕ СПОСОБНОСТИ И УМЕНИЯ\\\"},\\\"feats\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-feats-1796069133042-1899bc\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Бдительный:\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Владение Инициативой.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"когда бросаешь Инициативу, добавь к броску свой \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Бонус владения\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\".\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Обмен Инициативой.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"сразу после броска Инициативы можешь обменяться итоговыми значениями Инициативы с одним согласным союзником в том же бою. Обмен невозможен, если ты или союзник Недееспособны.\\\"}]},{\\\"type\\\":\\\"paragraph\\\"},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Дебошир:\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Усиленный безоружный удар.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"при попадании Безоружным ударом можешь вместо обычного урона нанести 1к4 + модификатор Силы Дробящего урона.\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Переброс урона.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"если на кости урона Безоружного удара выпала 1, можешь перебросить эту кость и обязан использовать новый результат.\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Импровизированное оружие.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"получаешь владение импровизированным оружием.\\\"}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Толчок.\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"},{\\\"type\\\":\\\"italic\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\" \\\"},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"один раз за ход\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\", когда попадаешь Безоружным ударом частью действия Атака, можешь одновременно нанести урон и толкнуть цель от себя на 5 футов.\\\"}]}]}},\\\"size\\\":9},\\\"background\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-background-1796069133044-f6af71\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Служил в городской страже, но ушёл после того, как отказался подписать ложный рапорт.\\\"}]}]}},\\\"size\\\":9},\\\"appearance\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-appearance-1796069133044-8b4af1\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":10},\\\"notes-1\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-notes-1-1796069133044-399035\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Фишка\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"На развилке спрашивает совета у ворона. Если ворона нет, высказывает его мнение сам.\\\"}]}]}},\\\"size\\\":9},\\\"notes-2\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-notes-2-1796069133044-33ce22\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Слабость\\\",\\\"marks\\\":[{\\\"type\\\":\\\"bold\\\"}]}]},{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Соглашается на просьбу раньше, чем успевает понять, по силам ли она ему.\\\\n\\\\nЭффект: Если герой берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.\\\"}]}]}},\\\"size\\\":9},\\\"notes-3\\\":{\\\"value\\\":{\\\"id\\\":\\\"hover-toolbar-notes-3-1796069133044-9936f2\\\",\\\"data\\\":{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\"}]}},\\\"size\\\":9}},\\\"coins\\\":{\\\"cp\\\":{\\\"value\\\":0},\\\"sp\\\":{\\\"value\\\":0},\\\"ep\\\":{\\\"value\\\":0},\\\"gp\\\":{\\\"value\\\":16},\\\"pp\\\":{\\\"value\\\":0},\\\"total\\\":{\\\"value\\\":16}},\\\"resources\\\":{\\\"resource-1796069133040-be2c1c\\\":{\\\"id\\\":\\\"resource-1796069133040-be2c1c\\\",\\\"name\\\":\\\"Второе дыхание\\\",\\\"current\\\":2,\\\"resolvedMax\\\":2,\\\"location\\\":\\\"traits\\\",\\\"notes\\\":\\\"\\\",\\\"notesVisibility\\\":false,\\\"maxExpr\\\":\\\"2\\\",\\\"isLongRest\\\":true,\\\"icon\\\":\\\"long-rest\\\"}},\\\"bonusesSkills\\\":{},\\\"bonusesStats\\\":{},\\\"conditions\\\":[],\\\"wizardStep\\\":\\\"initial\\\",\\\"isDefault\\\":true,\\\"inspiration\\\":false,\\\"prof\\\":{\\\"armor-light\\\":{\\\"value\\\":true},\\\"armor-medium\\\":{\\\"value\\\":true},\\\"armor-heavy\\\":{\\\"value\\\":true},\\\"armor-label\\\":{\\\"value\\\":true},\\\"weapon-simple\\\":{\\\"value\\\":true},\\\"weapon-martial\\\":{\\\"value\\\":true}},\\\"weapons\\\":{},\\\"createdAt\\\":\\\"2026-11-30T20:05:33.044Z\\\"}\",\n  \"lastWriterSessionId\": \"1796069133044-937mattr0z\",\n  \"jsonType\": \"character\",\n  \"version\": \"2\"\n}"
+    },
+    "state": {
+      "abilityApplied": true,
+      "baseAbilities": {
+        "str": 15,
+        "dex": 13,
+        "con": 14,
+        "int": 10,
+        "wis": 12,
+        "cha": 8
+      },
+      "finalAbilities": {
+        "str": 16,
+        "dex": 13,
+        "con": 14,
+        "int": 10,
+        "wis": 14,
+        "cha": 8
+      },
+      "backgroundBonuses": {
+        "str": 1,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 2,
+        "cha": 0
+      },
+      "equipmentPackage": "Набор А",
+      "spellClass": "",
+      "spells": {
+        "cantrips": [],
+        "prepared": [],
+        "spellbook": [],
+        "bardDiscoveries": []
+      },
+      "originMagic": {
+        "background": {
+          "source": "",
+          "ability": "",
+          "cantrips": [],
+          "spell": ""
+        },
+        "human": {
+          "source": "",
+          "ability": "",
+          "cantrips": [],
+          "spell": ""
+        }
+      },
+      "levelFeats": {
+        "Воин": {
+          "4": {
+            "name": "",
+            "choices": {}
+          },
+          "6": {
+            "name": "",
+            "choices": {}
+          },
+          "8": {
+            "name": "",
+            "choices": {}
+          },
+          "12": {
+            "name": "",
+            "choices": {}
+          },
+          "14": {
+            "name": "",
+            "choices": {}
+          },
+          "16": {
+            "name": "",
+            "choices": {}
+          }
+        }
+      },
+      "wildShapeForms": [],
+      "customResources": [],
+      "customBonuses": [],
+      "customWeapons": [],
+      "subclassSelections": {},
+      "activeSubclassClass": "Воин"
+    }
+  },
+  "data": "{\"jsonType\":\"character\",\"template\":\"default\",\"name\":{\"value\":\"Клэм\"},\"info\":{\"charClass\":{\"name\":\"charClass\",\"value\":\"Воин\"},\"charSubclass\":{\"name\":\"charSubclass\",\"value\":\"\"},\"level\":{\"name\":\"level\",\"value\":1},\"background\":{\"name\":\"background\",\"value\":\"Стражник\"},\"playerName\":{\"name\":\"playerName\",\"value\":\"\"},\"race\":{\"name\":\"race\",\"value\":\"Человек\"},\"alignment\":{\"name\":\"alignment\",\"value\":\"\"},\"experience\":{\"name\":\"experience\",\"value\":\"\"},\"size\":{\"value\":\"medium\"}},\"subInfo\":{\"age\":{\"name\":\"age\",\"value\":\"\"},\"height\":{\"name\":\"height\",\"value\":\"\"},\"weight\":{\"name\":\"weight\",\"value\":\"\"},\"eyes\":{\"name\":\"eyes\",\"value\":\"\"},\"skin\":{\"name\":\"skin\",\"value\":\"\"},\"hair\":{\"name\":\"hair\",\"value\":\"\"}},\"spellsInfo\":{\"base\":{\"name\":\"base\",\"value\":\"\",\"code\":\"int\"},\"save\":{\"name\":\"save\",\"value\":\"\"},\"mod\":{\"name\":\"mod\",\"value\":\"\"},\"available\":{\"classes\":[]}},\"spells\":{},\"spellsPact\":{},\"bonuses\":[],\"proficiency\":2,\"stats\":{\"str\":{\"name\":\"str\",\"score\":16},\"dex\":{\"name\":\"dex\",\"score\":13},\"con\":{\"name\":\"con\",\"score\":14},\"int\":{\"name\":\"int\",\"score\":10},\"wis\":{\"name\":\"wis\",\"score\":14},\"cha\":{\"name\":\"cha\",\"score\":8}},\"saves\":{\"str\":{\"name\":\"str\",\"isProf\":true},\"dex\":{\"name\":\"dex\",\"isProf\":false},\"con\":{\"name\":\"con\",\"isProf\":true},\"int\":{\"name\":\"int\",\"isProf\":false},\"wis\":{\"name\":\"wis\",\"isProf\":false},\"cha\":{\"name\":\"cha\",\"isProf\":false}},\"skills\":{\"acrobatics\":{\"baseStat\":\"dex\",\"name\":\"acrobatics\",\"isProf\":1},\"investigation\":{\"baseStat\":\"int\",\"name\":\"investigation\"},\"athletics\":{\"baseStat\":\"str\",\"name\":\"athletics\",\"isProf\":1},\"perception\":{\"baseStat\":\"wis\",\"name\":\"perception\",\"isProf\":1},\"survival\":{\"baseStat\":\"wis\",\"name\":\"survival\"},\"performance\":{\"baseStat\":\"cha\",\"name\":\"performance\"},\"intimidation\":{\"baseStat\":\"cha\",\"name\":\"intimidation\",\"isProf\":1},\"history\":{\"baseStat\":\"int\",\"name\":\"history\"},\"sleight of hand\":{\"baseStat\":\"dex\",\"name\":\"sleight of hand\"},\"arcana\":{\"baseStat\":\"int\",\"name\":\"arcana\"},\"medicine\":{\"baseStat\":\"wis\",\"name\":\"medicine\"},\"deception\":{\"baseStat\":\"cha\",\"name\":\"deception\"},\"nature\":{\"baseStat\":\"int\",\"name\":\"nature\"},\"insight\":{\"baseStat\":\"wis\",\"name\":\"insight\",\"isProf\":1},\"religion\":{\"baseStat\":\"int\",\"name\":\"religion\"},\"stealth\":{\"baseStat\":\"dex\",\"name\":\"stealth\"},\"persuasion\":{\"baseStat\":\"cha\",\"name\":\"persuasion\"},\"animal handling\":{\"baseStat\":\"wis\",\"name\":\"animal handling\"}},\"vitality\":{\"hp-dice-current\":{\"value\":1},\"hp-dice-multi\":{},\"hp-max-con-bonus\":{\"value\":0},\"darkvision\":{\"value\":0},\"hp-current\":{\"value\":12},\"hp-temp\":{\"value\":0},\"isDying\":false,\"deathFails\":0,\"deathSuccesses\":0,\"hp-max\":{\"value\":12},\"speed\":{\"value\":\"30\"},\"initiative\":{\"value\":3},\"shield\":{\"value\":false},\"ac\":{\"value\":16},\"hit-die\":{\"value\":\"d10\"}},\"attunementsList\":[{\"id\":\"attunement-1796070685773-0d2eb1\",\"checked\":false,\"value\":\"\"}],\"weaponsList\":[{\"id\":\"weapon-1796070685773-bd5659\",\"name\":{\"value\":\"Копьё\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"1к6+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"колющ.\"}},{\"id\":\"weapon-1796070685773-b2dc9d\",\"name\":{\"value\":\"Лёгкий арбалет\"},\"mod\":{\"value\":\"+3\"},\"dmg\":{\"value\":\"1к8+1\"},\"ability\":\"dex\",\"isProf\":true,\"dmgType\":{\"value\":\"колющ.\"}},{\"id\":\"weapon-1796070685773-d346c3\",\"name\":{\"value\":\"Цеп\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"1к8+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"дробящ.\"}},{\"id\":\"weapon-1796070685773-af8267\",\"name\":{\"value\":\"Двуручный меч\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"2к6+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"рубящ.\"}},{\"id\":\"weapon-1796070685773-7b1b56\",\"name\":{\"value\":\"Метательное копьё\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"1к6+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"колющ.\"}}],\"text\":{\"prof\":{\"value\":{\"id\":\"hover-toolbar-prof-1796070685773-2718fa\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Инструменты:\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" Карты\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Языки:\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" Общий, Орочий, Дварфийский\"}]}]}},\"size\":9},\"equipment\":{\"value\":{\"id\":\"hover-toolbar-equipment-1796070685773-81380e\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Кольчуга\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Двуручный меч\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Цеп\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"8 метательных копий\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Набор исследователя подземелий: Рюкзак, Калтропы, Ломик, 2 фляги масла, Рационы на 10 дней, Верёвка, Трутница, 10 факелов, Бурдюк\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Предыстория: Копьё, лёгкий арбалет, 20 болтов, игровой набор, фонарь с капюшоном, кандалы, колчан, дорожная одежда\"}]}]}},\"size\":9},\"features\":{\"value\":{\"id\":\"hover-toolbar-features-1796070685772-cbe190\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9,\"customLabel\":\"ДОПОЛНИТЕЛЬНЫЕ СПОСОБНОСТИ И УМЕНИЯ\"},\"attacks\":{\"value\":{\"id\":\"hover-toolbar-attacks-1796070685773-83828f\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Мастерство Цеп: Ослабляющее.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"После попадания следующий бросок атаки этой цели до начала вашего следующего хода совершается с \"},{\"type\":\"text\",\"text\":\"Помехой\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\".\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Мастерство Двуручный меч: Секущее.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Если атака этим оружием промахнулась, цель всё равно получает урон, равный модификатору характеристики атаки. Тип урона остаётся таким же, как у оружия.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Мастерство Метательное копьё: Замедляющее.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"После попадания и нанесения урона Скорость цели можно уменьшить на 10 футов до начала вашего следующего хода.\"}]}]}},\"size\":9},\"traits\":{\"value\":{\"id\":\"hover-toolbar-traits-1796070685772-13a7e3\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"resource\",\"attrs\":{\"id\":\"resource-1796070685772-5d1662\",\"textName\":\"traits\"}},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Боевой стиль.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"Выбранный стиль: Перехват. \"},{\"type\":\"text\",\"text\":\"Реакцией\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" можешь уменьшить урон, который получает находящийся рядом союзник, если держишь щит или оружие.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Бонусным действием\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" тратишь одно использование и восстанавливаешь 1к10 + уровень Воина Хитов. Это твоя быстрая личная аптечка в бою.\"}]}]}},\"size\":9},\"personality\":{\"value\":{\"id\":\"hover-toolbar-personality-1796070685773-b649ab\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":10},\"ideals\":{\"value\":{\"id\":\"hover-toolbar-ideals-1796070685773-d4cf97\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9},\"flaws\":{\"value\":{\"id\":\"hover-toolbar-flaws-1796070685773-9f2c5d\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":10},\"bonds\":{\"value\":{\"id\":\"hover-toolbar-bonds-1796070685773-06bc3d\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9},\"allies\":{\"value\":{\"id\":\"hover-toolbar-allies-1796070685772-6bf0e1\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Находчивый.\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"После каждого \"},{\"type\":\"text\",\"text\":\"Продолжительного отдыха\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" ты получаешь Героическое вдохновение. Это отдельный полезный ресурс, который помогает исправить неудачный бросок по правилам Героического вдохновения.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Умелый.\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"Выбери один навык. Ты получаешь владение этим навыком, поэтому добавляешь к связанным с ним проверкам свой \"},{\"type\":\"text\",\"text\":\"Бонус владения\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\".\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Гибкий.\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"Ты получаешь одну дополнительную Черту Происхождения. Она идёт сверх черты, которую уже даёт предыстория, поэтому у Человека на старте будет две Черты Происхождения.\"}]}]}},\"size\":9,\"customLabel\":\"СПОСОБНОСТИ РАСЫ\"},\"quests\":{\"value\":{\"id\":\"hover-toolbar-quests-1796070685773-d8f928\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Проиграл гусю семейный герб. Ищет свидетелей, чтобы доказать, что гусь жульничал.\"}]}]}},\"size\":9,\"customLabel\":\"Цели и квесты\"},\"items\":{\"value\":{\"id\":\"hover-toolbar-items-1796070685772-896643\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9,\"customLabel\":\"ДОПОЛНИТЕЛЬНЫЕ СПОСОБНОСТИ И УМЕНИЯ\"},\"feats\":{\"value\":{\"id\":\"hover-toolbar-feats-1796070685772-b6bcc3\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Бдительный:\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Владение Инициативой.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"когда бросаешь Инициативу, добавь к броску свой \"},{\"type\":\"text\",\"text\":\"Бонус владения\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\".\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Обмен Инициативой.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"сразу после броска Инициативы можешь обменяться итоговыми значениями Инициативы с одним согласным союзником в том же бою. Обмен невозможен, если ты или союзник Недееспособны.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Дебошир:\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Усиленный безоружный удар.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"при попадании Безоружным ударом можешь вместо обычного урона нанести 1к4 + модификатор Силы Дробящего урона.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Переброс урона.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"если на кости урона Безоружного удара выпала 1, можешь перебросить эту кость и обязан использовать новый результат.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Импровизированное оружие.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"получаешь владение импровизированным оружием.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Толчок.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"один раз за ход\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\", когда попадаешь Безоружным ударом частью действия Атака, можешь одновременно нанести урон и толкнуть цель от себя на 5 футов.\"}]}]}},\"size\":9},\"background\":{\"value\":{\"id\":\"hover-toolbar-background-1796070685773-1b07e9\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Служил в городской страже, но ушёл после того, как отказался подписать ложный рапорт.\"}]}]}},\"size\":9},\"appearance\":{\"value\":{\"id\":\"hover-toolbar-appearance-1796070685773-81f87c\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Высокий крепко сложенный парень лет 25. Темно русые седеющие волосы небрежно обрезаны, чтобы не попадали в глаза и не путались в доспехах. На шее под подбородком старый ожог скрываемый льняным платком\"}]}]}},\"size\":10},\"notes-1\":{\"value\":{\"id\":\"hover-toolbar-notes-1-1796070685773-e02a01\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Фишка\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"На развилке спрашивает совета у ворона. Если ворона нет, высказывает его мнение сам.\"}]}]}},\"size\":9},\"notes-2\":{\"value\":{\"id\":\"hover-toolbar-notes-2-1796070685773-73f77b\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Слабость\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Соглашается на просьбу раньше, чем успевает понять, по силам ли она ему.\\n\\nЭффект: Если герой берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.\"}]}]}},\"size\":9},\"notes-3\":{\"value\":{\"id\":\"hover-toolbar-notes-3-1796070685773-c7ccc8\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9}},\"coins\":{\"cp\":{\"value\":0},\"sp\":{\"value\":0},\"ep\":{\"value\":0},\"gp\":{\"value\":16},\"pp\":{\"value\":0},\"total\":{\"value\":16}},\"resources\":{\"resource-1796070685772-5d1662\":{\"id\":\"resource-1796070685772-5d1662\",\"name\":\"Второе дыхание\",\"current\":2,\"resolvedMax\":2,\"location\":\"traits\",\"notes\":\"\",\"notesVisibility\":false,\"maxExpr\":\"2\",\"isLongRest\":true,\"icon\":\"long-rest\"}},\"bonusesSkills\":{},\"bonusesStats\":{},\"conditions\":[],\"wizardStep\":\"initial\",\"isDefault\":true,\"inspiration\":false,\"prof\":{\"armor-light\":{\"value\":true},\"armor-medium\":{\"value\":true},\"armor-heavy\":{\"value\":true},\"armor-label\":{\"value\":true},\"weapon-simple\":{\"value\":true},\"weapon-martial\":{\"value\":true}},\"weapons\":{},\"createdAt\":\"2026-11-30T20:31:25.773Z\"}",
+  "lastWriterSessionId": "1796070685773-t6wrkjuy90",
+  "jsonType": "character",
+  "version": "2"
+}{
+  "tags": [],
+  "rooms": [],
+  "disabledBlocks": {
+    "info-left": [],
+    "info-right": [],
+    "subinfo-left": [],
+    "subinfo-right": [],
+    "notes-left": [],
+    "notes-right": [],
+    "_id": "8091b937b221880000000000"
+  },
+  "edition": "2024",
+  "sheetEdition": "2024",
+  "spells": {
+    "mode": "cards",
+    "prepared": [],
+    "book": [],
+    "granted": [],
+    "slotless": [],
+    "edition": "2024"
+  },
+  "linkAccess": "none",
+  "dndBratislavaBuilder": {
+    "schemaVersion": 1,
+    "builderVersion": "5.50",
+    "fields": {
+      "campaignSetting": "faerun",
+      "characterName": "Клэм",
+      "level": "1",
+      "background": "Стражник",
+      "speciesFilter": "phb",
+      "race": "Человек",
+      "speciesSize": "Средний",
+      "humanOriginFeat": "Дебошир",
+      "subrace": "",
+      "className": "Воин",
+      "subclass": "",
+      "classDecision0": "Перехват",
+      "weaponMastery0": "Цеп",
+      "weaponMastery1": "Двуручный меч",
+      "weaponMastery2": "Метательное копьё",
+      "advancedAbilities": true,
+      "abilityMethod": "best",
+      "str": "15",
+      "strRolled": "",
+      "dex": "13",
+      "dexRolled": "",
+      "con": "14",
+      "conRolled": "",
+      "int": "10",
+      "intRolled": "",
+      "wis": "12",
+      "wisRolled": "",
+      "cha": "8",
+      "chaRolled": "",
+      "backgroundBonusMode": "2+1",
+      "backgroundPlus2": "wis",
+      "backgroundPlus1": "str",
+      "speciesSkill0": "Запугивание",
+      "classSkill0": "Проницательность",
+      "classSkill1": "Акробатика",
+      "language0": "Орочий",
+      "language1": "Дварфийский",
+      "tool0": "Карты",
+      "equipmentMode": "package",
+      "equipmentPackageChoice": "Набор А",
+      "extraEquipment": "",
+      "characterHook": "На развилке спрашивает совета у ворона. Если ворона нет, высказывает его мнение сам.",
+      "characterReason": "Проиграл гусю семейный герб. Ищет свидетелей, чтобы доказать, что гусь жульничал.",
+      "characterPast": "Служил в городской страже, но ушёл после того, как отказался подписать ложный рапорт.",
+      "characterWeakness": "Соглашается на просьбу раньше, чем успевает понять, по силам ли она ему.\n\nЭффект: Если герой берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.",
+      "appearance": "",
+      "preview": ""
+    },
+    "state": {
+      "abilityApplied": true,
+      "baseAbilities": {
+        "str": 15,
+        "dex": 13,
+        "con": 14,
+        "int": 10,
+        "wis": 12,
+        "cha": 8
+      },
+      "finalAbilities": {
+        "str": 16,
+        "dex": 13,
+        "con": 14,
+        "int": 10,
+        "wis": 14,
+        "cha": 8
+      },
+      "backgroundBonuses": {
+        "str": 1,
+        "dex": 0,
+        "con": 0,
+        "int": 0,
+        "wis": 2,
+        "cha": 0
+      },
+      "equipmentPackage": "Набор А",
+      "spellClass": "",
+      "spells": {
+        "cantrips": [],
+        "prepared": [],
+        "spellbook": [],
+        "bardDiscoveries": []
+      },
+      "originMagic": {
+        "background": {
+          "source": "",
+          "ability": "",
+          "cantrips": [],
+          "spell": ""
+        },
+        "human": {
+          "source": "",
+          "ability": "",
+          "cantrips": [],
+          "spell": ""
+        }
+      },
+      "levelFeats": {
+        "Воин": {
+          "4": {
+            "name": "",
+            "choices": {}
+          },
+          "6": {
+            "name": "",
+            "choices": {}
+          },
+          "8": {
+            "name": "",
+            "choices": {}
+          },
+          "12": {
+            "name": "",
+            "choices": {}
+          },
+          "14": {
+            "name": "",
+            "choices": {}
+          },
+          "16": {
+            "name": "",
+            "choices": {}
+          }
+        }
+      },
+      "wildShapeForms": [],
+      "customResources": [],
+      "customBonuses": [],
+      "customWeapons": [],
+      "subclassSelections": {},
+      "activeSubclassClass": "Воин"
+    }
+  },
+  "data": "{\"jsonType\":\"character\",\"template\":\"default\",\"name\":{\"value\":\"Клэм\"},\"info\":{\"charClass\":{\"name\":\"charClass\",\"value\":\"Воин\"},\"charSubclass\":{\"name\":\"charSubclass\",\"value\":\"\"},\"level\":{\"name\":\"level\",\"value\":1},\"background\":{\"name\":\"background\",\"value\":\"Стражник\"},\"playerName\":{\"name\":\"playerName\",\"value\":\"\"},\"race\":{\"name\":\"race\",\"value\":\"Человек\"},\"alignment\":{\"name\":\"alignment\",\"value\":\"\"},\"experience\":{\"name\":\"experience\",\"value\":\"\"},\"size\":{\"value\":\"medium\"}},\"subInfo\":{\"age\":{\"name\":\"age\",\"value\":\"\"},\"height\":{\"name\":\"height\",\"value\":\"\"},\"weight\":{\"name\":\"weight\",\"value\":\"\"},\"eyes\":{\"name\":\"eyes\",\"value\":\"\"},\"skin\":{\"name\":\"skin\",\"value\":\"\"},\"hair\":{\"name\":\"hair\",\"value\":\"\"}},\"spellsInfo\":{\"base\":{\"name\":\"base\",\"value\":\"\",\"code\":\"int\"},\"save\":{\"name\":\"save\",\"value\":\"\"},\"mod\":{\"name\":\"mod\",\"value\":\"\"},\"available\":{\"classes\":[]}},\"spells\":{},\"spellsPact\":{},\"bonuses\":[],\"proficiency\":2,\"stats\":{\"str\":{\"name\":\"str\",\"score\":16},\"dex\":{\"name\":\"dex\",\"score\":13},\"con\":{\"name\":\"con\",\"score\":14},\"int\":{\"name\":\"int\",\"score\":10},\"wis\":{\"name\":\"wis\",\"score\":14},\"cha\":{\"name\":\"cha\",\"score\":8}},\"saves\":{\"str\":{\"name\":\"str\",\"isProf\":true},\"dex\":{\"name\":\"dex\",\"isProf\":false},\"con\":{\"name\":\"con\",\"isProf\":true},\"int\":{\"name\":\"int\",\"isProf\":false},\"wis\":{\"name\":\"wis\",\"isProf\":false},\"cha\":{\"name\":\"cha\",\"isProf\":false}},\"skills\":{\"acrobatics\":{\"baseStat\":\"dex\",\"name\":\"acrobatics\",\"isProf\":1},\"investigation\":{\"baseStat\":\"int\",\"name\":\"investigation\"},\"athletics\":{\"baseStat\":\"str\",\"name\":\"athletics\",\"isProf\":1},\"perception\":{\"baseStat\":\"wis\",\"name\":\"perception\",\"isProf\":1},\"survival\":{\"baseStat\":\"wis\",\"name\":\"survival\"},\"performance\":{\"baseStat\":\"cha\",\"name\":\"performance\"},\"intimidation\":{\"baseStat\":\"cha\",\"name\":\"intimidation\",\"isProf\":1},\"history\":{\"baseStat\":\"int\",\"name\":\"history\"},\"sleight of hand\":{\"baseStat\":\"dex\",\"name\":\"sleight of hand\"},\"arcana\":{\"baseStat\":\"int\",\"name\":\"arcana\"},\"medicine\":{\"baseStat\":\"wis\",\"name\":\"medicine\"},\"deception\":{\"baseStat\":\"cha\",\"name\":\"deception\"},\"nature\":{\"baseStat\":\"int\",\"name\":\"nature\"},\"insight\":{\"baseStat\":\"wis\",\"name\":\"insight\",\"isProf\":1},\"religion\":{\"baseStat\":\"int\",\"name\":\"religion\"},\"stealth\":{\"baseStat\":\"dex\",\"name\":\"stealth\"},\"persuasion\":{\"baseStat\":\"cha\",\"name\":\"persuasion\"},\"animal handling\":{\"baseStat\":\"wis\",\"name\":\"animal handling\"}},\"vitality\":{\"hp-dice-current\":{\"value\":1},\"hp-dice-multi\":{},\"hp-max-con-bonus\":{\"value\":0},\"darkvision\":{\"value\":0},\"hp-current\":{\"value\":12},\"hp-temp\":{\"value\":0},\"isDying\":false,\"deathFails\":0,\"deathSuccesses\":0,\"hp-max\":{\"value\":12},\"speed\":{\"value\":\"30\"},\"initiative\":{\"value\":3},\"shield\":{\"value\":false},\"ac\":{\"value\":16},\"hit-die\":{\"value\":\"d10\"}},\"attunementsList\":[{\"id\":\"attunement-1795894659821-056ce9\",\"checked\":false,\"value\":\"\"}],\"weaponsList\":[{\"id\":\"weapon-1795894659821-0f4f3f\",\"name\":{\"value\":\"Копьё\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"1к6+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"колющ.\"}},{\"id\":\"weapon-1795894659821-2fb8d6\",\"name\":{\"value\":\"Лёгкий арбалет\"},\"mod\":{\"value\":\"+3\"},\"dmg\":{\"value\":\"1к8+1\"},\"ability\":\"dex\",\"isProf\":true,\"dmgType\":{\"value\":\"колющ.\"}},{\"id\":\"weapon-1795894659821-b097a3\",\"name\":{\"value\":\"Цеп\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"1к8+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"дробящ.\"}},{\"id\":\"weapon-1795894659821-7a3cea\",\"name\":{\"value\":\"Двуручный меч\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"2к6+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"рубящ.\"}},{\"id\":\"weapon-1795894659821-e3d2ab\",\"name\":{\"value\":\"Метательное копьё\"},\"mod\":{\"value\":\"+5\"},\"dmg\":{\"value\":\"1к6+3\"},\"ability\":\"str\",\"isProf\":true,\"dmgType\":{\"value\":\"колющ.\"}}],\"text\":{\"prof\":{\"value\":{\"id\":\"hover-toolbar-prof-1795894659821-258e54\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Инструменты:\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" Карты\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Языки:\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" Общий, Орочий, Дварфийский\"}]}]}},\"size\":9},\"equipment\":{\"value\":{\"id\":\"hover-toolbar-equipment-1795894659821-1fa793\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Кольчуга\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Двуручный меч\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Цеп\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"8 метательных копий\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Набор исследователя подземелий: Рюкзак, Калтропы, Ломик, 2 фляги масла, Рационы на 10 дней, Верёвка, Трутница, 10 факелов, Бурдюк\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Предыстория: Копьё, лёгкий арбалет, 20 болтов, игровой набор, фонарь с капюшоном, кандалы, колчан, дорожная одежда\"}]}]}},\"size\":9},\"features\":{\"value\":{\"id\":\"hover-toolbar-features-1795894659818-04b74c\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9,\"customLabel\":\"ДОПОЛНИТЕЛЬНЫЕ СПОСОБНОСТИ И УМЕНИЯ\"},\"attacks\":{\"value\":{\"id\":\"hover-toolbar-attacks-1795894659822-168154\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Мастерство Цеп: Ослабляющее.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"После попадания следующий бросок атаки этой цели до начала вашего следующего хода совершается с \"},{\"type\":\"text\",\"text\":\"Помехой\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\".\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Мастерство Двуручный меч: Секущее.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Если атака этим оружием промахнулась, цель всё равно получает урон, равный модификатору характеристики атаки. Тип урона остаётся таким же, как у оружия.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Мастерство Метательное копьё: Замедляющее.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"После попадания и нанесения урона Скорость цели можно уменьшить на 10 футов до начала вашего следующего хода.\"}]}]}},\"size\":9},\"traits\":{\"value\":{\"id\":\"hover-toolbar-traits-1795894659818-ab5d10\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"resource\",\"attrs\":{\"id\":\"resource-1795894659816-543238\",\"textName\":\"traits\"}},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Боевой стиль.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"Выбранный стиль: Перехват. \"},{\"type\":\"text\",\"text\":\"Реакцией\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" можешь уменьшить урон, который получает находящийся рядом союзник, если держишь щит или оружие.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Бонусным действием\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" тратишь одно использование и восстанавливаешь 1к10 + уровень Воина Хитов. Это твоя быстрая личная аптечка в бою.\"}]}]}},\"size\":9},\"personality\":{\"value\":{\"id\":\"hover-toolbar-personality-1795894659822-8e3f8f\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":10},\"ideals\":{\"value\":{\"id\":\"hover-toolbar-ideals-1795894659822-f7ccea\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9},\"flaws\":{\"value\":{\"id\":\"hover-toolbar-flaws-1795894659822-dbfe13\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":10},\"bonds\":{\"value\":{\"id\":\"hover-toolbar-bonds-1795894659822-7082f6\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9},\"allies\":{\"value\":{\"id\":\"hover-toolbar-allies-1795894659819-6fce47\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Находчивый.\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"После каждого \"},{\"type\":\"text\",\"text\":\"Продолжительного отдыха\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" ты получаешь Героическое вдохновение. Это отдельный полезный ресурс, который помогает исправить неудачный бросок по правилам Героического вдохновения.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Умелый.\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"Выбери один навык. Ты получаешь владение этим навыком, поэтому добавляешь к связанным с ним проверкам свой \"},{\"type\":\"text\",\"text\":\"Бонус владения\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\".\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Гибкий.\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"Ты получаешь одну дополнительную Черту Происхождения. Она идёт сверх черты, которую уже даёт предыстория, поэтому у Человека на старте будет две Черты Происхождения.\"}]}]}},\"size\":9,\"customLabel\":\"СПОСОБНОСТИ РАСЫ\"},\"quests\":{\"value\":{\"id\":\"hover-toolbar-quests-1795894659822-25cf3f\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Проиграл гусю семейный герб. Ищет свидетелей, чтобы доказать, что гусь жульничал.\"}]}]}},\"size\":9,\"customLabel\":\"Цели и квесты\"},\"items\":{\"value\":{\"id\":\"hover-toolbar-items-1795894659818-e0a237\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9,\"customLabel\":\"ДОПОЛНИТЕЛЬНЫЕ СПОСОБНОСТИ И УМЕНИЯ\"},\"feats\":{\"value\":{\"id\":\"hover-toolbar-feats-1795894659820-a84c08\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Бдительный:\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Владение Инициативой.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"когда бросаешь Инициативу, добавь к броску свой \"},{\"type\":\"text\",\"text\":\"Бонус владения\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\".\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Обмен Инициативой.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"сразу после броска Инициативы можешь обменяться итоговыми значениями Инициативы с одним согласным союзником в том же бою. Обмен невозможен, если ты или союзник Недееспособны.\"}]},{\"type\":\"paragraph\"},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Дебошир:\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Усиленный безоружный удар.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"при попадании Безоружным ударом можешь вместо обычного урона нанести 1к4 + модификатор Силы Дробящего урона.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Переброс урона.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"если на кости урона Безоружного удара выпала 1, можешь перебросить эту кость и обязан использовать новый результат.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Импровизированное оружие.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"получаешь владение импровизированным оружием.\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Толчок.\",\"marks\":[{\"type\":\"bold\"},{\"type\":\"italic\"}]},{\"type\":\"text\",\"text\":\" \"},{\"type\":\"text\",\"text\":\"один раз за ход\",\"marks\":[{\"type\":\"bold\"}]},{\"type\":\"text\",\"text\":\", когда попадаешь Безоружным ударом частью действия Атака, можешь одновременно нанести урон и толкнуть цель от себя на 5 футов.\"}]}]}},\"size\":9},\"background\":{\"value\":{\"id\":\"hover-toolbar-background-1795894659822-e263c6\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Служил в городской страже, но ушёл после того, как отказался подписать ложный рапорт.\"}]}]}},\"size\":9},\"appearance\":{\"value\":{\"id\":\"hover-toolbar-appearance-1795894659822-c2aee3\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":10},\"notes-1\":{\"value\":{\"id\":\"hover-toolbar-notes-1-1795894659822-3cefea\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Фишка\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"На развилке спрашивает совета у ворона. Если ворона нет, высказывает его мнение сам.\"}]}]}},\"size\":9},\"notes-2\":{\"value\":{\"id\":\"hover-toolbar-notes-2-1795894659822-398bef\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Слабость\",\"marks\":[{\"type\":\"bold\"}]}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Соглашается на просьбу раньше, чем успевает понять, по силам ли она ему.\\n\\nЭффект: Если герой берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.\"}]}]}},\"size\":9},\"notes-3\":{\"value\":{\"id\":\"hover-toolbar-notes-3-1795894659822-27a904\",\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\"}]}},\"size\":9}},\"coins\":{\"cp\":{\"value\":0},\"sp\":{\"value\":0},\"ep\":{\"value\":0},\"gp\":{\"value\":16},\"pp\":{\"value\":0},\"total\":{\"value\":16}},\"resources\":{\"resource-1795894659816-543238\":{\"id\":\"resource-1795894659816-543238\",\"name\":\"Второе дыхание\",\"current\":2,\"resolvedMax\":2,\"location\":\"traits\",\"notes\":\"\",\"notesVisibility\":false,\"maxExpr\":\"2\",\"isLongRest\":true,\"icon\":\"long-rest\"}},\"bonusesSkills\":{},\"bonusesStats\":{},\"conditions\":[],\"wizardStep\":\"initial\",\"isDefault\":true,\"inspiration\":false,\"prof\":{\"armor-light\":{\"value\":true},\"armor-medium\":{\"value\":true},\"armor-heavy\":{\"value\":true},\"armor-label\":{\"value\":true},\"weapon-simple\":{\"value\":true},\"weapon-martial\":{\"value\":true}},\"weapons\":{},\"createdAt\":\"2026-11-28T19:37:39.822Z\"}",
+  "lastWriterSessionId": "1795894659823-90o403efhw",
+  "jsonType": "character",
+  "version": "2"
+}

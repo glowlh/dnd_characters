@@ -10,6 +10,7 @@ const files = [
   'assets/fonts/CormorantSC-SemiBold.ttf',
   'assets/print-watermark.png',
   'assets/aelt-profile.png', 'assets/naestriel-profile.png', 'assets/nettlin-profile.png', 'assets/vega-profile.png',
+  'assets/clem-profile.png',
   'character-sheets/styles.css', 'character-sheets/sheet-engine.js',
   'character-sheets/sheet-ui.js', 'character-sheets/theme.js',
 ];

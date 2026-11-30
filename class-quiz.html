@@ -7,56 +7,8 @@
   <link rel="icon" href="assets/favicon.ico">
   <script src="character-sheets/theme.js"></script>
   <link rel="stylesheet" href="character-sheets/styles.css">
-  <style>
-    :root {
-      color-scheme: light;
-      --page: #f6f2eb;
-      --card: #fffdf8;
-      --ink: #29231e;
-      --muted: #675b51;
-      --line: #d9ccbd;
-      --accent: #4d4a44;
-      --selected: #efede8;
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --page: #211c19;
-      --card: #292825;
-      --ink: #f2e9de;
-      --muted: #c7b8a9;
-      --line: #66615a;
-      --accent: #ddd8ce;
-      --selected: #393733;
-    }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
-    main { max-width: 42rem; margin: auto; padding: 0.5rem 1rem clamp(1.5rem, 6vw, 4rem); }
-    a { color: var(--accent); }
-    .eyebrow { margin-bottom: 0.75rem; color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-    h1, h2 { margin: 0; line-height: 1.15; }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; }
-    header p, #step { color: var(--muted); }
-    header p { font-size: 1.125rem; line-height: 1.5; }
-    .quiz-card { background: var(--card); border: 1px solid var(--line); border-radius: 0.9rem; padding: clamp(1rem, 5vw, 2rem); }
-    #step { display: block; font-size: 0.875rem; font-weight: 650; }
-    progress { display: block; width: 100%; height: 0.55rem; margin: 0.5rem 0 1.5rem; accent-color: var(--accent); }
-    #options { display: grid; gap: 0.65rem; margin-top: 1.25rem; }
-    .option { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.55rem; cursor: pointer; }
-    .option:hover, .option:has(:checked) { border-color: var(--accent); background: var(--selected); }
-    .option input { flex: none; margin: 0; accent-color: var(--accent); }
-    .actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1.4rem; }
-    .actions button { min-height: 44px; padding: 0.5rem 0.9rem; border: 1px solid var(--line); border-radius: 0.5rem; background: transparent; color: var(--ink); font: inherit; font-weight: 650; }
-    .actions button:enabled { cursor: pointer; }
-    .actions button:disabled { opacity: 0.5; }
-    .actions .primary { margin-inline-start: auto; border-color: transparent; background: #832e24; color: #fff; }
-    .actions .primary:enabled:hover { background: #582017; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .matches { padding: 0; list-style: none; }
-    .matches li { border-top: 1px solid var(--line); padding: 1rem 0; }
-    .matches h3 { margin: 0; }
-    .matches p { margin: 0.35rem 0 0.55rem; }
-  </style>
 </head>
-<body>
+<body class="class-quiz">
   <main>
     <header>
       <div class="eyebrow">D&amp;D 5e · Книга игрока 2014</div>

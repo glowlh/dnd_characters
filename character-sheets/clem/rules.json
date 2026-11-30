@@ -1,0 +1,21 @@
+{
+  "rulesEdition": "2024",
+  "sourceDocumentIndex": 0,
+  "weaknessEffectStart": "Эффект:",
+  "weaknessEffect": "Если Клэм берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.",
+  "sources": [
+    "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Fighter",
+    "https://www.dndbeyond.com/sources/dnd/br-2024/character-origins#Human",
+    "https://www.dndbeyond.com/sources/dnd/br-2024/equipment",
+    "https://roll20.net/compendium/dnd5e/Feats%3AInterception?expansion=32231",
+    "https://roll20.net/compendium/dnd5e/Feats%3ATavern%20Brawler?expansion=32231",
+    "https://roll20.net/compendium/dnd5e/Backgrounds%3AGuard?expansion=32231"
+  ],
+  "notes": [
+    "Исходный файл содержит два JSON-экспорта подряд. Выбран первый (sourceDocumentIndex 0), поскольку в нём заполнена внешность. Игровые выборы и характеристики двух экспортов совпадают. Исходный файл сохранён.",
+    "Стартовые деньги 16 зм: набор А воина 4 зм и набор А стражника 12 зм.",
+    "Основной лист содержит способности 1-го уровня. На 2-м уровне добавлены Всплеск действий и Тактический разум. Фиксированный прирост хитов 8, итог 20.",
+    "По правилу кампании восстановление описано только после долгого отдыха. В PHB 2024 Второе дыхание также восстанавливает одно использование после короткого отдыха, а Всплеск действий — использование после короткого или долгого отдыха.",
+    "Эффект слабости сохранён из экспорта и оформлен курсивом."
+  ]
+}

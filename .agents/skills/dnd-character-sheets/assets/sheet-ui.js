@@ -21,7 +21,7 @@
    table.prepend(columns);
   }
   if(block.header?.includes('Урон')&&block.header?.includes('Тип атаки'))table.classList.add('attacks-table');
-  if(block.header?.length){const row=document.createElement('tr');for(const h of block.header){const th=document.createElement('th');th.textContent=engine.normalize(h);if(h==='Урон')th.className='damage-heading';row.append(th);}table.tHead.append(row);}else table.tHead.remove();
+  if(block.header?.length){const row=document.createElement('tr');for(const h of block.header){const th=document.createElement('th');th.textContent=engine.normalize(h);if(['Урон','Время','Тип урона'].includes(h))th.className='align-right';row.append(th);}table.tHead.append(row);}else table.tHead.remove();
   const span=block.header?.length||Math.max(0,...block.rows.filter(Array.isArray).map(r=>r.length));
   for(const values of block.rows){
    const row=document.createElement('tr');
@@ -47,6 +47,7 @@
   printHeader.className='character-print-header';
   printHeader.textContent=printIdentity;
   fragment.querySelector('.sheet').prepend(printHeader);
+  if(page.scores?.length)fragment.querySelector('.sheet').classList.add('character-overview');
   if(page.scores?.length)for(const ability of page.scores)abilitySlot.append(instantiate('ability-template',ability));else abilitySlot.remove();
   const columns=fragment.querySelector('[data-slot="columns"]');columns.classList.add('columns-'+page.columns.length);
   const wideBlocks=page.columns.flat().filter(block=>block.span===2);

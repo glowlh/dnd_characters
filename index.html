@@ -11,102 +11,6 @@
   <title>DnD Chars</title>
   <script src="character-sheets/theme.js"></script>
   <link rel="stylesheet" href="character-sheets/styles.css">
-  <style>
-    body {
-      margin: 0;
-      background: #f6f2eb;
-      color: #29231e;
-      font: 1rem/1.5 system-ui, sans-serif;
-    }
-
-    main {
-      box-sizing: content-box;
-      max-width: 42rem;
-      margin: 0 auto;
-      padding: clamp(2rem, 8vw, 5rem) 1rem;
-    }
-
-    h1, h2 {
-      line-height: 1.2;
-    }
-
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); }
-    h2 { margin: 0; font-size: 1.5rem; }
-    header { margin: 0; }
-    header p { margin: 0.5rem 0 1.5rem; }
-
-    .quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .quick-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      min-height: 44px;
-      padding: 0 0.4rem;
-      border-radius: 0.5rem;
-      font-size: 0.875rem;
-      text-decoration: none;
-    }
-
-    .quick-links a:hover { background: #8882; }
-    .quick-links :is(svg, img) { flex: none; width: 1.2rem; height: 1.2rem; }
-    [data-theme="dark"] .quick-links img { filter: grayscale(1) invert(1) brightness(1.35); }
-    .cache-controls { margin-top: 1.5rem; font-size: 0.875rem; }
-    .cache-controls button {
-      padding: 0.25rem 0.75rem;
-      border: 0;
-      border-radius: 0.5rem;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-    }
-    .cache-controls button:enabled { cursor: pointer; }
-    .cache-controls button:enabled:hover { background: #8882; }
-    .cache-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .cache-controls button:disabled { opacity: 0.55; }
-
-    .characters {
-      display: grid;
-      gap: 0.75rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .site-home a.character {
-      display: grid;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid #ded4c5;
-      border-radius: 0.5rem;
-      background: #fffdf8;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .character-details { padding: 1rem calc(7rem - 21px) 1rem 1.25rem; }
-    .character-class { margin: 0.25rem 0 0.5rem; color: #656565; }
-    .character-portrait {
-      display: block;
-      position: absolute;
-      right: -21px;
-      top: -8px;
-      width: 7rem;
-      height: auto;
-    }
-    [data-theme="dark"] .character-portrait { filter: url(#portrait-light-ink); }
-
-    .site-home a.character:hover { border-color: currentColor; }
-
-    a { color: #832e24; }
-    a:hover { color: #582017; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-  </style>
 </head>
 <body class="site-home">
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -179,6 +83,15 @@
               <p class="character-class">Друид</p>
             </div>
             <img class="character-portrait" src="assets/nettlin-profile.png" alt="" width="384" height="384">
+          </a>
+        </li>
+        <li>
+          <a class="character" href="character-sheets/clem/index.html" aria-label="Клэм, Воин, лист 1-го уровня">
+            <div class="character-details">
+              <h2>Клэм</h2>
+              <p class="character-class">Воин</p>
+            </div>
+            <img class="character-portrait" src="assets/clem-profile.png" alt="" width="384" height="384">
           </a>
         </li>
       </ul>

@@ -1,8 +1,29 @@
 const fs=require('node:fs'),crypto=require('node:crypto');
 const abilities=['str','dex','con','int','wis','cha'];
 function args(argv){const out={};for(let i=0;i<argv.length;i+=2){if(!argv[i].startsWith('--')||!argv[i+1]||argv[i+1].startsWith('--'))throw Error('Expected --key value');if(out[argv[i].slice(2)])throw Error('Duplicate argument');out[argv[i].slice(2)]=argv[i+1];}return out;}
-function load(input){
- const bytes=fs.readFileSync(input),root=JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
+function readDocument(text,index){
+ if(index===undefined)return JSON.parse(text);
+ if(!Number.isInteger(index)||index<0)throw Error('sourceDocumentIndex must be a nonnegative integer');
+ const documents=[];
+ let start=0,depth=0,inString=false,escaped=false;
+ for(let position=0;position<text.length;position++){
+  const character=text[position];
+  if(inString){
+   if(escaped)escaped=false;
+   else if(character==='\\')escaped=true;
+   else if(character==='"')inString=false;
+  }else if(character==='"')inString=true;
+  else if(character==='{')depth++;
+  else if(character==='}'&&--depth===0){
+   documents.push(JSON.parse(text.slice(start,position+1)));
+   start=position+1;
+  }
+ }
+ if(depth!==0||inString||text.slice(start).trim()||!documents[index])throw Error('Invalid concatenated character exports');
+ return documents[index];
+}
+function load(input,documentIndex){
+ const bytes=fs.readFileSync(input),root=readDocument(bytes.toString('utf8').replace(/^\uFEFF/,''),documentIndex);
  const sheet=typeof root.data==='string'?JSON.parse(root.data):root.data||root;
  if(!sheet||typeof sheet!=='object'||!sheet.info||!sheet.stats)throw Error('Expected a character sheet with info and stats (possibly inside data)');
  for(const k of abilities)if(!Number.isFinite(sheet.stats[k]?.score))throw Error('Missing numeric ability: '+k);

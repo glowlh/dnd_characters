@@ -1,6 +1,7 @@
 // Regression test: change only input JSON, never the HTML or prefilled page data.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const {packageSheets}=require('./render-sheets.cjs'),E=require('../assets/sheet-engine.js');
+const {load}=require('./lib.cjs');
 const assets=path.resolve(__dirname,'../assets'),spells=JSON.parse(fs.readFileSync(path.join(assets,'spells.json'),'utf8'));
 const stats={str:8,dex:14,con:15,int:10,wis:12,cha:15};
 const sheet={name:{value:'Первый персонаж'},info:{charClass:{value:'Бард'},level:{value:2},race:{value:'Ченжлинг'},background:{value:'Шарлатан'}},stats:Object.fromEntries(Object.entries(stats).map(([key,score])=>[key,{score}])),skills:Object.fromEntries(Object.entries(E.SKILLS).map(([key,[,baseStat]])=>[key,{baseStat,...(['acrobatics','persuasion','survival'].includes(key)?{isProf:['persuasion','survival'].includes(key)?2:1}:{})}])),vitality:{speed:{value:'30'}},coins:{gp:{value:34}},text:{equipment:{value:{data:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'Кожаный доспех, кинжал'}]}]}}}}};
@@ -8,6 +9,28 @@ const root={edition:'2024',data:JSON.stringify(sheet),dndBratislavaBuilder:{fiel
 sheet.prof={'weapon-simple':{value:true},'weapon-martial':{value:false}};
 root.data=JSON.stringify(sheet);
 const config={level2Spell:'command'};
+const fighterSheet=JSON.parse(JSON.stringify(sheet));
+fighterSheet.info={charClass:{value:'Воин'},race:{value:'Человек'},background:{value:'Стражник'},level:{value:1}};
+fighterSheet.stats=Object.fromEntries(Object.entries({str:16,dex:13,con:14,int:10,wis:14,cha:8}).map(([key,score])=>[key,{score}]));
+fighterSheet.text.equipment.value.data.content=[{type:'paragraph',content:[{type:'text',text:'Кольчуга; Цеп; Двуручный меч; Метательное копьё; Предыстория: Копьё, лёгкий арбалет'}]}];
+fighterSheet.text.feats={value:{data:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'Бдительный:'}]}]}}};
+const fighterRoot={edition:'2024',data:JSON.stringify(fighterSheet),dndBratislavaBuilder:{fields:{
+ humanOriginFeat:'Дебошир',classDecision0:'Перехват',weaponMastery0:'Цеп',weaponMastery1:'Двуручный меч',weaponMastery2:'Метательное копьё'
+},state:{spells:{cantrips:[],prepared:[]}}}};
+const fighter=E.build(fighterRoot,{},spells);
+assert.equal(fighter.base.vitality.hpMax,12);
+assert.equal(fighter.next.vitality.hpMax,20);
+assert.equal(fighter.base.combat.ac,16);
+assert.equal(fighter.base.combat.initiative,'+3');
+assert.equal(fighter.base.spellcasting.dc,null);
+assert.equal(fighter.base.weaponRows.find(row=>row.rule==='greatsword').damage,'2d6+3');
+assert.equal(fighter.base.weaponRows.find(row=>row.rule==='lightCrossbow').attack,3);
+assert(!fighter.main.some(page=>page.title.includes('заклинания')));
+assert(fighter.appendix[0].columns.flat().some(block=>block.title==='Тактический разум'));
+const fighterGear=fighter.main.flatMap(page=>page.columns.flat()).find(block=>block.title==='Снаряжение').paragraphs.join(' ');
+assert(fighterGear.includes('Метательное копьё (одноручное)'));
+assert(!fighterGear.includes('Метательное копьё (универсальное'));
+assert(fighterGear.includes('арбалет (двуручное)'));
 const first=E.build(root,config,spells);
 const humanSheet={...sheet,info:{...sheet.info,race:{value:'Человек'}}};
 const humanRoot={...root,data:JSON.stringify(humanSheet),dndBratislavaBuilder:{
@@ -55,8 +78,9 @@ assert.deepEqual(sections.find(b=>b.title==='Заклинания · кратк�
 assert(sections.find(b=>b.title==='Снаряжение').paragraphs.some(p=>p.startsWith('<b>')));
 assert(sections.find(b=>b.title==='Снаряжение').paragraphs.at(-1).startsWith('Деньги на старте'));
 assert.equal(first.base.vitality.hitDie,8);
-// No short rest: hit dice never displayed; durations carry turn counts (1 turn = 6 seconds).
-assert(!sections.find(b=>b.title==='Боевые показатели').rows.flat().includes('Кости хитов'));
+// Hit dice use the calculated class and level; durations carry turn counts (1 turn = 6 seconds).
+assert(sections.find(b=>b.title==='Боевые показатели').rows.some(r=>r[0]==='Кость хитов'&&r[1]==='1d8'));
+assert(fighter.main[0].columns.flat().find(b=>b.title==='Боевые показатели').rows.some(r=>r[0]==='Кость хитов'&&r[1]==='1d10'));
 assert(sections.find(b=>b.title==='Боевые показатели').rows.some(r=>r[0]==='Ячейки 1-го уровня'&&r[1]===2),'максимум ячеек - в боевых показателях');
 assert(!sections.find(b=>b.title==='Использование заклинаний').paragraphs[0].includes('ячеек 1-го уровня {{'),'число ячеек не дублируется в использовании заклинаний');
 assert(!first.appendix.flatMap(p=>p.columns.flat()).find(b=>b.title==='Что изменяется').rows.flat().includes('Кости хитов'));
@@ -144,6 +168,12 @@ assert.equal(second.base.weaponRows[0].attackFormula,'d20 + ЛОВ (+4) + НАВ
 assert(second.base.spellcasting.cantrips.includes('mending'));assert(!second.base.spellcasting.cantrips.includes('animate-skull'));
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dnd-json-template-')),input=path.join(dir,'source.json'),cfg=path.join(dir,'rules.json'),out=path.join(dir,'character-sheets','first');
 fs.writeFileSync(input,JSON.stringify(changed));fs.writeFileSync(cfg,JSON.stringify(config));
+const joined=path.join(dir,'joined-exports.json');
+fs.writeFileSync(joined,JSON.stringify(fighterRoot)+JSON.stringify(changed));
+assert.deepEqual(load(joined,0).root,fighterRoot);
+assert.deepEqual(load(joined,1).root,changed);
+assert.throws(()=>load(joined));
+assert.throws(()=>load(joined,2));
 packageSheets(input,cfg,out);
 const html=fs.readFileSync(path.join(out,'index.html'),'utf8');
 assert(html.includes('<h1>{{title}}</h1>'));assert(html.includes('id="character-json"')&&html.includes('application/json'));

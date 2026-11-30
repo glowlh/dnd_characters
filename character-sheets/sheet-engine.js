@@ -7,9 +7,16 @@
   'Бард':{kind:'bard',die:8,ability:'cha',prepared:[4,5],slots:[2,3],cantrips:2},
   'Изобретатель':{kind:'artificer',die:8,ability:'int',prepared:[2,3],slots:[2,2],cantrips:2},
   'Волшебник':{kind:'wizard',die:6,ability:'int',prepared:[4,5],slots:[2,3],cantrips:3},
-  'Друид':{kind:'druid',die:8,ability:'wis',prepared:[4,5],slots:[2,3],cantrips:2}
+  'Друид':{kind:'druid',die:8,ability:'wis',prepared:[4,5],slots:[2,3],cantrips:2},
+  'Воин':{kind:'fighter',die:10,ability:'str',prepared:[0,0],slots:[0,0],cantrips:0}
  };
  const WEAPONS={dagger:{name:'Кинжал',hands:'одноручное',inventoryName:/кинжал(?:а|ы|ов)?|нож(?:а|и|ей)?/iu,dice:'1d4',ability:'finesse',proficient:true,range:'20/60 футов',type:'колющий'},musket:{name:'Мушкет',hands:'двуручное',dice:'1d12',ability:'dex',proficient:false,range:'40/120 футов',type:'колющий'},lightCrossbow:{name:'Лёгкий арбалет',hands:'двуручное',inventoryName:/л[её]гкий арбалет/iu,dice:'1d8',ability:'dex',proficient:true,range:'80/320 футов',type:'колющий'},quarterstaff:{name:'Боевой посох',hands:'универсальное, в одной или двух руках',inventoryName:/(?:боевой )?посох/iu,dice:'1d6',ability:'str',proficient:true,range:'-',type:'дробящий'},sickle:{name:'Серп',hands:'одноручное',dice:'1d4',ability:'str',proficient:true,range:'-',type:'рубящий'}};
+ Object.assign(WEAPONS,{
+  flail:{name:'Цеп',hands:'одноручное',dice:'1d8',ability:'str',proficient:true,range:'-',type:'дробящий'},
+  greatsword:{name:'Двуручный меч',hands:'двуручное',dice:'2d6',ability:'str',proficient:true,range:'-',type:'рубящий'},
+  javelin:{name:'Метательное копьё',hands:'одноручное',inventoryName:/метательн(?:ое копь[её]|ых копий)/iu,dice:'1d6',ability:'str',proficient:true,range:'30/120 футов',thrown:true,type:'колющий'},
+  spear:{name:'Копьё',hands:'универсальное, в одной или двух руках',inventoryName:/(?<!метательное )копь[её]/iu,dice:'1d6',ability:'str',proficient:true,range:'20/60 футов',thrown:true,type:'колющий'}
+ });
  const mod=n=>Math.floor((n-10)/2),signed=n=>n>=0?'+'+n:String(n).replace('-','−');
  const value=x=>x?.value??'';
  const unique=a=>[...new Set(a.filter(Boolean))];
@@ -52,6 +59,10 @@
   const owns = name => owned.toLowerCase().includes(name.toLowerCase());
   const bindings = (config.equipmentProfiles || []).filter(binding => owns(binding.match));
   const defaults = [
+   ['flail', /(?:^|[\s,;])цеп(?=$|[\s,;])/imu],
+   ['greatsword', /двуручный меч/iu],
+   ['javelin', /метательн(?:ое копь[её]|ых копий)/iu],
+   ['spear', /(?:^|:\s*)копь[её](?=,|$)/imu],
    ['sickle', /(?:^|[\s,;])серп(?=$|[\s,;.])/iu],
    ['quarterstaff', /(?:^|[\s,;])посох/iu],
    ['dagger', /кинжал|(?:^|[\s,;])нож(?:$|[\s,;.])/iu],
@@ -72,7 +83,7 @@
    const martial=Boolean(value(source.sheet.prof?.['weapon-martial']));
    const proficient=binding.rule==='musket'&&martial?true:binding.proficient??rule.proficient,magic=Math.max(binding.magicBonus||0,repeating?1:0),m=stats[ability].mod;
    const attackFormula=`d20 + ${ABILITY_LABELS[ability]} (${signed(m)}) + НАВ (${signed(proficient?pb:0)})${magic?' + МАГ ('+signed(magic)+')':''}`;
-   const attackType=rule.range==='-'?'Ближняя':binding.rule==='dagger'?'Ближняя; метание '+normalize(rule.range):'Дальнобойная ('+normalize(rule.range)+')';
+   const attackType=rule.range==='-'?'Ближняя':binding.rule==='dagger'||rule.thrown?'Ближняя; метание '+normalize(rule.range):'Дальнобойная ('+normalize(rule.range)+')';
    rows.push({name:binding.match,rule:binding.rule,ability,proficient,attack:m+(proficient?pb:0)+magic,attackFormula,damage:rule.dice+(m+magic?signed(m+magic):''),type:rule.type,range:normalize(rule.range),attackType});
   }
   for(const w of source.sheet.weaponsList||[]){const name=value(w.name);if(!name||!owns(name)||rows.some(r=>r.name.toLowerCase()===name.toLowerCase())||/кинжал|л[её]гкий арбалет/i.test(name))continue;
@@ -138,7 +149,7 @@
   const weaknessEffect=config.weaknessEffect??(effectStart>=0?weakness.slice(effectStart).trim():'');
   return {identity:{name:source.name,className,species,lineage:f.subrace||'',background:value(s.info.background)||f.background||'',playerName:value(s.info.playerName),size:value(s.info.size)==='small'?'Маленький':'Средний'},level,profile,abilities:stats,pb,skills,expertise,
    movement:{feet:speed,cells:speed/5,boostedCells:(speed+10)/5},combat:{ac:armor(source,stats,config),initiative:signed(stats.dex.mod+(alert?pb:0)),passivePerception:10+skills.perception.total,darkvisionCells:Number(value(s.vitality?.darkvision)||0)/5},vitality,
-   spellcasting:{ability:ABILITIES[profile.ability],mod:spellmod,modSigned:signed(spellmod),dc:8+pb+spellmod,attack:pb+spellmod,attackSigned:signed(pb+spellmod),slots:profile.slots[level-1],cantrips,prepared,spellbook},
+   spellcasting:{ability:ABILITIES[profile.ability],mod:spellmod,modSigned:signed(spellmod),dc:profile.kind==='fighter'?null:8+pb+spellmod,attack:pb+spellmod,attackSigned:signed(pb+spellmod),slots:profile.slots[level-1],cantrips,prepared,spellbook},
    resources:{inspiration:Math.max(1,stats.cha.mod),tinkering:Math.max(1,stats.int.mod),...(species==='Шифтер (Зверолюд)'?{shiftingTemp:2*pb}:{}),...(druid&&level===2?{wildShape:2}:{})},
    ...(druid?{druid:{magician,natureBonus,forms:state.wildShapeForms||[],originCantrips,originSpell:originMagic?.spell,originAbility:ABILITIES[originMagic?.ability],originMod:stats[originMagic?.ability]?.mod,originDc:8+pb+(stats[originMagic?.ability]?.mod??0),originAttackSigned:signed(pb+(stats[originMagic?.ability]?.mod??0))}}:{}),
    narrative:{hook:f.characterHook||plain(s.text?.['notes-1']?.value?.data),reason:f.characterReason||plain(s.text?.quests?.value?.data),past:f.characterPast||plain(s.text?.background?.value?.data),weakness:effectStart>=0?weakness.slice(0,effectStart).trim():weakness,weaknessEffect,appearance:f.appearance||plain(s.text?.appearance?.value?.data)},
@@ -180,20 +191,19 @@
   return text.length>90?text.slice(0,90).replace(/\s\S*$/,'')+'…':text;
  }
  function equipmentParagraphs(c){
-  const categories=[['Доспех и оружие',/доспех|щит|кинжал|нож|меч|топор|булава|посох|копь[её]|секир|лук|арбалет|дубинк|палиц/i],['Инструменты',/инструмент/i]];
+  const categories=[['Доспех и оружие',/доспех|кольчуга|щит|кинжал|нож|меч|топор|булава|посох|копь[её]|секир|лук|арбалет|дубинк|палиц/i],['Инструменты',/инструмент/i]];
   const groups={};
   for(const line of c.equipment){
    let item=line;
    let category=categories.find(([,pattern])=>pattern.test(line))?.[0]||'Походное снаряжение';
    for(const weapon of c.weaponRows){
     const {hands,inventoryName}=WEAPONS[weapon.rule];
-    const alias=inventoryName&&line.match(inventoryName);
-    const index=alias?.index??line.toLowerCase().indexOf(weapon.name.toLowerCase());
+    const alias=inventoryName&&item.match(inventoryName);
+    const index=inventoryName?(alias?.index??-1):item.toLowerCase().indexOf(weapon.name.toLowerCase());
     if(index<0)continue;
     const end=index+(alias?.[0].length??weapon.name.length);
-    item=line.slice(0,end)+' ('+hands+')'+line.slice(end);
+    item=item.slice(0,end)+' ('+hands+')'+item.slice(end);
     category='Доспех и оружие';
-    break;
    }
    (groups[category]??=[]).push(item);
   }
@@ -219,7 +229,7 @@
    'Сразу после броска можно обменяться итогом инициативы с одним согласным союзником в том же бою, если оба дееспособны.'
   );
   const originText=plain(source.sheet.text?.feats?.value?.data).trim();
-  const origin=c.feats.skilled?null:c.feats.crafter?block('Происхождение · Мастеровой',
+  const origin=c.feats.skilled||kind==='fighter'?null:c.feats.crafter?block('Происхождение · Мастеровой',
    '<b>{{identity.background}}.</b> Скидка 20% на немагические покупки. После долгого отдыха можно изготовить один предмет, распадающийся после следующего отдыха; инструменты должны быть у вас и освоены.'
   ):originText?textBlock('Происхождение',c.identity.background,originText):null;
   const skillRows=[];
@@ -230,11 +240,14 @@
   const skillsBlock={...table('Навыки · итоговые бонусы',skillRows),paragraphs:['● - владение. Навыки сгруппированы по характеристике, в заголовке группы - её модификатор. Проверка: <b>d20 + указанное значение</b>, всё уже учтено.'],summary:true};
   const combatRows=[['Класс доспеха',c.combat.ac],['Инициатива',c.combat.initiative],['Скорость',c.movement.cells+' клет.']];
   if(c.combat.darkvisionCells>0)combatRows.push(['Тёмное зрение',c.combat.darkvisionCells+' клет.']);
-  combatRows.push(['Размер',c.identity.size],['Максимум хитов',c.vitality.hpMax],['Ячейки 1-го уровня',c.spellcasting.slots],['Пассивное Восприятие',c.combat.passivePerception]);
+  combatRows.push(['Размер',c.identity.size],['Максимум хитов',c.vitality.hpMax],['Кость хитов',c.vitality.hitDice],['Ячейки 1-го уровня',c.spellcasting.slots],['Пассивное Восприятие',c.combat.passivePerception]);
+  if(kind==='fighter')combatRows.splice(combatRows.findIndex(row=>row[0]==='Ячейки 1-го уровня'),1);
   if(Number.isFinite(c.spellcasting.dc))combatRows.push(['Сл заклинаний',c.spellcasting.dc]);
   const combatBlock={...table('Боевые показатели',combatRows),paragraphs:['Долгий отдых возвращает все хиты, ячейки заклинаний и использования способностей.'],summary:true};
+  if(kind==='fighter')combatBlock.paragraphs=['Долгий отдых возвращает все хиты и использования способностей.'];
   const attacksBlock={...table('Атаки',c.weaponRows.map(w=>[w.name,w.attackType,w.attackFormula,w.damage,w.type]),['Оружие','Тип атаки','Атака','Урон','Тип урона']),paragraphs:['ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз.',...(kind==='druid'&&c.weaponRows.some(w=>w.rule==='quarterstaff')?['Боевой посох в двух руках: 1d8'+(c.abilities.str.mod?signed(c.abilities.str.mod):'')+' дробящего урона. Со щитом посох держат одной рукой.']:[])]};
   const characterBlock=textBlock('Характер',c.narrative.hook,c.narrative.reason,c.narrative.past,c.narrative.weakness);
+  if(kind==='fighter'&&c.narrative.appearance)characterBlock.text.unshift(c.narrative.appearance);
   if(c.narrative.weaknessEffect)characterBlock.paragraphs=['<i>{{narrative.weaknessEffect}}</i>'];
   const page={title:c.identity.name,subtitle:`${c.identity.species} · ${c.identity.className} ${c.level}-го уровня · ${c.identity.background}`,label:'Основной лист · '+c.level+'-й уровень',badge:'',ctx:c,scores:Object.values(c.abilities).map(x=>({name:x.name,score:x.score,mod:x.signed})),columns:[
    [combatBlock,skillsBlock],
@@ -261,11 +274,57 @@
    gear.columns[1].push(gear.columns[0].pop());
   }
   gear.columns=gear.columns.filter(column=>column.length);
+  if(kind==='fighter'){
+   if(gear.columns.length===1)gear.columns.push([]);
+   gear.columns[0][0].paragraphs.push('Доспехи: лёгкие, средние и тяжёлые доспехи, щиты.','Дебошир: владение импровизированным оружием.');
+   gear.columns[1].push(
+   block('Свойства оружия',
+    'Двуручный меч требует двух рук для атаки. Копьё наносит 1d6 + {{abilities.str.mod}} урона <i>колющего</i> одной рукой или 1d8 + {{abilities.str.mod}} двумя руками. Метательное копьё наносит одинаковый урон в ближнем бою и при метании.',
+    'Для выстрела лёгким арбалетом нужны две руки и болт. Свойство «Перезарядка» позволяет выпустить только один болт действием, бонусным действием или реакцией, независимо от количества атак.',
+    'Первое число дальности — обычная дистанция, второе — предельная. Дальнобойная атака за пределами обычной дистанции совершается с помехой, за пределами максимальной невозможна. Если в пределах 1 клет. от вас есть видящий вас дееспособный враг, дальнобойные атаки совершаются с помехой.'),
+   block('Кольчуга','КД 16. Для ношения без уменьшения скорости нужна Сила не меньше 13. При проверках Скрытности кольчуга даёт помеху.')
+   );
+   return [page,fighterFeatures(c,source),gear];
+  }
   const all=[...c.spellcasting.cantrips,...c.spellcasting.prepared].map(k=>spellBlock(k,catalog));
   const spellPage={title:'Способности и заклинания · '+c.identity.name,subtitle:`${c.identity.className} ${c.level}-го уровня · заговоров ${c.spellcasting.cantrips.length} · подготовлено ${c.spellcasting.prepared.length}`,label:'Способности и заклинания · '+c.level+'-й уровень',badge:'',ctx:c,columns:[[],[]]};
   spellPage.columns[0].push({...table('Заклинания · краткий список',[...c.spellcasting.cantrips,...c.spellcasting.prepared].map(k=>{const sp=catalog[k];return [sp.name+(sp.level===0?' · заговор':' · '+sp.level+'-й ур.'),summaryOf(sp,c.spellcasting.dc),String(sp.castingTime).split(';')[0]];}),['Заклинание','Суть','Время']),summary:true},spellUsage,classFeature);
   let weights=[JSON.stringify(spellPage.columns[0]).length,0];for(const sp of all){const col=weights[0]<=weights[1]?0:1;spellPage.columns[col].push(sp);weights[col]+=JSON.stringify(sp).length;}
   return [page,spellPage,...(c.druid?.originSpell?[druidOriginPage(c,catalog)]:[]),gear];
+ }
+ function fighterFeatures(c,source){
+  if(source.fields.classDecision0!=='Перехват')throw Error('Добавьте проверенное описание выбранного боевого стиля воина.');
+  if(source.fields.humanOriginFeat!=='Дебошир')throw Error('Добавьте проверенное описание выбранной черты человека-воина.');
+  const rules={
+   'Цеп':['Ослабление','При попадании цель совершает с помехой следующий бросок атаки до начала вашего следующего хода.'],
+   'Двуручный меч':['Задевание','При промахе броском атаки нанесите цели '+Math.max(0,c.abilities.str.mod)+' урона <i>рубящего</i>. Урон равен модификатору Силы (минимум 0) и увеличивается только при росте этого модификатора.'],
+   'Метательное копьё':['Замедление','При попадании с нанесением урона скорость цели уменьшается на 2 клет. до начала вашего следующего хода. Несколько попаданий с этим свойством уменьшают скорость только один раз.']
+  };
+  const mastery=selectedFields(source.fields,'weaponMastery').map(name=>{
+   const rule=rules[name];
+   if(!rule)throw Error('Добавьте проверенное свойство мастерства для '+name);
+   return '<b>'+name+' · '+rule[0]+'.</b> '+rule[1];
+  });
+  if(mastery.length!==3)throw Error('На уровнях 1–2 воин выбирает три вида оружия для мастерства.');
+  return {title:'Способности · '+c.identity.name,subtitle:'Воин 1-го уровня',label:'Способности · 1-й уровень',badge:'',ctx:c,columns:[[
+   {...block('Второе дыхание','<b>Бонусное действие · 1 использование из 2 за долгий отдых.</b> Восстановите 1d10 + {{level}} хитов. Все использования восстанавливаются после долгого отдыха.'),cost:'использование'},
+   block('Боевой стиль · Перехват','<b>Реакция · бесплатно.</b> Когда видимое существо попадает броском атаки по другому существу в пределах 1 клет. от вас, уменьшите урон этой атаки на 1d10 + {{pb}}. Нужно держать щит, простое или воинское оружие. Можно защитить другое существо, включая союзника.'),
+   block('Мастерство оружия','<b>Пассивно · бесплатно.</b> Применяйте свойства трёх выбранных видов оружия. После долгого отдыха можно заменить один выбранный вид другим простым или воинским оружием.',...mastery)
+  ],[
+   block('Дебошир',
+    '<b>Пассивно · бесплатно.</b> При попадании безоружным ударом можно нанести 1d4 + {{abilities.str.mod}} урона <i>дробящего</i>. Бросок атаки: d20 + СИЛ ({{abilities.str.signed}}) + НАВ (+{{pb}}). Если на кости урона безоружного удара выпала 1, можно перебросить её один раз и принять новый результат.',
+    '<b>Толчок.</b> Один раз за ход при попадании безоружным ударом в рамках действия Атака можно одновременно нанести урон и оттолкнуть цель на 1 клет. от себя.'),
+   block('Ваш ход','Один раз за ход действия Атака достаточно для одной атаки. Можно переместиться на {{movement.cells}} клет. Бонусным действием доступно Второе дыхание, реакцией — Перехват или провоцированная атака.')
+  ]]};
+ }
+ function fighterAdvancement(base,next){
+  return [{title:next.identity.name+' · 2-й уровень',subtitle:'Изменения к основному листу 1-го уровня',label:'Повышение уровня · 1 → 2',badge:' · 2-й уровень',ctx:next,columns:[[
+   {...table('Что изменяется',[['Максимум хитов',base.vitality.hpMax+' → '+next.vitality.hpMax],['Второе дыхание','1d10 + 1 → 1d10 + 2']]),summary:true},
+   {...block('Всплеск действий','<b>В свой ход · 1 использование за долгий отдых.</b> Получите одно дополнительное действие, кроме действия Магия. Это позволяет, например, совершить ещё одну Атаку. Дополнительные бонусное действие и реакция не предоставляются.'),cost:'использование'}
+  ],[
+   {...block('Тактический разум','<b>При провале проверки характеристики · использование Второго дыхания.</b> Вместо восстановления хитов бросьте 1d10 и прибавьте результат к проваленной проверке. Если проверка всё равно провалена, использование не расходуется. К атакам и спасброскам эта способность не применяется.'),cost:'использование'},
+   {...block('Сохранённые показатели','Скорость, КД, инициатива, бонусы атак и навыков остаются как на 1-м уровне. Второе дыхание имеет общий запас в 2 использования, восстанавливаемых после долгого отдыха. Дополнительная атака в рамках одного действия Атака появится на 5-м уровне.'),summary:true}
+  ]]}];
  }
  function shifterBlock(){
   return {...turnAware(block('Шифтер · Быстроноги',
@@ -295,6 +354,7 @@
   return {title:c.identity.name+' · Дикий облик и спутник',subtitle:'Классовые способности друида',label:'Повышение уровня · 2-й уровень',badge:' · 2-й уровень',ctx:c,columns:[[shape],[companion]]};
  }
  function advancement(base,next,source,config,catalog){
+  if(next.profile.kind==='fighter')return fighterAdvancement(base,next);
   const changed=Object.keys(SKILLS).filter(k=>base.skills[k].total!==next.skills[k].total);
   const fresh=next.spellcasting.prepared.filter(k=>!base.spellcasting.prepared.includes(k));
   const gain=next.vitality.hpMax-base.vitality.hpMax;next.vitality.gain=gain;

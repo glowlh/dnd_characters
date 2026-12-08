@@ -4,13 +4,13 @@ const {createHash} = require('node:crypto');
 
 const root = __dirname;
 const files = [
-  'index.html', 'party.html', 'character-generator.html', 'class-quiz.html', 'manifest.webmanifest', 'pwa.js',
+  'index.html', 'party.html', 'character-generator.html', 'class-quiz.html', 'tools.html', 'manifest.webmanifest', 'pwa.js',
   'assets/favicon.ico', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/D12.svg',
-  'assets/party-icon.svg', 'assets/quiz-icon.svg',
+  'assets/party-icon.svg', 'assets/quiz-icon.svg', 'assets/tools-icon.svg',
   'assets/fonts/CormorantSC-SemiBold.ttf',
   'assets/print-watermark.png',
   'assets/aelt-profile.png', 'assets/naestriel-profile.png', 'assets/nettlin-profile.png', 'assets/vega-profile.png',
-  'assets/clem-profile.png',
+  'assets/clem-profile.png', 'assets/evgenar-profile.png', 'assets/irelis-profile.png',
   'character-sheets/styles.css', 'character-sheets/sheet-engine.js',
   'character-sheets/sheet-ui.js', 'character-sheets/theme.js',
 ];

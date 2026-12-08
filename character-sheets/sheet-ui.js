@@ -26,7 +26,20 @@
   for(const values of block.rows){
    const row=document.createElement('tr');
    if(values&&!Array.isArray(values)&&values.header){const td=document.createElement('td');td.colSpan=span;td.className='group-row';td.textContent=engine.normalize(values.header);row.append(td);table.tBodies[0].append(row);continue;}
-   for(const value of values){const td=document.createElement('td');td.textContent=engine.normalize(value);row.append(td);}
+   for(const [index,value] of values.entries()){
+    const td=document.createElement('td');td.textContent=engine.normalize(value);
+    if(index===0&&table.classList.contains('attacks-table')&&value!=='Безоружный удар'){
+     td.classList.add('weapon-name');
+     const mark=document.createElement('span');mark.className='weapon-equipped-mark';mark.setAttribute('aria-hidden','true');td.prepend(mark);
+     const hands=block.weaponHands?.[value];
+     if(hands)td.append(document.createTextNode(' ('+hands+')'));
+    }
+    if(index===4&&table.classList.contains('attacks-table')){
+     const short={'колющий':'кол.','рубящий':'руб.','дробящий':'дроб.'}[value];
+     if(short){const abbr=document.createElement('abbr');abbr.textContent=short;abbr.title=value;abbr.setAttribute('aria-label',value);td.replaceChildren(abbr);}
+    }
+    row.append(td);
+   }
    table.tBodies[0].append(row);
   }
   return fragment;
@@ -47,6 +60,21 @@
   printHeader.className='character-print-header';
   printHeader.textContent=printIdentity;
   fragment.querySelector('.sheet').prepend(printHeader);
+  if(page.resourceSummary){
+   const header=fragment.querySelector('header'),heading=document.createElement('div');heading.className='section-heading';
+   while(header.firstChild)heading.append(header.firstChild);
+   const summary=document.createElement('aside');summary.className='ability-resource-summary';summary.setAttribute('aria-label','Максимумы ресурсов');
+   const caption=document.createElement('span');caption.className='resource-summary-caption';caption.textContent='Максимум ресурсов';summary.append(caption);
+   for(const resource of page.resourceSummary){
+    const item=document.createElement('div');item.className='ability-resource';item.dataset.resource=resource.key;
+    const number=document.createElement('div');number.className='ability-resource-count';number.textContent=String(resource.count);
+    const label=document.createElement('span');label.textContent=resource.label;
+    item.append(label,number);summary.append(item);
+   }
+   if(!page.resourceSummary.length){const empty=document.createElement('span');empty.className='resource-summary-empty';empty.textContent='Без ограниченных ресурсов';summary.append(empty);}
+   header.classList.add('header-with-resources');header.append(heading,summary);
+  }
+
   if(page.scores?.length)fragment.querySelector('.sheet').classList.add('character-overview');
   if(page.scores?.length)for(const ability of page.scores)abilitySlot.append(instantiate('ability-template',ability));else abilitySlot.remove();
   const columns=fragment.querySelector('[data-slot="columns"]');columns.classList.add('columns-'+page.columns.length);

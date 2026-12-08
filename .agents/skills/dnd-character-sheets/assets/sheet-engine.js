@@ -8,10 +8,14 @@
   'Изобретатель':{kind:'artificer',die:8,ability:'int',prepared:[2,3],slots:[2,2],cantrips:2},
   'Волшебник':{kind:'wizard',die:6,ability:'int',prepared:[4,5],slots:[2,3],cantrips:3},
   'Друид':{kind:'druid',die:8,ability:'wis',prepared:[4,5],slots:[2,3],cantrips:2},
+  'Монах':{kind:'monk',die:8,ability:'wis',prepared:[0,0],slots:[0,0],cantrips:0},
+  'Варвар':{kind:'barbarian',die:12,ability:'str',prepared:[0,0],slots:[0,0],cantrips:0},
   'Воин':{kind:'fighter',die:10,ability:'str',prepared:[0,0],slots:[0,0],cantrips:0}
  };
  const WEAPONS={dagger:{name:'Кинжал',hands:'одноручное',inventoryName:/кинжал(?:а|ы|ов)?|нож(?:а|и|ей)?/iu,dice:'1d4',ability:'finesse',proficient:true,range:'20/60 футов',type:'колющий'},musket:{name:'Мушкет',hands:'двуручное',dice:'1d12',ability:'dex',proficient:false,range:'40/120 футов',type:'колющий'},lightCrossbow:{name:'Лёгкий арбалет',hands:'двуручное',inventoryName:/л[её]гкий арбалет/iu,dice:'1d8',ability:'dex',proficient:true,range:'80/320 футов',type:'колющий'},quarterstaff:{name:'Боевой посох',hands:'универсальное, в одной или двух руках',inventoryName:/(?:боевой )?посох/iu,dice:'1d6',ability:'str',proficient:true,range:'-',type:'дробящий'},sickle:{name:'Серп',hands:'одноручное',dice:'1d4',ability:'str',proficient:true,range:'-',type:'рубящий'}};
  Object.assign(WEAPONS,{
+  greataxe:{name:'Секира',hands:'двуручное',dice:'1d12',ability:'str',proficient:true,range:'-',type:'рубящий'},
+  handaxe:{name:'Одноручный топор',hands:'одноручное',inventoryName:/одноручн(?:ый топор|ых топора|ых топоров)/iu,dice:'1d6',ability:'str',proficient:true,range:'20/60 футов',thrown:true,type:'рубящий'},
   flail:{name:'Цеп',hands:'одноручное',dice:'1d8',ability:'str',proficient:true,range:'-',type:'дробящий'},
   greatsword:{name:'Двуручный меч',hands:'двуручное',dice:'2d6',ability:'str',proficient:true,range:'-',type:'рубящий'},
   javelin:{name:'Метательное копьё',hands:'одноручное',inventoryName:/метательн(?:ое копь[её]|ых копий)/iu,dice:'1d6',ability:'str',proficient:true,range:'30/120 футов',thrown:true,type:'колющий'},
@@ -44,13 +48,13 @@
   const {sheet:s,fields:f}=source;
   let text=plain(s.text?.equipment?.value?.data)||f.customClassEquipment||f.extraEquipment||'';
   const lines=unique(text.split(/\n|\\n/).map(x=>x.replace(/^\s*[-–]\s*/,'').trim()));
-  return lines.filter((line,i)=>!line.startsWith('Предыстория:')||!lines.some((x,j)=>j<i&&x===line));
+  return lines.filter((line,i)=>!line.startsWith('Предыстория:')||!lines.some((x,j)=>j<i&&x===line)).map(line=>line==='Выбранный инструмент'&&f.tool0?f.tool0:line);
  }
  function armor(source,stats,config){
   const text=inventory(source).join(' ').toLowerCase();
   const dex=stats.dex.mod;
   const rules=[[/прокл[её]панн.*кожан.*доспех/,12+dex],[/кожан.*доспех/,11+dex],[/кольчужная рубаха/,13+Math.min(2,dex)],[/чешуйчат|кираса/,14+Math.min(2,dex)],[/полулаты/,15+Math.min(2,dex)],[/кольчуга/,16],[/латы/,18]];
-  const ac=rules.find(([re])=>re.test(text))?.[1]??10+dex;
+  const ac=rules.find(([re])=>re.test(text))?.[1]??10+dex+(value(source.sheet.info.charClass)==='Варвар'?stats.con.mod:value(source.sheet.info.charClass)==='Монах'&&!value(source.sheet.vitality?.shield)?stats.wis.mod:0);
   return ac+(value(source.sheet.vitality?.shield)?2:0)+(config.armorBonus||0);
  }
  function attacks(source,stats,pb,config,level,kind){
@@ -59,6 +63,8 @@
   const owns = name => owned.toLowerCase().includes(name.toLowerCase());
   const bindings = (config.equipmentProfiles || []).filter(binding => owns(binding.match));
   const defaults = [
+   ['greataxe', /секира/iu],
+   ['handaxe', /одноручн(?:ый топор|ых топора|ых топоров)/iu],
    ['flail', /(?:^|[\s,;])цеп(?=$|[\s,;])/imu],
    ['greatsword', /двуручный меч/iu],
    ['javelin', /метательн(?:ое копь[её]|ых копий)/iu],
@@ -78,18 +84,20 @@
   }
   for(const binding of bindings){
    const rule=WEAPONS[binding.rule];if(!rule)throw Error('Неизвестный профиль оружия: '+binding.rule);
-   const ability=rule.ability==='finesse'?(stats.dex.mod>=stats.str.mod?'dex':'str'):rule.ability;
+   const monkWeapon=kind==='monk'&&!['musket','lightCrossbow','flail','greatsword','greataxe'].includes(binding.rule);
+   const ability=monkWeapon?'dex':rule.ability==='finesse'?(stats.dex.mod>=stats.str.mod?'dex':'str'):rule.ability;
    const repeating=kind==='artificer'&&level>=2&&jsonField(source.fields.classDecision2,[]).includes('Оружие повторного выстрела')&&jsonField(source.fields.classDecision1,[]).some(x=>x.scheme==='Оружие повторного выстрела'&&x.detail===binding.match);
    const martial=Boolean(value(source.sheet.prof?.['weapon-martial']));
    const proficient=binding.rule==='musket'&&martial?true:binding.proficient??rule.proficient,magic=Math.max(binding.magicBonus||0,repeating?1:0),m=stats[ability].mod;
    const attackFormula=`d20 + ${ABILITY_LABELS[ability]} (${signed(m)}) + НАВ (${signed(proficient?pb:0)})${magic?' + МАГ ('+signed(magic)+')':''}`;
    const attackType=rule.range==='-'?'Ближняя':binding.rule==='dagger'||rule.thrown?'Ближняя; метание '+normalize(rule.range):'Дальнобойная ('+normalize(rule.range)+')';
-   rows.push({name:binding.match,rule:binding.rule,ability,proficient,attack:m+(proficient?pb:0)+magic,attackFormula,damage:rule.dice+(m+magic?signed(m+magic):''),type:rule.type,range:normalize(rule.range),attackType});
+   rows.push({name:binding.match,rule:binding.rule,ability,proficient,attack:m+(proficient?pb:0)+magic,attackFormula,damage:(monkWeapon&&['1d4','1d6'].includes(rule.dice)?'1d6':rule.dice)+(m+magic?signed(m+magic):''),type:rule.type,range:normalize(rule.range),attackType});
   }
   for(const w of source.sheet.weaponsList||[]){const name=value(w.name);if(!name||!owns(name)||rows.some(r=>r.name.toLowerCase()===name.toLowerCase())||/кинжал|л[её]гкий арбалет/i.test(name))continue;
    const binding=(config.equipmentProfiles||[]).find(x=>x.match===name);if(binding)continue;
    throw Error('Нужен профиль оружия для '+name+'; кэшированные mod/dmg не используются как расчёт.');
   }
+  if(kind==='monk'){const m=stats.dex.mod;rows.push({name:'Безоружный удар',rule:'unarmed',ability:'dex',proficient:true,attack:m+pb,attackFormula:'d20 + ЛОВ ('+signed(m)+') + НАВ ('+signed(pb)+')',damage:'1d6'+(m?signed(m):''),type:'дробящий',range:'-',attackType:'Ближняя'});}
   return rows;
  }
  function context(source,config,level,spells){
@@ -111,9 +119,11 @@
   const natureBonus=magician?Math.max(1,stats.wis.mod):0;
   const originMagic=druid?state.originMagic?.background:null;
   const originCantrips=unique((originMagic?.cantrips||[]).map(key=>config.cantripReplacements?.[key]??key));
+  const halfElfSkills=species==='Полуэльф'?(config.halfElfSkills||selectedFields(f,'speciesSkill').map(name=>Object.keys(SKILLS).find(key=>SKILLS[key][0]===name))):[];
+  if(species==='Полуэльф'&&(halfElfSkills.length!==2||new Set(halfElfSkills).size!==2||halfElfSkills.some(key=>!SKILLS[key]||s.skills?.[key]?.isProf)))throw Error('Для полуэльфа выберите два дополнительных навыка без повторов в halfElfSkills.');
   const skills=Object.fromEntries(Object.entries(SKILLS).map(([key,[name,defaultAbility]])=>{
    const skill=s.skills?.[key]||{},ability=skill.baseStat||defaultAbility;
-   const prof=!!skill.isProf,expert=profile.kind==='bard'?level>=2&&expertise.includes(name):profile.kind==='wizard'?level>=2&&name===scholar:skill.isProf===2;
+   const prof=!!skill.isProf||halfElfSkills.includes(key),expert=profile.kind==='bard'?level>=2&&expertise.includes(name):profile.kind==='wizard'?level>=2&&name===scholar:skill.isProf===2;
    const bonus=prof?(expert?pb*2:pb):profile.kind==='bard'&&level>=2?Math.floor(pb/2):0;
    const total=stats[ability].mod+bonus+(['arcana','nature'].includes(key)?natureBonus:0);
    return [key,{key,name,ability,proficient:prof,expert,total,signed:signed(total)}];
@@ -137,10 +147,11 @@
   for(const key of [...cantrips,...prepared,...spellbook,...originCantrips,...(originMagic?.spell?[originMagic.spell]:[]),...(druid?['speak-with-animals']:[])])if(!spells[key])throw Error('Нет полного описания '+key+' в справочнике.');
   if(druid&&cantrips.length!==profile.cantrips+Number(magician))throw Error('Проверьте число заговоров друида и выбранный первобытный орден.');
   const spellmod=stats[profile.ability].mod;
-  const standardSpeedSpecies=['Гном','Дварф','Дварф (Дворф)','Дворф','Халфлинг (Полурослик)','Халфлинг','Полурослик','Человек','Эльф'];
+  const standardSpeedSpecies=['Гном','Дварф','Дварф (Дворф)','Дворф','Халфлинг (Полурослик)','Халфлинг','Полурослик','Человек','Эльф','Драконорождённый','Полуэльф'];
   const woodElf=species==='Эльф'&&[f.subrace,f.elfLineageUI].includes('Лесной эльф');
   const baseSpeed=woodElf?35:standardSpeedSpecies.includes(species)?30:Number(value(s.vitality?.speed)||30);
-  const speed=config.speedFeet??baseSpeed,equipment=inventory(source);
+  const speed=(config.speedFeet??baseSpeed)+(profile.kind==='monk'&&level>=2?10:0),equipment=inventory(source);
+  if(profile.kind==='monk'&&(value(s.vitality?.shield)||equipment.some(line=>/доспех|кольчуга|латы/i.test(line))))throw Error('Для монаха в доспехах или со щитом нужна отдельная проверка отключённых боевых искусств и движения.');
   const vitality={hpMax:profile.die+stats.con.mod+(level-1)*Math.max(1,Math.floor(profile.die/2)+1+stats.con.mod),hitDice:level+'d'+profile.die,hitDie:profile.die,temp:Number(value(s.vitality?.['hp-temp'])||0)};
    const weaponRows=attacks(source,stats,pb,config,level,profile.kind);
   const coinNames={cp:'мм',sp:'см',ep:'эм',gp:'зм',pp:'пм'};
@@ -149,14 +160,17 @@
   const weaknessEffect=config.weaknessEffect??(effectStart>=0?weakness.slice(effectStart).trim():'');
   return {identity:{name:source.name,className,species,lineage:f.subrace||'',background:value(s.info.background)||f.background||'',playerName:value(s.info.playerName),size:value(s.info.size)==='small'?'Маленький':'Средний'},level,profile,abilities:stats,pb,skills,expertise,
    movement:{feet:speed,cells:speed/5,boostedCells:(speed+10)/5},combat:{ac:armor(source,stats,config),initiative:signed(stats.dex.mod+(alert?pb:0)),passivePerception:10+skills.perception.total,darkvisionCells:Number(value(s.vitality?.darkvision)||0)/5},vitality,
-   spellcasting:{ability:ABILITIES[profile.ability],mod:spellmod,modSigned:signed(spellmod),dc:profile.kind==='fighter'?null:8+pb+spellmod,attack:pb+spellmod,attackSigned:signed(pb+spellmod),slots:profile.slots[level-1],cantrips,prepared,spellbook},
+   spellcasting:{ability:ABILITIES[profile.ability],mod:spellmod,modSigned:signed(spellmod),dc:['fighter','barbarian','monk'].includes(profile.kind)?null:8+pb+spellmod,attack:pb+spellmod,attackSigned:signed(pb+spellmod),slots:profile.slots[level-1],cantrips,prepared,spellbook},
    resources:{inspiration:Math.max(1,stats.cha.mod),tinkering:Math.max(1,stats.int.mod),...(species==='Шифтер (Зверолюд)'?{shiftingTemp:2*pb}:{}),...(druid&&level===2?{wildShape:2}:{})},
+   ...(profile.kind==='monk'?{monk:{focus:level>=2?level:0,die:'1d6',dc:8+pb+stats.wis.mod,grappleDc:8+pb+stats.dex.mod,dashCells:2*speed/5}}:{}),
+   ...(profile.kind==='barbarian'?{barbarian:{rages:2,rageDamage:2}}:{}),
+   ...(species==='Драконорождённый'?{dragonborn:dragonbornRules(f.subrace||f.genericLineageUI,stats,pb)}:{}),
    ...(druid?{druid:{magician,natureBonus,forms:state.wildShapeForms||[],originCantrips,originSpell:originMagic?.spell,originAbility:ABILITIES[originMagic?.ability],originMod:stats[originMagic?.ability]?.mod,originDc:8+pb+(stats[originMagic?.ability]?.mod??0),originAttackSigned:signed(pb+(stats[originMagic?.ability]?.mod??0))}}:{}),
    narrative:{hook:f.characterHook||plain(s.text?.['notes-1']?.value?.data),reason:f.characterReason||plain(s.text?.quests?.value?.data),past:f.characterPast||plain(s.text?.background?.value?.data),weakness:effectStart>=0?weakness.slice(0,effectStart).trim():weakness,weaknessEffect,appearance:f.appearance||plain(s.text?.appearance?.value?.data)},
-   equipment,weaponRows,weaponProficiencies:[['Простое оружие',Boolean(value(s.prof?.['weapon-simple']))],['Воинское оружие',Boolean(value(s.prof?.['weapon-martial']))]],coins:Object.entries(coinNames).map(([key,label])=>[label,Number(config.startingCoins?.[key]??value(s.coins?.[key]))]),proficiencies:plain(s.text?.prof?.value?.data),
+   equipment,weaponRows,weaponProficiencies:profile.kind==='monk'?[['Простое оружие',true],['Воинское оружие со свойством «лёгкое»',true]]:[['Простое оружие',Boolean(value(s.prof?.['weapon-simple']))],['Воинское оружие',Boolean(value(s.prof?.['weapon-martial']))]],coins:Object.entries(coinNames).map(([key,label])=>[label,Number(config.startingCoins?.[key]??value(s.coins?.[key]))]),proficiencies:Object.entries(config.languageReplacements||{}).reduce((text,[from,to])=>text.replaceAll(from,to),plain(s.text?.prof?.value?.data)),
    materials:{identifyNote:equipment.some(x=>/жемчуж/i.test(x))?'Проверьте, что записанная жемчужина стоит не менее 100 зм.':'В записанном инвентаре нет жемчужины для этого заклинания.'},
    selections:{speciesSkills:selectedFields(f,'speciesSkill').join(', '),skilled:selectedFields(f,'originSkilled').map(x=>x.replace(/^skill:/,'')).join(', '),tools:selectedFields(f,'tool'),backgroundBonuses:Object.entries(state.backgroundBonuses||{}).filter(([,n])=>n).map(([k,n])=>ABILITIES[k]+' '+signed(n)).join(', '),plans:jsonField(f.classDecision1,[]),active:jsonField(f.classDecision2,[])},rock,
-   feats:{skilled:/Одар[её]нный/i.test(featText),crafter:/Мастеровой/i.test(featText),alert},
+   feats:{skilled:/Одар[её]нный/i.test(featText),crafter:/Мастеровой/i.test(featText),lucky:/Везучий/i.test(featText),alert},
    items:{repeating:{attack:signed(stats.dex.mod+(weaponRows.find(w=>w.rule==='musket')?.proficient?pb:0)+1),damage:'1d12'+signed(stats.dex.mod+1)}}};
  }
  function components(text){const names={В:'Вербальный',V:'Вербальный',С:'Соматический',S:'Соматический',М:'Материальный',M:'Материальный'};return String(text||'').replace(/(?<![a-zа-яё])([ВСМVSM])(?=\s*(?:,|\(|$))/gi,token=>names[token.toUpperCase()]||token);}
@@ -197,6 +211,7 @@
    let item=line;
    let category=categories.find(([,pattern])=>pattern.test(line))?.[0]||'Походное снаряжение';
    for(const weapon of c.weaponRows){
+    if(weapon.rule==='unarmed')continue;
     const {hands,inventoryName}=WEAPONS[weapon.rule];
     const alias=inventoryName&&item.match(inventoryName);
     const index=inventoryName?(alias?.index??-1):item.toLowerCase().indexOf(weapon.name.toLowerCase());
@@ -223,13 +238,13 @@
    '<b>Находчивый.</b> После долгого отдыха получаете Героическое вдохновение. Потратьте его сразу после броска любой кости, чтобы перебросить её и использовать новый результат. Если вдохновение уже есть, новое можно передать другому персонажу игрока, у которого его нет.',
    '<b>Умелый.</b> Одно дополнительное владение навыком.',
    '<b>Гибкий.</b> Дополнительная черта происхождения.'
-  ):turnAware(c.rock?block('Скальный гном','<b>Тёмное зрение</b> (число - в боевых показателях): в тусклом свете видите как при ярком, в темноте - как при тусклом, оттенками серого.','<b>Гномья хитрость:</b> преимущество на все спасброски Интеллекта, Мудрости и Харизмы.','<b>Заводное устройство:</b> 10 минут сотворения Фокусов, Крошечное устройство с КД 5 и 1 хитом. Выберите один конкретный эффект Фокусов. Любое существо активирует его бонусным действием с касанием. Не более трёх устройств одновременно; каждое распадается через 8 часов либо при разборке касанием с действием Использование.'):c.identity.species==='Ченжлинг'?block('Ченжлинг','Тип - Фея. <b>Перевёртыш - действие.</b> Измените внешность и голос, включая окраску, пол, волосы, рост, вес и размер между Маленьким и Средним. Можно выглядеть представителем другого вида, но остальные игровые показатели не меняются. Нельзя копировать личность, которую вы никогда не видели. Расположение конечностей должно остаться примерно тем же; одежда и снаряжение не меняются.','Преимущество на проверки Харизмы в изменённом облике; облик сохраняется до возвращения в истинный действием. Использована версия из Eberron: Forge of the Artificer.'):c.identity.species==='Эльф'?block('Высший эльф','Тип - Фея. <b>Тёмное зрение</b> (число - в боевых показателях): в тусклом свете видите как при ярком, в темноте - как при тусклом, оттенками серого. <b>Наследие фей:</b> преимущество на спасброски, чтобы избежать состояния «Очарованный» или прекратить его действие.','<b>Транс:</b> обычный сон не требуется, магия не может усыпить. Долгий отдых можно завершить за 4 часа медитации, оставаясь в сознании.','<b>Врождённая магия высшего эльфа:</b> известен один заговор из списка волшебника (включён в книгу заклинаний); заклинательная характеристика - Интеллект.'):textBlock('Способности вида',plain(source.sheet.text?.allies?.value?.data)));
+  ):turnAware(c.rock?block('Скальный гном','<b>Тёмное зрение</b> (число - в боевых показателях): в тусклом свете видите как при ярком, в темноте - как при тусклом, оттенками серого.','<b>Гномья хитрость:</b> преимущество на все спасброски Интеллекта, Мудрости и Харизмы.','<b>Заводное устройство:</b> 10 минут сотворения Фокусов, Крошечное устройство с КД 5 и 1 хитом. Выберите один конкретный эффект Фокусов. Любое существо активирует его бонусным действием с касанием. Не более трёх устройств одновременно; каждое распадается через 8 часов либо при разборке касанием с действием Использование.'):c.identity.species==='Ченжлинг'?block('Ченжлинг','Тип - Фея. <b>Перевёртыш - действие.</b> Измените внешность и голос, включая окраску, пол, волосы, рост, вес и размер между Маленьким и Средним. Можно выглядеть представителем другого вида, но остальные игровые показатели не меняются. Нельзя копировать личность, которую вы никогда не видели. Расположение конечностей должно остаться примерно тем же; одежда и снаряжение не меняются.','Преимущество на проверки Харизмы в изменённом облике; облик сохраняется до возвращения в истинный действием. Использована версия из Eberron: Forge of the Artificer.'):c.identity.species==='Эльф'?block('Высший эльф','Тип - Фея. <b>Тёмное зрение</b> (число - в боевых показателях): в тусклом свете видите как при ярком, в темноте - как при тусклом, оттенками серого. <b>Наследие фей:</b> преимущество на спасброски, чтобы избежать состояния «Очарованный» или прекратить его действие.','<b>Транс:</b> обычный сон не требуется, магия не может усыпить. Долгий отдых можно завершить за 4 часа медитации, оставаясь в сознании.','<b>Врождённая магия высшего эльфа:</b> известен один заговор из списка волшебника (включён в книгу заклинаний); заклинательная характеристика - Интеллект.'):c.identity.species==='Полуэльф'?block('Полуэльф','<b>Тип:</b> Гуманоид. <b>Тёмное зрение:</b> в пределах {{combat.darkvisionCells}} клет. в тусклом свете видите как при ярком, в темноте — как при тусклом, оттенками серого.','<b>Наследие фей:</b> преимущество на спасброски против очарования; магия не может погрузить вас в сон.'):c.dragonborn?block('Драконорождённый','<b>Тип:</b> Гуманоид. <b>Драконье наследие:</b> {{dragonborn.ancestry}}.','<b>Сопротивление урону.</b> Получаемый урон <i>{{dragonborn.damage}}</i> уменьшается вдвое с округлением вниз.','<b>Тёмное зрение:</b> в пределах {{combat.darkvisionCells}} клет. в тусклом свете видите как при ярком, в темноте — как при тусклом, оттенками серого.'):textBlock('Способности вида',plain(source.sheet.text?.allies?.value?.data)));
   const alertFeature=block('Бдительный',
    'При броске инициативы прибавьте бонус владения. Эта прибавка уже учтена в боевых показателях.',
    'Сразу после броска можно обменяться итогом инициативы с одним согласным союзником в том же бою, если оба дееспособны.'
   );
   const originText=plain(source.sheet.text?.feats?.value?.data).trim();
-  const origin=c.feats.skilled||kind==='fighter'?null:c.feats.crafter?block('Происхождение · Мастеровой',
+  const origin=c.feats.skilled||['fighter','barbarian','monk'].includes(kind)?null:c.feats.crafter?block('Происхождение · Мастеровой',
    '<b>{{identity.background}}.</b> Скидка 20% на немагические покупки. После долгого отдыха можно изготовить один предмет, распадающийся после следующего отдыха; инструменты должны быть у вас и освоены.'
   ):originText?textBlock('Происхождение',c.identity.background,originText):null;
   const skillRows=[];
@@ -241,11 +256,11 @@
   const combatRows=[['Класс доспеха',c.combat.ac],['Инициатива',c.combat.initiative],['Скорость',c.movement.cells+' клет.']];
   if(c.combat.darkvisionCells>0)combatRows.push(['Тёмное зрение',c.combat.darkvisionCells+' клет.']);
   combatRows.push(['Размер',c.identity.size],['Максимум хитов',c.vitality.hpMax],['Кость хитов',c.vitality.hitDice],['Ячейки 1-го уровня',c.spellcasting.slots],['Пассивное Восприятие',c.combat.passivePerception]);
-  if(kind==='fighter')combatRows.splice(combatRows.findIndex(row=>row[0]==='Ячейки 1-го уровня'),1);
+  if(['fighter','barbarian','monk'].includes(kind))combatRows.splice(combatRows.findIndex(row=>row[0]==='Ячейки 1-го уровня'),1);
   if(Number.isFinite(c.spellcasting.dc))combatRows.push(['Сл заклинаний',c.spellcasting.dc]);
   const combatBlock={...table('Боевые показатели',combatRows),paragraphs:['Долгий отдых возвращает все хиты, ячейки заклинаний и использования способностей.'],summary:true};
-  if(kind==='fighter')combatBlock.paragraphs=['Долгий отдых возвращает все хиты и использования способностей.'];
-  const attacksBlock={...table('Атаки',c.weaponRows.map(w=>[w.name,w.attackType,w.attackFormula,w.damage,w.type]),['Оружие','Тип атаки','Атака','Урон','Тип урона']),paragraphs:['ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз.',...(kind==='druid'&&c.weaponRows.some(w=>w.rule==='quarterstaff')?['Боевой посох в двух руках: 1d8'+(c.abilities.str.mod?signed(c.abilities.str.mod):'')+' дробящего урона. Со щитом посох держат одной рукой.']:[])]};
+  if(['fighter','barbarian','monk'].includes(kind))combatBlock.paragraphs=['Долгий отдых возвращает все хиты и использования способностей.'];
+  const attacksBlock={...table('Атаки',c.weaponRows.map(w=>[w.name,w.attackType,w.attackFormula,w.damage,w.type]),['Оружие','Тип атаки','Атака','Урон','Тип урона']),weaponHands:Object.fromEntries(c.weaponRows.filter(w=>w.rule!=='unarmed').map(w=>[w.name,WEAPONS[w.rule].hands==='двуручное'?'2':WEAPONS[w.rule].hands.startsWith('универсальное')?'1/2':'1'])),paragraphs:['ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз.',...(kind==='druid'&&c.weaponRows.some(w=>w.rule==='quarterstaff')?['Боевой посох в двух руках: 1d8'+(c.abilities.str.mod?signed(c.abilities.str.mod):'')+' дробящего урона. Со щитом посох держат одной рукой.']:[])]};
   const characterBlock=textBlock('Характер',c.narrative.hook,c.narrative.reason,c.narrative.past,c.narrative.weakness);
   if(kind==='fighter'&&c.narrative.appearance)characterBlock.text.unshift(c.narrative.appearance);
   if(c.narrative.weaknessEffect)characterBlock.paragraphs=['<i>{{narrative.weaknessEffect}}</i>'];
@@ -274,6 +289,27 @@
    gear.columns[1].push(gear.columns[0].pop());
   }
   gear.columns=gear.columns.filter(column=>column.length);
+  if(kind==='monk'){
+   if(gear.columns.length===1)gear.columns.push([]);
+   gear.columns[0][0].paragraphs.push('Доспехи и щиты: владения нет.');
+   gear.columns[1].push(block('Свойства оружия',
+    'Копьё — универсальное оружие: можно держать одной или двумя руками. Двумя руками урон 1d8 + {{abilities.dex.mod}} <i>колющего</i>, одной — {{monk.die}} + {{abilities.dex.mod}}. Метание — 4/12 клет. Боевыми искусствами для атаки и урона используется Ловкость.',
+    'Кинжалы — лёгкое, фехтовальное, метательное оружие. Метание — 4/12 клет. Боевые искусства позволяют наносить {{monk.die}} + {{abilities.dex.mod}} урона <i>колющего</i>. Мастерства оружия у монаха нет.',
+    'Первое число дальности — обычная дистанция, второе — предельная. За пределами обычной дистанции дальнобойная атака совершается с помехой; за пределами максимальной невозможна. Видящий вас дееспособный враг в пределах 1 клет. также создаёт помеху дальнобойным атакам.',
+    'Лёгкое оружие позволяет после атаки им действием Атака атаковать другим лёгким оружием бонусным действием. К этой дополнительной атаке положительный модификатор Ловкости не добавляется: урон {{monk.die}}. Бонусный безоружный удар от Боевых искусств наносит полный урон и не требует предварительной атаки. За ход доступно только одно бонусное действие.'));
+   return [page,monkFeatures(c),gear];
+  }
+  if(kind==='barbarian'){
+   if(gear.columns.length===1)gear.columns.push([]);
+   gear.columns[0][0].paragraphs.push('Доспехи: лёгкие и средние доспехи, щиты.');
+   gear.columns[1].push(block('Свойства оружия',
+    'Секира: двуручное, тяжёлое оружие. Для атаки нужны две руки; при Силе ниже 13 броски атаки совершаются с помехой.',
+    'Одноручные топоры: лёгкое, метательное оружие. После атаки лёгким оружием действием Атака можно бонусным действием атаковать другим лёгким оружием. Без специального боевого стиля к урону этой дополнительной атаки не прибавляется положительный модификатор характеристики: 1d6, а в Ярости — 1d6 + {{barbarian.rageDamage}}.',
+    'Копьё наносит 1d6 + {{abilities.str.mod}} урона <i>колющего</i> одной рукой или 1d8 + {{abilities.str.mod}} двумя руками. Метание копья и топора использует Силу.',
+    'Для выстрела лёгким арбалетом нужны две руки и болт. Свойство «Перезарядка» позволяет выпустить только один болт действием, бонусным действием или реакцией, независимо от количества атак.',
+    'Первое число дальности — обычная дистанция, второе — предельная. За пределами обычной дистанции дальнобойная атака совершается с помехой; за пределами максимальной невозможна. Видящий вас дееспособный враг в пределах 1 клет. также создаёт помеху дальнобойным атакам.'));
+   return [page,barbarianFeatures(c,source,config),gear];
+  }
   if(kind==='fighter'){
    if(gear.columns.length===1)gear.columns.push([]);
    gear.columns[0][0].paragraphs.push('Доспехи: лёгкие, средние и тяжёлые доспехи, щиты.','Дебошир: владение импровизированным оружием.');
@@ -291,6 +327,69 @@
   spellPage.columns[0].push({...table('Заклинания · краткий список',[...c.spellcasting.cantrips,...c.spellcasting.prepared].map(k=>{const sp=catalog[k];return [sp.name+(sp.level===0?' · заговор':' · '+sp.level+'-й ур.'),summaryOf(sp,c.spellcasting.dc),String(sp.castingTime).split(';')[0]];}),['Заклинание','Суть','Время']),summary:true},spellUsage,classFeature);
   let weights=[JSON.stringify(spellPage.columns[0]).length,0];for(const sp of all){const col=weights[0]<=weights[1]?0:1;spellPage.columns[col].push(sp);weights[col]+=JSON.stringify(sp).length;}
   return [page,spellPage,...(c.druid?.originSpell?[druidOriginPage(c,catalog)]:[]),gear];
+ }
+ function monkFeatures(c){
+  const columns=[[
+   block('Боевые искусства','<b>Пассивно · бесплатно.</b> Действуют без доспеха и щита, когда вы безоружны или держите только монашеское оружие: простое ближнее оружие и лёгкое воинское ближнее оружие.',
+    'Для атак и урона безоружных ударов и монашеского оружия можно использовать Ловкость вместо Силы. Кость урона можно заменить на {{monk.die}}; рассчитанные значения уже указаны в таблице атак.',
+    '<b>Бонусное действие · бесплатно.</b> Можно совершить один безоружный удар с полным уроном {{monk.die}} + {{abilities.dex.mod}}. Предварительно выполнять действие Атака не требуется.'),
+   block('Защита без доспехов','<b>Пассивно · бесплатно.</b> Без доспеха и щита КД = 10 + ЛОВ ({{abilities.dex.signed}}) + МДР ({{abilities.wis.signed}}). КД {{combat.ac}} уже учтена в боевых показателях.')
+  ],[
+   block('Захват и толчок','<b>Вместо урона безоружного удара · бесплатно.</b> Цель в пределах 1 клет. не более чем на одну категорию размера крупнее вас совершает спасбросок Силы или Ловкости на свой выбор против Сл {{monk.grappleDc}}. Боевые искусства позволяют использовать Ловкость при расчёте этой Сл.',
+    '<b>Захват.</b> Нужна свободная рука. При провале цель получает состояние «Схваченный»: скорость 0, броски атак по существам кроме вас — с помехой. Для выхода цель может действием проверить Атлетику или Акробатику против той же Сл. Захват заканчивается, если вы Недееспособны или цель выходит из досягаемости. Перемещая цель, тратьте дополнительно 1 клет. движения за каждую клетку, если цель не Крошечная и не меньше вас на две категории размера.',
+    '<b>Толчок.</b> При провале оттолкните цель на 1 клет. от себя или сбейте с ног: состояние «Лежащий». Чтобы встать, цель тратит половину скорости.')
+  ]];
+  if(c.feats.lucky)columns[0].push({...block('Везучий','<b>При броске · 1 очко везения из {{pb}} за долгий отдых.</b> При своей проверке характеристики, броске атаки или спасброске можно потратить очко, чтобы получить преимущество. При броске атаки другого существа по вам можно потратить очко, чтобы дать этой атаке помеху. Отдельное действие или реакция не требуются. Все очки возвращаются после долгого отдыха.'),cost:'использование'});
+  return {title:'Способности · '+c.identity.name,subtitle:'Монах 1-го уровня',label:'Способности · 1-й уровень',badge:'',ctx:c,columns};
+ }
+ function monkAdvancement(base,next){
+  return [{title:next.identity.name+' · 2-й уровень',subtitle:'Изменения к основному листу 1-го уровня',label:'Повышение уровня · 1 → 2',badge:' · 2-й уровень',ctx:next,columns:[[
+   {...table('Что изменяется',[['Максимум хитов',base.vitality.hpMax+' → '+next.vitality.hpMax],['Кость хитов',base.vitality.hitDice+' → '+next.vitality.hitDice],['Скорость без доспеха и щита',base.movement.cells+' → '+next.movement.cells+' клет.'],['Очки фокусировки','Нет → '+next.monk.focus]]),summary:true},
+   {...block('Фокусировка монаха','<b>Общий ресурс.</b> {{monk.focus}} очка фокусировки, восстанавливаемые после долгого отдыха. Общая Сл способностей монаха = 8 + НАВ (+{{pb}}) + МДР ({{abilities.wis.signed}}) = {{monk.dc}}. Захват и толчок используют отдельную Сл {{monk.grappleDc}}, рассчитанную через Ловкость.'),summary:true},
+   {...block('Шквал ударов','<b>Бонусное действие · 1 очко фокусировки.</b> Совершите два безоружных удара. Каждый: атака d20 + ЛОВ ({{abilities.dex.signed}}) + НАВ (+{{pb}}), урон {{monk.die}} + {{abilities.dex.mod}} <i>дробящий</i>. Предварительное действие Атака не требуется. Это одно бонусное действие вместо одиночного бонусного удара, а не в дополнение к нему.'),cost:'использование'},
+   block('Движение без доспехов','<b>Пассивно · бесплатно.</b> Без доспеха и щита скорость увеличивается на 2 клет. Текущая скорость — {{movement.cells}} клет. Общий запас движения при одном Рывке — {{monk.dashCells}} клет.')
+  ],[
+   {...block('Терпеливая оборона','<b>Бонусное действие · бесплатно или 1 очко фокусировки.</b> Бесплатно выполните Отход: до конца хода ваше перемещение не провоцирует атаки. За 1 очко одновременно выполните Отход и Уклонение.',
+    'Уклонение до начала вашего следующего хода даёт помеху броскам атаки по вам, если вы видите атакующего, и преимущество на спасброски Ловкости. Эффект Уклонения теряется при состоянии «Недееспособный» или скорости 0.'),cost:'бесплатно · использование'},
+   {...block('Поступь ветра','<b>Бонусное действие · бесплатно или 1 очко фокусировки.</b> Бесплатно выполните Рывок: получите дополнительное движение, равное вашей скорости. За 1 очко одновременно выполните Рывок и Отход, а дистанция прыжков удваивается до конца хода. Прыжки расходуют обычный запас движения.'),cost:'бесплатно · использование'},
+   {...block('Необычный метаболизм','<b>При броске инициативы · 1 использование за долгий отдых.</b> Можно восстановить все очки фокусировки и одновременно вылечить {{monk.die}} + {{level}} хитов. Это не происходит автоматически при каждом броске инициативы.'),cost:'использование'},
+   {...block('Без изменений','КД, инициатива, бонусы навыков и атак, кость боевых искусств, тёмное зрение и очки везения не меняются.'),summary:true}
+  ]]}];
+ }
+ function dragonbornRules(lineage,stats,pb){
+  const types={'Чёрный':'кислотой','Медный':'кислотой','Синий':'электричеством','Бронзовый':'электричеством','Латунный':'огнём','Золотой':'огнём','Красный':'огнём','Зелёный':'ядом','Серебряный':'холодом','Белый':'холодом'};
+  const ancestry=Object.keys(types).find(key=>String(lineage).startsWith(key));
+  if(!ancestry)throw Error('Выберите проверенное драконье наследие.');
+  return {ancestry:ancestry.toLowerCase()+' дракон',damage:types[ancestry],dc:8+stats.con.mod+pb,uses:pb};
+ }
+ function barbarianFeatures(c,source,config){
+  const selected=config.weaponMastery||selectedFields(source.fields,'weaponMastery');
+  const rules={
+   'Секира':'<b>Секира · Рассечение.</b> После попадания ближней атакой можно совершить ещё одну ближнюю атаку секирой по другому существу в пределах 1 клет. от первой цели и в вашей досягаемости. Один раз за ход. При попадании не прибавляйте положительный модификатор Силы к урону: 1d12, а в Ярости — 1d12 + {{barbarian.rageDamage}}. Отрицательный модификатор прибавляется.',
+   'Одноручный топор':'<b>Одноручный топор · Досаждение.</b> После попадания с нанесением урона следующая атака по этой цели до конца вашего следующего хода совершается с преимуществом.'
+  };
+  if(selected.length!==2||new Set(selected).size!==2||selected.some(name=>!rules[name]))throw Error('Варвару нужны два проверенных мастерства ближнего оружия.');
+  const columns=[[
+   {...block('Ярость','<b>Бонусное действие · 1 использование из {{barbarian.rages}} за долгий отдых.</b> Войдите в Ярость без тяжёлого доспеха. Все использования восстанавливаются после долгого отдыха.',
+    'Сопротивление урону <i>дробящему</i>, <i>колющему</i> и <i>рубящему</i>: получаемый урон этих типов делится пополам с округлением вниз. Преимущество на проверки и спасброски Силы.',
+    'К урону оружием или безоружным ударом при атаке через Силу прибавляется +{{barbarian.rageDamage}}. К атаке арбалетом и дыханию прибавка не применяется. Нельзя сотворять заклинания или поддерживать концентрацию.',
+    'Ярость длится до конца следующего хода. На последующих ходах продлевайте её броском атаки по врагу, принуждением врага к спасброску или бонусным действием. Продление действует до конца следующего хода; общий предел — 10 минут (100 ходов). Тяжёлый доспех или состояние «Недееспособный» немедленно прекращают Ярость.'),cost:'использование'},
+   block('Защита без доспехов','<b>Пассивно · бесплатно.</b> Без доспеха КД = 10 + ЛОВ ({{abilities.dex.signed}}) + ТЕЛ ({{abilities.con.signed}}). Щит разрешён. Текущая КД {{combat.ac}} уже учтена в боевых показателях.')
+  ],[
+   block('Мастерство оружия','<b>Пассивно · бесплатно.</b> Два выбранных вида простого или воинского ближнего оружия. После долгого отдыха можно заменить один выбранный вид.',...selected.map(name=>rules[name]))
+  ]];
+  if(c.dragonborn)columns[1].push({...block('Оружие дыхания','<b>Основное действие · 1 использование из {{dragonborn.uses}} за долгий отдых.</b> В свой ход действием Атака замените одну атаку выдохом. Каждый раз выбирайте конус длиной 3 клет. или линию длиной 6 клет. и шириной 1 клет.',
+   'Каждое существо в области совершает спасбросок Ловкости Сл {{dragonborn.dc}}: при провале получает 1d10 урона <i>{{dragonborn.damage}}</i>, при успехе — половину с округлением вниз. Все использования восстанавливаются после долгого отдыха. Дыхание не является заклинанием и доступно в Ярости.'),cost:'использование'});
+  return {title:'Способности · '+c.identity.name,subtitle:'Варвар 1-го уровня',label:'Способности · 1-й уровень',badge:'',ctx:c,columns};
+ }
+ function barbarianAdvancement(base,next){
+  return [{title:next.identity.name+' · 2-й уровень',subtitle:'Изменения к основному листу 1-го уровня',label:'Повышение уровня · 1 → 2',badge:' · 2-й уровень',ctx:next,columns:[[
+   {...table('Что изменяется',[['Максимум хитов',base.vitality.hpMax+' → '+next.vitality.hpMax],['Кость хитов',base.vitality.hitDice+' → '+next.vitality.hitDice]]),summary:true},
+   block('Чувство опасности','<b>Пассивно · бесплатно.</b> Спасброски Ловкости совершаются с преимуществом, пока вы не имеете состояния «Недееспособный».')
+  ],[
+   block('Безрассудная атака','<b>При первой атаке своего хода · бесплатно.</b> При первом броске атаки в свой ход можно объявить безрассудную атаку: до начала вашего следующего хода броски атак через Силу совершаются с преимуществом, но и броски атак по вам — с преимуществом. Работает и с метанием через Силу; Ярость не требуется.'),
+   {...block('Без изменений','КД, скорость, инициатива, бонусы навыков и атак сохраняются. Ярость: {{barbarian.rages}} использования за долгий отдых, +{{barbarian.rageDamage}} к урону атак через Силу.'+(next.dragonborn?' Дыхание: 1d10 урона, Сл {{dragonborn.dc}}, {{dragonborn.uses}} использования за долгий отдых.':'')),summary:true}
+  ]]}];
  }
  function fighterFeatures(c,source){
   if(source.fields.classDecision0!=='Перехват')throw Error('Добавьте проверенное описание выбранного боевого стиля воина.');
@@ -355,6 +454,8 @@
  }
  function advancement(base,next,source,config,catalog){
   if(next.profile.kind==='fighter')return fighterAdvancement(base,next);
+  if(next.profile.kind==='barbarian')return barbarianAdvancement(base,next);
+  if(next.profile.kind==='monk')return monkAdvancement(base,next);
   const changed=Object.keys(SKILLS).filter(k=>base.skills[k].total!==next.skills[k].total);
   const fresh=next.spellcasting.prepared.filter(k=>!base.spellcasting.prepared.includes(k));
   const gain=next.vitality.hpMax-base.vitality.hpMax;next.vitality.gain=gain;
@@ -378,9 +479,37 @@
   }
   return pages;
  }
+ function resourceSummary(c,catalog){
+  const items=[];
+  const add=(key,count,label)=>{if(count>0)items.push({key,count,label});};
+  const kind=c.profile.kind;
+  add('spell-slots-1',c.spellcasting.slots,'Ячейки заклинаний 1-го уровня');
+  if(kind==='bard')add('bardic-inspiration',c.resources.inspiration,'Бардовское вдохновение · d6');
+  if(kind==='artificer'){
+   add('magical-tinkering',c.resources.tinkering,'Магия вещей');
+   if(c.level>=2)add('replicas',2,'Реплики одновременно');
+  }
+  if(kind==='fighter'){
+   add('second-wind',2,'Второе дыхание');
+   if(c.level>=2)add('action-surge',1,'Всплеск действий');
+  }
+  if(c.barbarian)add('rage',c.barbarian.rages,'Ярость');
+  if(c.monk){
+   add('focus',c.monk.focus,'Очки фокусировки');
+   if(c.level>=2)add('uncanny-metabolism',1,'Необычный метаболизм');
+  }
+  add('wild-shape',c.resources.wildShape,'Дикий облик');
+  if(c.druid?.originSpell)add('origin-spell-free',1,(catalog[c.druid.originSpell]?.name||'Заклинание происхождения')+' · бесплатно');
+  if(c.feats.lucky)add('luck-points',c.pb,'Очки везения');
+  if(c.dragonborn)add('breath-weapon',c.dragonborn.uses,'Оружие дыхания');
+  return items;
+ }
  function build(raw,config={},catalog={}){
   const source=parse(raw),base=context(source,config,1,catalog),next=context(source,config,2,catalog);
-  return {source,base,next,main:mainPages(base,source,config,catalog),appendix:advancement(base,next,source,config,catalog)};
+  const main=mainPages(base,source,config,catalog),appendix=advancement(base,next,source,config,catalog);
+  for(const page of main.slice(1,-1))page.resourceSummary=resourceSummary(base,catalog);
+  for(const page of appendix)page.resourceSummary=resourceSummary(next,catalog);
+  return {source,base,next,main,appendix};
  }
  return {build,parse,context,normalize,components,withTurns,get,signed,modifier:mod,ABILITIES,SKILLS};
 });

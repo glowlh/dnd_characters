@@ -202,17 +202,17 @@
  }
  function spellBlock(key,catalog,freeCasting=false){
   const sp=catalog[key],duration=String(sp.duration||''),concentrationTag=/^Концентрация(?:\s*[,;:]\s*|\s+|$)/i;
-  return {title:sp.name,cost:freeCasting?'бесплатно':costMark(sp),paragraphs:[`<b>Концентрация:</b> ${concentrationTag.test(duration)?'да':'нет'}<br><b>${actionLabel(sp)} · ${freeCasting?'бесплатно':costLabel(sp)}.</b> ${sp.level===0?'Заговор':'Уровень '+sp.level} · ${sp.school}<br><b>Сотворение:</b> ${sp.castingTime} · <b>Дистанция:</b> ${sp.range}<br><b>Компоненты:</b> ${components(sp.components)}<br><b>Длительность:</b> ${withTurns(duration.replace(concentrationTag,''))}`,...sp.body.matchAll(/<p>(.*?)<\/p>/gs)].map(x=>Array.isArray(x)?x[1]:x)};
+  return {title:sp.name,cost:freeCasting?'без ячейки':costMark(sp),paragraphs:[`<b>Концентрация:</b> ${concentrationTag.test(duration)?'да':'нет'}<br><b>${actionLabel(sp)} · ${freeCasting?'без ячейки':costLabel(sp)}.</b> ${sp.level===0?'Заговор':'Уровень '+sp.level} · ${sp.school}<br><b>Сотворение:</b> ${sp.castingTime} · <b>Дистанция:</b> ${sp.range}<br><b>Компоненты:</b> ${components(sp.components)}<br><b>Длительность:</b> ${withTurns(duration.replace(concentrationTag,''))}`,...sp.body.matchAll(/<p>(.*?)<\/p>/gs)].map(x=>Array.isArray(x)?x[1]:x)};
  }
  function summaryOf(sp,dc){
   if(sp.summary)return sp.summary.replaceAll('{{spellcasting.dc}}',String(dc));
   const text=String(sp.body||'').replaceAll('{{spellcasting.dc}}',String(dc)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   return text.length>90?text.slice(0,90).replace(/\s\S*$/,'')+'…':text;
  }
- function equipmentItems(c,catalog){
+ function equipmentItems(c,catalog,config={}){
   const norm=text=>String(text).toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').replace(/[.;]+$/,'').trim();
   const rules=Object.entries(catalog.items||{}),items=new Map();
-  const game=c.selections.tools.find(name=>/^(?:карты|игральные карты|драконьи шахматы|кости|игральные кости|ставка тр[её]х драконов)$/i.test(name));
+  const game=config.gamingSet||c.selections.tools.find(name=>/^(?:карты|игральные карты|драконьи шахматы|кости|игральные кости|ставка тр[её]х драконов)$/i.test(name));
   function add(raw,pack=''){
    let name=raw.trim(),quantity=1;if(!name)return;
    const annotated=name.match(/\(([0-9]+(?:[.,][0-9]+)?)\s*(зм|см|мм)\)/i);
@@ -292,8 +292,10 @@
    [combatBlock,skillsBlock],
    [attacksBlock,species,...(c.feats.alert?[alertFeature]:[]),...(origin?[origin]:[]),characterBlock]
   ]};
+  if(config.overviewLayout)page.layout=config.overviewLayout;
+  if(config.overviewPortrait)page.portrait=config.overviewPortrait;
   const gear={title:c.identity.name+' · владения и снаряжение',subtitle:'',label:'Снаряжение · '+c.level+'-й уровень',badge:'',ctx:c,columns:[
-   [{...block('Владения и языки',c.proficiencies,...(kind==='druid'?[c.druid.magician?'Доспехи: лёгкие доспехи и щиты.':'Доспехи: лёгкие и средние доспехи, щиты.']:[]),'Оружие: '+c.weaponProficiencies.map(([name,owned])=>name.toLowerCase()+' - '+(owned?'владение есть':'нет')).join('; ')+'. Владение конкретным оружием видно по НАВ в формуле атаки.'),summary:true},equipmentTable(c)],
+   [{...block('Владения и языки',c.proficiencies,...(kind==='druid'?[c.druid.magician?'Доспехи: лёгкие доспехи и щиты.':'Доспехи: лёгкие и средние доспехи, щиты.']:[]),'Оружие: '+c.weaponProficiencies.map(([name,owned])=>name.toLowerCase()+' - '+(owned?'владение есть':'нет')).join('; ')+'.'),summary:true},equipmentTable(c)],
    [...(kind==='artificer'?[table('Быстрое изготовление · освоенные наборы',[['Плотника','Лестница, факел'],['Резчика','Дубинка, палица, посох'],['Каменщика','Блок и лебёдка'],['Кузнеца','Шарики, ведро, калтропы, крюк, котёл'],['Ремонтника','Колокольчик, лопата, трутница']].filter(([name])=>c.selections.tools.some(x=>x.toLowerCase().includes(name.toLowerCase()))||name==='Ремонтника'))]:[]),...(config.equipmentProfiles?.length?[block('Профили оружия',...config.equipmentProfiles.map(x=>`${x.match}: профиль ${WEAPONS[x.rule]?.name||x.rule}; владение - ${x.proficient?'да':'не подтверждено'}; магическая прибавка ${signed(x.magicBonus||0)}. Профиль - согласованное решение для предмета без характеристик в исходных данных.`))]:[])]
   ]};
   if(kind==='druid'){
@@ -523,14 +525,14 @@
    if(c.level>=2)add('uncanny-metabolism',1,'Необычный метаболизм');
   }
   add('wild-shape',c.resources.wildShape,'Дикий облик');
-  if(c.druid?.originSpell)add('origin-spell-free',1,(catalog[c.druid.originSpell]?.name||'Заклинание происхождения')+' · бесплатно');
+  if(c.druid?.originSpell)add('origin-spell-free',1,(catalog[c.druid.originSpell]?.name||'Заклинание происхождения')+' · без ячейки');
   if(c.feats.lucky)add('luck-points',c.pb,'Очки везения');
   if(c.dragonborn)add('breath-weapon',c.dragonborn.uses,'Оружие дыхания');
   return items;
  }
  function build(raw,config={},catalog={},equipmentCatalog={}){
   const source=parse(raw),base=context(source,config,1,catalog),next=context(source,config,2,catalog);
-  base.equipmentItems=equipmentItems(base,equipmentCatalog);next.equipmentItems=equipmentItems(next,equipmentCatalog);
+  base.equipmentItems=equipmentItems(base,equipmentCatalog,config);next.equipmentItems=equipmentItems(next,equipmentCatalog,config);
   const main=mainPages(base,source,config,catalog),appendix=advancement(base,next,source,config,catalog);
   for(const page of main.slice(1,-1))page.resourceSummary=resourceSummary(base,catalog);
   for(const page of appendix)page.resourceSummary=resourceSummary(next,catalog);

@@ -1,5 +1,6 @@
 {
   "rulesEdition": "2024",
+  "overviewLayout": "classic",
   "level2Spell": "longstrider",
   "cantripReplacements": {
     "lss-69677954e00af79ebae585ce": "guidance"

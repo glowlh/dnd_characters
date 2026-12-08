@@ -1,5 +1,6 @@
 {
   "rulesEdition": "2024",
+  "overviewLayout": "classic",
   "sourceDocumentIndex": 0,
   "weaknessEffectStart": "Эффект:",
   "weaknessEffect": "Если Клэм берёт обещание обратно, его следующая проверка Убеждения в разговоре с тем, кому он обещал помочь, совершается с помехой.",

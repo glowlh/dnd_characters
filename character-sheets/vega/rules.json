@@ -1,5 +1,6 @@
 {
   "rulesEdition": "2024",
+  "overviewLayout": "classic",
   "level2Spell": "sanctuary",
   "startingCoins": {"gp": 48},
   "weaknessEffectStart": "При их виде получает состояние «Испуганный»",

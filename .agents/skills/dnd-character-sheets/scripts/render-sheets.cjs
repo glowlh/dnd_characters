@@ -18,7 +18,8 @@ function packageSheets(input,configFile,output){
  if(config.main||config.appendix||config.meta)throw Error('Static sheet models are no longer accepted. Supply rules/choices with --config, not prefilled pages.');
  const spells={...readJson(path.join(assetDir,'spells.json')),...config.spells};
  const rules={...config,itemRules:{...readJson(path.join(assetDir,'items.json')),...config.itemRules}};
- const views=engine.build(source.root,rules,spells);validateBindings(views);
+ const equipmentCatalog=readJson(path.join(assetDir,'equipment-catalog.json'));
+ const views=engine.build(source.root,rules,spells,equipmentCatalog);validateBindings(views);
  const preparePages=pages=>pages.map(({ctx,columns,...page})=>({
   ...page,
   columns:columns.map(column=>column.map(block=>block.paragraphs?{
@@ -50,7 +51,7 @@ function packageSheets(input,configFile,output){
   for(const file of ['sheet-engine.js','sheet-ui.js'])fs.copyFileSync(path.join(assetDir,file),path.join(sharedDirectory,file));
   const sharedTheme=path.join(sharedDirectory,'theme.js');
   if(!fs.existsSync(sharedTheme))fs.copyFileSync(path.join(assetDir,'theme.js'),sharedTheme);
-  fs.writeFileSync(path.join(sharedDirectory,path.basename(out)+'.review.json'),JSON.stringify({sourceSha256:source.sha256,characterName:source.name,rulesEdition:source.root.edition||config.rulesEdition||'2024',sources:config.sources||[],notes:config.notes||[],pipeline:'source JSON -> calculated character.json -> HTML templates in browser'},null,2));
+  fs.writeFileSync(path.join(sharedDirectory,path.basename(out)+'.review.json'),JSON.stringify({sourceSha256:source.sha256,characterName:source.name,rulesEdition:source.root.edition||config.rulesEdition||'2024',sources:[...new Set([...(config.sources||[]),views.base.carryingCapacity.source,...views.base.equipmentItems.map(item=>equipmentCatalog.sources[item.source]).filter(Boolean)])],notes:config.notes||[],pipeline:'source JSON -> calculated character.json -> HTML templates in browser'},null,2));
   return {character,main:path.join(out,'index.html'),appendix:path.join(out,'level-2.html'),styles:sharedStyles,review:path.join(sharedDirectory,path.basename(out)+'.review.json'),pages:{main:views.main.length,appendix:views.appendix.length},views};
 }
 function main(){const a=args(process.argv.slice(2));if(a.model)throw Error('--model is obsolete: use --config rules.json.');if(!a.input||!a.output)throw Error('Usage: node render-sheets.cjs --input character.json --config rules.json --output directory');const {views,...result}=packageSheets(a.input,a.config,a.output);console.log(JSON.stringify(result,null,2));}

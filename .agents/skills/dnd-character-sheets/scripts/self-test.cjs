@@ -1,6 +1,8 @@
 // Regression test: change only input JSON, never the HTML or prefilled page data.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
-const {packageSheets}=require('./render-sheets.cjs'),E=require('../assets/sheet-engine.js');
+const {packageSheets}=require('./render-sheets.cjs'),engine=require('../assets/sheet-engine.js');
+const equipmentCatalog=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../assets/equipment-catalog.json'),'utf8'));
+const E={...engine,build:(raw,config,catalog,items=equipmentCatalog)=>engine.build(raw,config,catalog,items)};
 const {load}=require('./lib.cjs');
 const assets=path.resolve(__dirname,'../assets'),spells=JSON.parse(fs.readFileSync(path.join(assets,'spells.json'),'utf8'));
 const stats={str:8,dex:14,con:15,int:10,wis:12,cha:15};
@@ -27,10 +29,10 @@ assert.equal(fighter.base.weaponRows.find(row=>row.rule==='greatsword').damage,'
 assert.equal(fighter.base.weaponRows.find(row=>row.rule==='lightCrossbow').attack,3);
 assert(!fighter.main.some(page=>page.title.includes('заклинания')));
 assert(fighter.appendix[0].columns.flat().some(block=>block.title==='Тактический разум'));
-const fighterGear=fighter.main.flatMap(page=>page.columns.flat()).find(block=>block.title==='Снаряжение').paragraphs.join(' ');
-assert(fighterGear.includes('Метательное копьё (одноручное)'));
-assert(!fighterGear.includes('Метательное копьё (универсальное'));
-assert(fighterGear.includes('арбалет (двуручное)'));
+const fighterGear=fighter.main.flatMap(page=>page.columns.flat()).find(block=>block.title==='Снаряжение').rows.map(row=>row[0]).join(' ');
+assert(fighterGear.includes('Метательное копьё (1)'));
+assert(!fighterGear.includes('Метательное копьё (1/2)'));
+assert(fighterGear.includes('арбалет (2)'));
 const barbarianSheet=JSON.parse(JSON.stringify(fighterSheet));
 barbarianSheet.info.charClass.value='Варвар';barbarianSheet.info.race.value='Драконорождённый';
 barbarianSheet.text.equipment.value.data.content=[{type:'paragraph',content:[{type:'text',text:'Секира; 4 одноручных топора; Предыстория: Копьё, лёгкий арбалет'}]}];
@@ -75,6 +77,17 @@ const fighterHands=fighter.main.flatMap(p=>p.columns.flat()).find(b=>b.title==='
 assert.equal(fighterHands['Двуручный меч'],'2');assert.equal(fighterHands['Цеп'],'1');assert.equal(fighterHands['Копьё'],'1/2');
 const monkHands=monk.main.flatMap(p=>p.columns.flat()).find(b=>b.title==='Атаки').weaponHands;
 assert.equal(monkHands['Кинжал'],'1');assert.equal(monkHands['Копьё'],'1/2');assert(!Object.hasOwn(monkHands,'Безоружный удар'));
+const stockSheet=JSON.parse(JSON.stringify(monkSheet));
+stockSheet.text.equipment.value.data.content=['5 кинжалов','Набор путешественника: Рюкзак, Спальник, 2 фляги масла, Рационы на 10 дней, Верёвка, Трутница, 10 факелов, Бурдюк','Предыстория: 2 кинжала, спальник, 2 кошеля','20 болтов','Магическая фокусировка: боевой посох','Жемчужина (100 зм)','Неописанный подарок'].map(text=>({type:'paragraph',content:[{type:'text',text}]}));
+const stock=E.build({...monkRoot,data:JSON.stringify(stockSheet)},monkRules,spells).base.equipmentItems;
+assert.equal(stock.find(i=>i.id==='dagger').quantity,7);assert.equal(stock.find(i=>i.id==='dagger').priceCp,1400);assert.equal(stock.find(i=>i.id==='dagger').weightLb,7);
+assert.equal(stock.find(i=>i.id==='bedroll').quantity,2);assert.equal(stock.find(i=>i.id==='bedroll').weightLb,14);
+assert.equal(stock.find(i=>i.id==='bolts').priceCp,100);assert.equal(stock.find(i=>i.id==='bolts').weightLb,1.5);
+assert.equal(stock.find(i=>i.id==='rations').quantity,10);assert.equal(stock.find(i=>i.id==='rations').weightLb,20);
+assert.equal(stock.find(i=>i.id==='arcaneStaff').priceCp,500);
+assert.equal(stock.find(i=>i.id==='pearl').priceCp,10000);assert.equal(stock.find(i=>i.id==='pearl').weightLb,null);
+assert.equal(stock.find(i=>i.name==='Неописанный подарок').priceCp,null);assert.equal(stock.find(i=>i.name==='Неописанный подарок').weightLb,null);
+assert(!stock.some(i=>i.id==='explorersPack'),'expanded pack is not counted twice');
 const first=E.build(root,config,spells);
 const humanSheet={...sheet,info:{...sheet.info,race:{value:'Человек'}}};
 const humanRoot={...root,data:JSON.stringify(humanSheet),dndBratislavaBuilder:{
@@ -119,8 +132,8 @@ assert(first.main[1].columns.flat().some(b=>b.title==='Бардовское вд
 assert(first.main.every(p=>p.badge===''));
 assert(first.appendix.every(p=>p.badge===' · 2-й уровень'));
 assert.deepEqual(sections.find(b=>b.title==='Заклинания · краткий список').header,['Заклинание','Суть','Время']);
-assert(sections.find(b=>b.title==='Снаряжение').paragraphs.some(p=>p.startsWith('<b>')));
-assert(sections.find(b=>b.title==='Снаряжение').paragraphs.at(-1).startsWith('Деньги на старте'));
+assert.deepEqual(sections.find(b=>b.title==='Снаряжение').header,['Название','Цена','Вес, фунты']);
+assert(sections.find(b=>b.title==='Снаряжение').afterTable[0].startsWith('Деньги на старте'));
 assert.equal(first.base.vitality.hitDie,8);
 // Hit dice use the calculated class and level; durations carry turn counts (1 turn = 6 seconds).
 assert(sections.find(b=>b.title==='Боевые показатели').rows.some(r=>r[0]==='Кость хитов'&&r[1]==='1d8'));
@@ -210,6 +223,20 @@ assert.equal(second.base.weaponRows[0].attack,6);assert.equal(second.base.weapon
 assert.equal(first.base.weaponRows[0].attackFormula,'d20 + ЛОВ (+2) + НАВ (+2)');
 assert.equal(second.base.weaponRows[0].attackFormula,'d20 + ЛОВ (+4) + НАВ (+2)');
 assert(second.base.spellcasting.cantrips.includes('mending'));assert(!second.base.spellcasting.cantrips.includes('animate-skull'));
+assert.equal(first.base.carryingCapacity.maxWeightLb,120);
+assert.equal(fighter.base.carryingCapacity.maxWeightLb,240);
+assert.equal(barbarian.base.carryingCapacity.maxWeightLb,240,'Ярость не удваивает постоянную грузоподъёмность');
+assert.equal(monk.base.carryingCapacity.maxWeightLb,120,'Ловкость монаха не заменяет Силу в грузоподъёмности');
+assert.equal(third.base.carryingCapacity.maxWeightLb,135);
+for(const [size,factor] of [['tiny',7.5],['small',15],['medium',15],['large',30],['huge',60],['gargantuan',120]]){
+ const sizeSheet=JSON.parse(JSON.stringify(sheet));sizeSheet.info.size={value:size};
+ const sizeSource=E.parse({...root,data:JSON.stringify(sizeSheet)});const ctx=E.context(sizeSource,config,1,spells);
+ assert.equal(ctx.carryingCapacity.maxWeightLb,8*factor);
+}
+const goliathSheet=JSON.parse(JSON.stringify(fighterSheet));goliathSheet.info.race.value='Голиаф';goliathSheet.info.size={value:'medium'};
+const goliath=E.context(E.parse({...fighterRoot,data:JSON.stringify(goliathSheet)}),{},1,spells);
+assert.equal(goliath.carryingCapacity.maxWeightLb,480);assert.equal(goliath.carryingCapacity.effectiveSize,'Большой');
+assert.equal(first.main.at(-1).columns.flat().find(b=>b.title==='Снаряжение').carryingCapacity.maxWeightLb,120);
 const resourceCount=(page,key)=>page.resourceSummary.find(item=>item.key===key)?.count;
 assert.equal(resourceCount(third.main[1],'spell-slots-1'),2);assert.equal(resourceCount(third.appendix[0],'spell-slots-1'),3);
 assert.equal(resourceCount(first.main[1],'bardic-inspiration'),2);assert.equal(resourceCount(second.main[1],'bardic-inspiration'),4);

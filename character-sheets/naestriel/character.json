@@ -423,10 +423,413 @@
         [
           {
             "title": "Снаряжение",
+            "rows": [
+              [
+                "Кожаный доспех",
+                "10 зм",
+                "10"
+              ],
+              [
+                "Кинжал ×2 (1)",
+                "4 зм",
+                "2"
+              ],
+              [
+                "Лютня",
+                "35 зм",
+                "2"
+              ],
+              [
+                "Рюкзак",
+                "2 зм",
+                "5"
+              ],
+              [
+                "Спальник",
+                "1 зм",
+                "7"
+              ],
+              [
+                "Колокольчик",
+                "1 зм",
+                "—"
+              ],
+              [
+                "Направленный фонарь",
+                "10 зм",
+                "2"
+              ],
+              [
+                "Костюм ×4",
+                "20 зм",
+                "16"
+              ],
+              [
+                "Зеркало",
+                "5 зм",
+                "0,5"
+              ],
+              [
+                "Масло (фляга) ×8",
+                "8 см",
+                "8"
+              ],
+              [
+                "Рационы (9 дн.)",
+                "45 см",
+                "18"
+              ],
+              [
+                "Трутница",
+                "5 см",
+                "1"
+              ],
+              [
+                "Бурдюк (полный)",
+                "2 см",
+                "5"
+              ],
+              [
+                "Набор для фальсификаций",
+                "15 зм",
+                "5"
+              ],
+              [
+                "Отличная одежда",
+                "15 зм",
+                "6"
+              ]
+            ],
+            "header": [
+              "Название",
+              "Цена",
+              "Вес, фунты"
+            ],
+            "kind": "equipment",
+            "items": [
+              {
+                "id": "leatherArmor",
+                "name": "Кожаный доспех",
+                "quantity": 1,
+                "unitPriceCp": 1000,
+                "unitWeightLb": 10,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Кожаный доспех",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1000,
+                "weightLb": 10
+              },
+              {
+                "id": "dagger",
+                "name": "Кинжал",
+                "quantity": 2,
+                "unitPriceCp": 200,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": "dagger",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "2 кинжала",
+                    "pack": null,
+                    "quantity": 2
+                  }
+                ],
+                "priceCp": 400,
+                "weightLb": 2
+              },
+              {
+                "id": "lute",
+                "name": "Лютня",
+                "quantity": 1,
+                "unitPriceCp": 3500,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Лютня",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 3500,
+                "weightLb": 2
+              },
+              {
+                "id": "backpack",
+                "name": "Рюкзак",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Рюкзак",
+                    "pack": "Набор артиста",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 5
+              },
+              {
+                "id": "bedroll",
+                "name": "Спальник",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 7,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Спальник",
+                    "pack": "Набор артиста",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 7
+              },
+              {
+                "id": "bell",
+                "name": "Колокольчик",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Колокольчик",
+                    "pack": "Набор артиста",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": null
+              },
+              {
+                "id": "bullseyeLantern",
+                "name": "Направленный фонарь",
+                "quantity": 1,
+                "unitPriceCp": 1000,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Направленный фонарь",
+                    "pack": "Набор артиста",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1000,
+                "weightLb": 2
+              },
+              {
+                "id": "costume",
+                "name": "Костюм",
+                "quantity": 4,
+                "unitPriceCp": 500,
+                "unitWeightLb": 4,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 3 костюма",
+                    "pack": "Набор артиста",
+                    "quantity": 3
+                  },
+                  {
+                    "text": " костюм",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 2000,
+                "weightLb": 16
+              },
+              {
+                "id": "mirror",
+                "name": "Зеркало",
+                "quantity": 1,
+                "unitPriceCp": 500,
+                "unitWeightLb": 0.5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Зеркало",
+                    "pack": "Набор артиста",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 0.5
+              },
+              {
+                "id": "oil",
+                "name": "Масло (фляга)",
+                "quantity": 8,
+                "unitPriceCp": 10,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 8 фляг масла",
+                    "pack": "Набор артиста",
+                    "quantity": 8
+                  }
+                ],
+                "priceCp": 80,
+                "weightLb": 8
+              },
+              {
+                "id": "rations",
+                "name": "Рационы",
+                "quantity": 9,
+                "unitPriceCp": 50,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": "days",
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Рационы на 9 дней",
+                    "pack": "Набор артиста",
+                    "quantity": 9
+                  }
+                ],
+                "priceCp": 450,
+                "weightLb": 18
+              },
+              {
+                "id": "tinderbox",
+                "name": "Трутница",
+                "quantity": 1,
+                "unitPriceCp": 50,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Трутница",
+                    "pack": "Набор артиста",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": 1
+              },
+              {
+                "id": "waterskin",
+                "name": "Бурдюк (полный)",
+                "quantity": 1,
+                "unitPriceCp": 20,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Бурдюк",
+                    "pack": "Набор артиста",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 20,
+                "weightLb": 5
+              },
+              {
+                "id": "forgeryKit",
+                "name": "Набор для фальсификаций",
+                "quantity": 1,
+                "unitPriceCp": 1500,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Набор для фальсификаций",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1500,
+                "weightLb": 5
+              },
+              {
+                "id": "fineClothes",
+                "name": "Отличная одежда",
+                "quantity": 1,
+                "unitPriceCp": 1500,
+                "unitWeightLb": 6,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " отличная одежда",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1500,
+                "weightLb": 6
+              }
+            ],
+            "carryingCapacity": {
+              "strength": 8,
+              "size": "Средний",
+              "effectiveSize": "Средний",
+              "poundsPerStrength": 15,
+              "maxWeightLb": 120,
+              "appliesTo": "обычный облик",
+              "traits": [],
+              "source": "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#CarryingCapacity"
+            },
             "paragraphs": [
-              "<b>Доспех и оружие:</b> Кожаный доспех; 2 кинжала (одноручное).",
-              "<b>Походное снаряжение:</b> Лютня; Набор артиста: Рюкзак, Спальник, Колокольчик, Направленный фонарь, 3 костюма, Зеркало, 8 фляг масла, Рационы на 9 дней, Трутница, Бурдюк; Предыстория: Набор для фальсификаций, костюм, отличная одежда.",
-              "Деньги на старте: 34 зм."
+              "<b>Максимальная грузоподъёмность: 120 фунтов.</b>",
+              "Цена и вес — за всё указанное количество. Содержимое наборов учтено отдельными строками."
+            ],
+            "afterTable": [
+              "Деньги на старте: 34 зм.",
+              "Цены базовые, без скидки за набор. Прочерк — точное значение не указано."
             ]
           }
         ]

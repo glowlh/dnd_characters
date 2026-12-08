@@ -14,6 +14,7 @@
  function textParagraph(value){const p=document.createElement('p');p.textContent=engine.normalize(value);return p;}
  function tableView(block){
   const fragment=instantiate('table-template',{}),table=fragment.querySelector('table');
+  if(block.kind==='equipment')table.classList.add('equipment-table');
   if(block.rows.some(row=>row?.header)){
    table.classList.add('skills-table');
    const columns=document.createElement('colgroup');
@@ -47,11 +48,13 @@
  function blockView(block){
   const fragment=instantiate('section-template',{title:block.title}),view=fragment.querySelector('.panel'),body=fragment.querySelector('[data-slot="content"]');
   if(block.cost){const mark=document.createElement('span');mark.className='cost-mark';mark.textContent=engine.normalize(block.cost);view.append(mark);}
+  if(block.kind==='equipment')view.classList.add('equipment-panel');
   if(block.summary)view.classList.add('summary');
   if(block.rows?.length)view.classList.add('with-table');
   for(const text of block.text||[])if(text)body.append(textParagraph(text));
   for(const paragraph of block.paragraphs||[]){const p=document.createElement('p');p.innerHTML=safeRich(engine.normalize(paragraph));body.append(p);}
   if(block.rows?.length)body.append(tableView(block));
+  for(const text of block.afterTable||[])body.append(textParagraph(text));
   return fragment;
  }
  function pageView(page,index,count,printIdentity){

@@ -431,11 +431,433 @@
           },
           {
             "title": "Снаряжение",
+            "rows": [
+              [
+                "Проклёпанный кожаный доспех",
+                "45 зм",
+                "13"
+              ],
+              [
+                "Кинжал ×2 (1)",
+                "4 зм",
+                "2"
+              ],
+              [
+                "Лёгкий арбалет (2)",
+                "25 зм",
+                "5"
+              ],
+              [
+                "Болты ×20",
+                "1 зм",
+                "1,5"
+              ],
+              [
+                "Воровские инструменты",
+                "25 зм",
+                "1"
+              ],
+              [
+                "Инструменты ремонтника",
+                "50 зм",
+                "10"
+              ],
+              [
+                "Рюкзак",
+                "2 зм",
+                "5"
+              ],
+              [
+                "Ломик",
+                "2 зм",
+                "5"
+              ],
+              [
+                "Молоток",
+                "1 зм",
+                "3"
+              ],
+              [
+                "Скальный крюк ×10",
+                "5 см",
+                "2,5"
+              ],
+              [
+                "Факел ×10",
+                "1 см",
+                "10"
+              ],
+              [
+                "Трутница",
+                "5 см",
+                "1"
+              ],
+              [
+                "Рационы (10 дн.)",
+                "5 зм",
+                "20"
+              ],
+              [
+                "Бурдюк (полный)",
+                "2 см",
+                "5"
+              ],
+              [
+                "Верёвка (10 клет.)",
+                "1 зм",
+                "5"
+              ],
+              [
+                "Жемчужина",
+                "100 зм",
+                "—"
+              ]
+            ],
+            "header": [
+              "Название",
+              "Цена",
+              "Вес, фунты"
+            ],
+            "kind": "equipment",
+            "items": [
+              {
+                "id": "studdedLeather",
+                "name": "Проклёпанный кожаный доспех",
+                "quantity": 1,
+                "unitPriceCp": 4500,
+                "unitWeightLb": 13,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Проклёпанный кожаный доспех",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 4500,
+                "weightLb": 13
+              },
+              {
+                "id": "dagger",
+                "name": "Кинжал",
+                "quantity": 2,
+                "unitPriceCp": 200,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": "dagger",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "2 кинжала",
+                    "pack": null,
+                    "quantity": 2
+                  }
+                ],
+                "priceCp": 400,
+                "weightLb": 2
+              },
+              {
+                "id": "lightCrossbow",
+                "name": "Лёгкий арбалет",
+                "quantity": 1,
+                "unitPriceCp": 2500,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": "lightCrossbow",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Лёгкий арбалет",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 2500,
+                "weightLb": 5
+              },
+              {
+                "id": "bolts",
+                "name": "Болты",
+                "quantity": 20,
+                "unitPriceCp": 5,
+                "unitWeightLb": 0.075,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 20 болтов",
+                    "pack": null,
+                    "quantity": 20
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 1.5
+              },
+              {
+                "id": "thievesTools",
+                "name": "Воровские инструменты",
+                "quantity": 1,
+                "unitPriceCp": 2500,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Воровские инструменты",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 2500,
+                "weightLb": 1
+              },
+              {
+                "id": "tinkersTools",
+                "name": "Инструменты ремонтника",
+                "quantity": 1,
+                "unitPriceCp": 5000,
+                "unitWeightLb": 10,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Инструменты ремонтника",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 5000,
+                "weightLb": 10
+              },
+              {
+                "id": "backpack",
+                "name": "Рюкзак",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "рюкзак",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 5
+              },
+              {
+                "id": "crowbar",
+                "name": "Ломик",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " ломик",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 5
+              },
+              {
+                "id": "hammer",
+                "name": "Молоток",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 3,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment5",
+                "from": [
+                  {
+                    "text": " молоток",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 3
+              },
+              {
+                "id": "piton",
+                "name": "Скальный крюк",
+                "quantity": 10,
+                "unitPriceCp": 5,
+                "unitWeightLb": 0.25,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment5",
+                "from": [
+                  {
+                    "text": " 10 крюков",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": 2.5
+              },
+              {
+                "id": "torch",
+                "name": "Факел",
+                "quantity": 10,
+                "unitPriceCp": 1,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 10 факелов",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 10,
+                "weightLb": 10
+              },
+              {
+                "id": "tinderbox",
+                "name": "Трутница",
+                "quantity": 1,
+                "unitPriceCp": 50,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " трутница",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": 1
+              },
+              {
+                "id": "rations",
+                "name": "Рационы",
+                "quantity": 10,
+                "unitPriceCp": 50,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": "days",
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " рационы на 10 дней",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 20
+              },
+              {
+                "id": "waterskin",
+                "name": "Бурдюк (полный)",
+                "quantity": 1,
+                "unitPriceCp": 20,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " бурдюк",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 20,
+                "weightLb": 5
+              },
+              {
+                "id": "rope",
+                "name": "Верёвка (10 клет.)",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " верёвка 10 клет.",
+                    "pack": "Набор исследователя подземелий",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 5
+              },
+              {
+                "id": "pearl",
+                "name": "Жемчужина",
+                "quantity": 1,
+                "unitPriceCp": 10000,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "export",
+                "from": [
+                  {
+                    "text": "Жемчужина (100 зм)",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 10000,
+                "weightLb": null
+              }
+            ],
+            "carryingCapacity": {
+              "strength": 8,
+              "size": "Маленький",
+              "effectiveSize": "Маленький",
+              "poundsPerStrength": 15,
+              "maxWeightLb": 120,
+              "appliesTo": "обычный облик",
+              "traits": [],
+              "source": "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#CarryingCapacity"
+            },
             "paragraphs": [
-              "<b>Доспех и оружие:</b> Проклёпанный кожаный доспех; 2 кинжала (одноручное); Лёгкий арбалет (двуручное), 20 болтов.",
-              "<b>Инструменты:</b> Воровские инструменты; Инструменты ремонтника.",
-              "<b>Походное снаряжение:</b> Набор исследователя подземелий: рюкзак, ломик, молоток, 10 крюков, 10 факелов, трутница, рационы на 10 дней, бурдюк, верёвка 10 клет.; Жемчужина (100 зм).",
-              "Деньги на старте: 48 зм."
+              "<b>Максимальная грузоподъёмность: 120 фунтов.</b>",
+              "Цена и вес — за всё указанное количество. Содержимое наборов учтено отдельными строками."
+            ],
+            "afterTable": [
+              "Деньги на старте: 48 зм.",
+              "Цены базовые, без скидки за набор. Прочерк — точное значение не указано."
             ]
           }
         ],

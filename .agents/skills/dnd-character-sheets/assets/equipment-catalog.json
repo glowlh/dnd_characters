@@ -1,0 +1,548 @@
+{
+  "sources": {
+    "equipment55": "https://www.dndbeyond.com/sources/dnd/br-2024/equipment",
+    "classes55": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Wizard",
+    "equipment5": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/equipment"
+  },
+  "notes": [
+    "Цены в медных монетах за единицу; вес в фунтах за единицу. У болтов цена и вес приведены к одной штуке из упаковки на 20.",
+    "null означает отсутствие точного значения в источнике. Для книги заклинаний 5.5E указан вес 3 фунта; отдельной цены в этом издании нет.",
+    "Молоток и скальные крючья из сохранённого старого комплекта Веги проверены по официальной Книге игрока 5E. Для остальных совпадающих предметов приоритет имеют значения 5.5E."
+  ],
+  "items": {
+    "dagger": {
+      "name": "Кинжал",
+      "priceCp": 200,
+      "weightLb": 1,
+      "aliases": [
+        "^кинжал(?:а|ы|ов)?$",
+        "^нож(?:а|и|ей)?$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "dagger"
+    },
+    "spear": {
+      "name": "Копьё",
+      "priceCp": 100,
+      "weightLb": 3,
+      "aliases": [
+        "^копье$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "spear"
+    },
+    "javelin": {
+      "name": "Метательное копьё",
+      "priceCp": 50,
+      "weightLb": 2,
+      "aliases": [
+        "^метательн(?:ое копье|ых копий)$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "javelin"
+    },
+    "handaxe": {
+      "name": "Одноручный топор",
+      "priceCp": 500,
+      "weightLb": 2,
+      "aliases": [
+        "^одноручн(?:ый топор|ых топора|ых топоров)$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "handaxe"
+    },
+    "greataxe": {
+      "name": "Секира",
+      "priceCp": 3000,
+      "weightLb": 7,
+      "aliases": [],
+      "source": "equipment55",
+      "weaponRule": "greataxe"
+    },
+    "greatsword": {
+      "name": "Двуручный меч",
+      "priceCp": 5000,
+      "weightLb": 6,
+      "aliases": [],
+      "source": "equipment55",
+      "weaponRule": "greatsword"
+    },
+    "flail": {
+      "name": "Цеп",
+      "priceCp": 1000,
+      "weightLb": 2,
+      "aliases": [],
+      "source": "equipment55",
+      "weaponRule": "flail"
+    },
+    "lightCrossbow": {
+      "name": "Лёгкий арбалет",
+      "priceCp": 2500,
+      "weightLb": 5,
+      "aliases": [
+        "^легкий арбалет$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "lightCrossbow"
+    },
+    "quarterstaff": {
+      "name": "Боевой посох",
+      "priceCp": 20,
+      "weightLb": 4,
+      "aliases": [
+        "^(?:боевой )?посох$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "quarterstaff"
+    },
+    "sickle": {
+      "name": "Серп",
+      "priceCp": 100,
+      "weightLb": 2,
+      "aliases": [],
+      "source": "equipment55",
+      "weaponRule": "sickle"
+    },
+    "musket": {
+      "name": "Мушкет",
+      "priceCp": 50000,
+      "weightLb": 10,
+      "aliases": [],
+      "source": "equipment55",
+      "weaponRule": "musket"
+    },
+    "leatherArmor": {
+      "name": "Кожаный доспех",
+      "priceCp": 1000,
+      "weightLb": 10,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "studdedLeather": {
+      "name": "Проклёпанный кожаный доспех",
+      "priceCp": 4500,
+      "weightLb": 13,
+      "aliases": [
+        "^проклепанный кожаный доспех$"
+      ],
+      "source": "equipment55"
+    },
+    "chainMail": {
+      "name": "Кольчуга",
+      "priceCp": 7500,
+      "weightLb": 55,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "shield": {
+      "name": "Щит",
+      "priceCp": 1000,
+      "weightLb": 6,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "bolts": {
+      "name": "Болты",
+      "priceCp": 5,
+      "weightLb": 0.075,
+      "aliases": [
+        "^болт(?:ы|ов)?$"
+      ],
+      "source": "equipment55"
+    },
+    "arcaneStaff": {
+      "name": "Магическая фокусировка: посох",
+      "priceCp": 500,
+      "weightLb": 4,
+      "aliases": [
+        "^магическая фокусировка: (?:боевой )?посох$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "quarterstaff"
+    },
+    "druidStaff": {
+      "name": "Друидическая фокусировка: посох",
+      "priceCp": 500,
+      "weightLb": 4,
+      "aliases": [
+        "^друидическая фокусировка: (?:боевой )?посох$"
+      ],
+      "source": "equipment55",
+      "weaponRule": "quarterstaff"
+    },
+    "robe": {
+      "name": "Облачение",
+      "priceCp": 100,
+      "weightLb": 4,
+      "aliases": [
+        "^облачение$"
+      ],
+      "source": "equipment55"
+    },
+    "spellbook": {
+      "name": "Книга заклинаний",
+      "priceCp": null,
+      "weightLb": 3,
+      "aliases": [],
+      "source": "classes55"
+    },
+    "book": {
+      "name": "Книга",
+      "priceCp": 2500,
+      "weightLb": 5,
+      "aliases": [
+        "^молитвенник$"
+      ],
+      "source": "equipment55"
+    },
+    "backpack": {
+      "name": "Рюкзак",
+      "priceCp": 200,
+      "weightLb": 5,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "bedroll": {
+      "name": "Спальник",
+      "priceCp": 100,
+      "weightLb": 7,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "caltrops": {
+      "name": "Калтропы",
+      "priceCp": 100,
+      "weightLb": 2,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "crowbar": {
+      "name": "Ломик",
+      "priceCp": 200,
+      "weightLb": 5,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "oil": {
+      "name": "Масло (фляга)",
+      "priceCp": 10,
+      "weightLb": 1,
+      "aliases": [
+        "^фляг(?:а|и)? масла$",
+        "^масло$"
+      ],
+      "source": "equipment55"
+    },
+    "rations": {
+      "name": "Рационы",
+      "priceCp": 50,
+      "weightLb": 2,
+      "aliases": [
+        "^рацион(?:ы|ов)?$"
+      ],
+      "source": "equipment55",
+      "quantityStyle": "days"
+    },
+    "rope": {
+      "name": "Верёвка (10 клет.)",
+      "priceCp": 100,
+      "weightLb": 5,
+      "aliases": [
+        "^веревка(?: 10 клет)?$"
+      ],
+      "source": "equipment55"
+    },
+    "tinderbox": {
+      "name": "Трутница",
+      "priceCp": 50,
+      "weightLb": 1,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "torch": {
+      "name": "Факел",
+      "priceCp": 1,
+      "weightLb": 1,
+      "aliases": [
+        "^факел(?:а|ы|ов)?$"
+      ],
+      "source": "equipment55"
+    },
+    "waterskin": {
+      "name": "Бурдюк (полный)",
+      "priceCp": 20,
+      "weightLb": 5,
+      "aliases": [
+        "^бурдюк$"
+      ],
+      "source": "equipment55"
+    },
+    "ink": {
+      "name": "Чернила",
+      "priceCp": 1000,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "inkPen": {
+      "name": "Писчее перо",
+      "priceCp": 2,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "lamp": {
+      "name": "Лампа",
+      "priceCp": 50,
+      "weightLb": 1,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "parchment": {
+      "name": "Пергамент (лист)",
+      "priceCp": 10,
+      "weightLb": null,
+      "aliases": [
+        "^лист(?:а|ов)? пергамента$",
+        "^пергамент$"
+      ],
+      "source": "equipment55"
+    },
+    "fineClothes": {
+      "name": "Отличная одежда",
+      "priceCp": 1500,
+      "weightLb": 6,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "travelClothes": {
+      "name": "Дорожная одежда",
+      "priceCp": 200,
+      "weightLb": 4,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "perfume": {
+      "name": "Духи",
+      "priceCp": 500,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "lute": {
+      "name": "Лютня",
+      "priceCp": 3500,
+      "weightLb": 2,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "bell": {
+      "name": "Колокольчик",
+      "priceCp": 100,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "bullseyeLantern": {
+      "name": "Направленный фонарь",
+      "priceCp": 1000,
+      "weightLb": 2,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "hoodedLantern": {
+      "name": "Фонарь с капюшоном",
+      "priceCp": 500,
+      "weightLb": 2,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "costume": {
+      "name": "Костюм",
+      "priceCp": 500,
+      "weightLb": 4,
+      "aliases": [
+        "^костюм(?:а|ы|ов)?$"
+      ],
+      "source": "equipment55"
+    },
+    "mirror": {
+      "name": "Зеркало",
+      "priceCp": 500,
+      "weightLb": 0.5,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "forgeryKit": {
+      "name": "Набор для фальсификаций",
+      "priceCp": 1500,
+      "weightLb": 5,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "thievesTools": {
+      "name": "Воровские инструменты",
+      "priceCp": 2500,
+      "weightLb": 1,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "tinkersTools": {
+      "name": "Инструменты ремонтника",
+      "priceCp": 5000,
+      "weightLb": 10,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "cartographersTools": {
+      "name": "Инструменты картографа",
+      "priceCp": 1500,
+      "weightLb": 6,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "herbalismKit": {
+      "name": "Набор травника",
+      "priceCp": 500,
+      "weightLb": 3,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "calligraphersSupplies": {
+      "name": "Инструменты каллиграфа",
+      "priceCp": 1000,
+      "weightLb": 5,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "pouch": {
+      "name": "Кошель",
+      "priceCp": 50,
+      "weightLb": 1,
+      "aliases": [
+        "^кошел(?:ь|я|ей)$"
+      ],
+      "source": "equipment55"
+    },
+    "manacles": {
+      "name": "Кандалы",
+      "priceCp": 200,
+      "weightLb": 6,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "quiver": {
+      "name": "Колчан",
+      "priceCp": 100,
+      "weightLb": 1,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "cards": {
+      "name": "Игральные карты",
+      "priceCp": 50,
+      "weightLb": null,
+      "aliases": [
+        "^карты$"
+      ],
+      "source": "equipment55"
+    },
+    "dragonchess": {
+      "name": "Драконьи шахматы",
+      "priceCp": 100,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "dice": {
+      "name": "Игральные кости",
+      "priceCp": 10,
+      "weightLb": null,
+      "aliases": [
+        "^кости$"
+      ],
+      "source": "equipment55"
+    },
+    "threeDragonAnte": {
+      "name": "Ставка трёх драконов",
+      "priceCp": 100,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "gamingSet": {
+      "name": "Игровой набор (тип не указан)",
+      "priceCp": null,
+      "weightLb": null,
+      "aliases": [
+        "^игровой набор$"
+      ],
+      "source": "equipment55",
+      "priceRangeCp": [
+        10,
+        100
+      ]
+    },
+    "holySymbol": {
+      "name": "Священный символ",
+      "priceCp": 500,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "pearl": {
+      "name": "Жемчужина",
+      "priceCp": null,
+      "weightLb": null,
+      "aliases": [
+        "^жемчужин(?:а|ы)?$"
+      ],
+      "source": "export"
+    },
+    "hammer": {
+      "name": "Молоток",
+      "priceCp": 100,
+      "weightLb": 3,
+      "aliases": [],
+      "source": "equipment5"
+    },
+    "piton": {
+      "name": "Скальный крюк",
+      "priceCp": 5,
+      "weightLb": 0.25,
+      "aliases": [
+        "^скальн(?:ый крюк|ых крюков)$",
+        "^питон(?:ы|ов)?$"
+      ],
+      "source": "equipment5"
+    },
+    "scholarsPack": {
+      "name": "Набор учёного",
+      "priceCp": 4000,
+      "weightLb": 22,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "explorersPack": {
+      "name": "Набор путешественника",
+      "priceCp": 1000,
+      "weightLb": 55,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "dungeoneersPack": {
+      "name": "Набор исследователя подземелий",
+      "priceCp": 1200,
+      "weightLb": 55,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "entertainersPack": {
+      "name": "Набор артиста",
+      "priceCp": 4000,
+      "weightLb": 58.5,
+      "aliases": [],
+      "source": "equipment55"
+    }
+  }
+}

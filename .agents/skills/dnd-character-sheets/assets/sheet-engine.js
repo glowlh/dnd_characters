@@ -152,13 +152,18 @@
   const baseSpeed=woodElf?35:standardSpeedSpecies.includes(species)?30:Number(value(s.vitality?.speed)||30);
   const speed=(config.speedFeet??baseSpeed)+(profile.kind==='monk'&&level>=2?10:0),equipment=inventory(source);
   if(profile.kind==='monk'&&(value(s.vitality?.shield)||equipment.some(line=>/доспех|кольчуга|латы/i.test(line))))throw Error('Для монаха в доспехах или со щитом нужна отдельная проверка отключённых боевых искусств и движения.');
+  const sizeRules=[{code:'tiny',name:'Крошечный',factor:7.5},{code:'small',name:'Маленький',factor:15},{code:'medium',name:'Средний',factor:15},{code:'large',name:'Большой',factor:30},{code:'huge',name:'Огромный',factor:60},{code:'gargantuan',name:'Громадный',factor:120}];
+  const sizeCode=String(value(s.info.size)||'medium').toLowerCase(),sizeIndex=sizeRules.findIndex(rule=>rule.code===sizeCode);
+  if(sizeIndex<0)throw Error('Неподдерживаемый размер персонажа: '+sizeCode);
+  const actualSize=sizeRules[sizeIndex],effectiveSize=sizeRules[Math.min(sizeRules.length-1,sizeIndex+(species==='Голиаф'?1:0))];
+  const carryingCapacity={strength:stats.str.score,size:actualSize.name,effectiveSize:effectiveSize.name,poundsPerStrength:effectiveSize.factor,maxWeightLb:stats.str.score*effectiveSize.factor,appliesTo:'обычный облик',traits:species==='Голиаф'?['Мощное телосложение']:[],source:'https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#CarryingCapacity'};
   const vitality={hpMax:profile.die+stats.con.mod+(level-1)*Math.max(1,Math.floor(profile.die/2)+1+stats.con.mod),hitDice:level+'d'+profile.die,hitDie:profile.die,temp:Number(value(s.vitality?.['hp-temp'])||0)};
    const weaponRows=attacks(source,stats,pb,config,level,profile.kind);
   const coinNames={cp:'мм',sp:'см',ep:'эм',gp:'зм',pp:'пм'};
   const weakness=f.characterWeakness||plain(s.text?.['notes-2']?.value?.data);
   const effectStart=config.weaknessEffectStart?weakness.indexOf(config.weaknessEffectStart):-1;
   const weaknessEffect=config.weaknessEffect??(effectStart>=0?weakness.slice(effectStart).trim():'');
-  return {identity:{name:source.name,className,species,lineage:f.subrace||'',background:value(s.info.background)||f.background||'',playerName:value(s.info.playerName),size:value(s.info.size)==='small'?'Маленький':'Средний'},level,profile,abilities:stats,pb,skills,expertise,
+  return {identity:{name:source.name,className,species,lineage:f.subrace||'',background:value(s.info.background)||f.background||'',playerName:value(s.info.playerName),size:actualSize.name},level,profile,abilities:stats,pb,skills,expertise,carryingCapacity,
    movement:{feet:speed,cells:speed/5,boostedCells:(speed+10)/5},combat:{ac:armor(source,stats,config),initiative:signed(stats.dex.mod+(alert?pb:0)),passivePerception:10+skills.perception.total,darkvisionCells:Number(value(s.vitality?.darkvision)||0)/5},vitality,
    spellcasting:{ability:ABILITIES[profile.ability],mod:spellmod,modSigned:signed(spellmod),dc:['fighter','barbarian','monk'].includes(profile.kind)?null:8+pb+spellmod,attack:pb+spellmod,attackSigned:signed(pb+spellmod),slots:profile.slots[level-1],cantrips,prepared,spellbook},
    resources:{inspiration:Math.max(1,stats.cha.mod),tinkering:Math.max(1,stats.int.mod),...(species==='Шифтер (Зверолюд)'?{shiftingTemp:2*pb}:{}),...(druid&&level===2?{wildShape:2}:{})},
@@ -204,26 +209,45 @@
   const text=String(sp.body||'').replaceAll('{{spellcasting.dc}}',String(dc)).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   return text.length>90?text.slice(0,90).replace(/\s\S*$/,'')+'…':text;
  }
- function equipmentParagraphs(c){
-  const categories=[['Доспех и оружие',/доспех|кольчуга|щит|кинжал|нож|меч|топор|булава|посох|копь[её]|секир|лук|арбалет|дубинк|палиц/i],['Инструменты',/инструмент/i]];
-  const groups={};
-  for(const line of c.equipment){
-   let item=line;
-   let category=categories.find(([,pattern])=>pattern.test(line))?.[0]||'Походное снаряжение';
-   for(const weapon of c.weaponRows){
-    if(weapon.rule==='unarmed')continue;
-    const {hands,inventoryName}=WEAPONS[weapon.rule];
-    const alias=inventoryName&&item.match(inventoryName);
-    const index=inventoryName?(alias?.index??-1):item.toLowerCase().indexOf(weapon.name.toLowerCase());
-    if(index<0)continue;
-    const end=index+(alias?.[0].length??weapon.name.length);
-    item=item.slice(0,end)+' ('+hands+')'+item.slice(end);
-    category='Доспех и оружие';
-   }
-   (groups[category]??=[]).push(item);
+ function equipmentItems(c,catalog){
+  const norm=text=>String(text).toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').replace(/[.;]+$/,'').trim();
+  const rules=Object.entries(catalog.items||{}),items=new Map();
+  const game=c.selections.tools.find(name=>/^(?:карты|игральные карты|драконьи шахматы|кости|игральные кости|ставка тр[её]х драконов)$/i.test(name));
+  function add(raw,pack=''){
+   let name=raw.trim(),quantity=1;if(!name)return;
+   const annotated=name.match(/\(([0-9]+(?:[.,][0-9]+)?)\s*(зм|см|мм)\)/i);
+   const explicitPrice=annotated?Math.round(Number(annotated[1].replace(',','.'))*({зм:100,см:10,мм:1}[annotated[2].toLowerCase()])):null;
+   if(annotated)name=name.replace(annotated[0],'').trim();
+   const leading=name.match(/^(\d+)\s+/);if(leading){quantity=Number(leading[1]);name=name.slice(leading[0].length);}
+   const food=name.match(/^рацион(?:ы|ов)? на (\d+) дн(?:ей|я)?$/i);if(food){quantity*=Number(food[1]);name='Рационы';}
+   if(!Number.isInteger(quantity)||quantity<1)throw Error('Некорректное количество снаряжения: '+raw);
+   if(norm(name)==='игровой набор'&&game)name=game;
+   if(/исследователя подземелий/i.test(pack)&&/^крюк(?:и|ов)?$/i.test(name))name='Скальный крюк';
+   const match=rules.find(([,rule])=>norm(rule.name)===norm(name)||(rule.aliases||[]).some(pattern=>new RegExp(pattern.replaceAll('ё','е'),'iu').test(norm(name))));
+   const [id,rule]=match||['custom:'+norm(name),{name:name.charAt(0).toUpperCase()+name.slice(1),priceCp:null,weightLb:null,source:'export'}];
+   const priceCp=explicitPrice!==null&&quantity===1?explicitPrice:rule.priceCp;
+   const key=id+'|'+priceCp;
+   if(!items.has(key))items.set(key,{id,name:rule.name,quantity:0,unitPriceCp:priceCp,unitWeightLb:rule.weightLb,priceRangeCp:rule.priceRangeCp||null,weaponRule:rule.weaponRule||null,quantityStyle:rule.quantityStyle||null,source:rule.source,from:[]});
+   const item=items.get(key);item.quantity+=quantity;item.from.push({text:raw,pack:pack||null,quantity});
   }
-  const money='Деньги на старте: '+(c.coins.filter(([,amount])=>amount!==0).map(([label,amount])=>amount+' '+label).join(', ')||'0 зм')+'.';
-  return [...Object.entries(groups).map(([name,items])=>`<b>${name}:</b> ${items.join('; ')}.`),money];
+  for(const line of c.equipment)for(let part of line.split(';')){
+   part=part.trim().replace(/^(?:Предыстория|Личное):\s*/i,'');
+   const pack=part.match(/^(Набор (?:уч[её]ного|артиста|исследователя подземелий|путешественника)):\s*(.+)$/i);
+   if(pack){for(const item of pack[2].split(','))add(item,pack[1]);}else for(const item of part.split(','))add(item);
+  }
+  return [...items.values()].map(item=>({...item,priceCp:item.unitPriceCp===null?null:Math.round(item.unitPriceCp*item.quantity),weightLb:item.unitWeightLb===null?null:Math.round(item.unitWeightLb*item.quantity*1000)/1000}));
+ }
+ function equipmentTable(c){
+  const number=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(n);
+  const money=cp=>cp===null?'—':cp%100===0?number(cp/100)+' зм':cp%10===0?number(cp/10)+' см':number(cp)+' мм';
+  const rows=c.equipmentItems.map(item=>{
+   let name=item.quantityStyle==='days'?'Рационы ('+item.quantity+' дн.)':item.name+(item.quantity>1?' ×'+item.quantity:'');
+   if(item.weaponRule){const hands=WEAPONS[item.weaponRule].hands;name+=' ('+(hands==='двуручное'?'2':hands.startsWith('универсальное')?'1/2':'1')+')';}
+   const price=item.priceCp===null&&item.priceRangeCp?item.priceRangeCp.map(cp=>money(cp*item.quantity)).join('–'):money(item.priceCp);
+   return [name,price,item.weightLb===null?'—':number(item.weightLb)];
+  });
+  const coins='Деньги на старте: '+(c.coins.filter(([,amount])=>amount!==0).map(([label,amount])=>amount+' '+label).join(', ')||'0 зм')+'.';
+  return {...table('Снаряжение',rows,['Название','Цена','Вес, фунты']),kind:'equipment',items:c.equipmentItems,carryingCapacity:c.carryingCapacity,paragraphs:['<b>Максимальная грузоподъёмность: '+number(c.carryingCapacity.maxWeightLb)+' фунтов.</b>','Цена и вес — за всё указанное количество. Содержимое наборов учтено отдельными строками.'],afterTable:[coins,'Цены базовые, без скидки за набор. Прочерк — точное значение не указано.']};
  }
  function mainPages(ctx,source,config,catalog){
   const c=ctx,kind=c.profile.kind;
@@ -269,7 +293,7 @@
    [attacksBlock,species,...(c.feats.alert?[alertFeature]:[]),...(origin?[origin]:[]),characterBlock]
   ]};
   const gear={title:c.identity.name+' · владения и снаряжение',subtitle:'',label:'Снаряжение · '+c.level+'-й уровень',badge:'',ctx:c,columns:[
-   [{...block('Владения и языки',c.proficiencies,...(kind==='druid'?[c.druid.magician?'Доспехи: лёгкие доспехи и щиты.':'Доспехи: лёгкие и средние доспехи, щиты.']:[]),'Оружие: '+c.weaponProficiencies.map(([name,owned])=>name.toLowerCase()+' - '+(owned?'владение есть':'нет')).join('; ')+'. Владение конкретным оружием видно по НАВ в формуле атаки.'),summary:true},block('Снаряжение',...equipmentParagraphs(c))],
+   [{...block('Владения и языки',c.proficiencies,...(kind==='druid'?[c.druid.magician?'Доспехи: лёгкие доспехи и щиты.':'Доспехи: лёгкие и средние доспехи, щиты.']:[]),'Оружие: '+c.weaponProficiencies.map(([name,owned])=>name.toLowerCase()+' - '+(owned?'владение есть':'нет')).join('; ')+'. Владение конкретным оружием видно по НАВ в формуле атаки.'),summary:true},equipmentTable(c)],
    [...(kind==='artificer'?[table('Быстрое изготовление · освоенные наборы',[['Плотника','Лестница, факел'],['Резчика','Дубинка, палица, посох'],['Каменщика','Блок и лебёдка'],['Кузнеца','Шарики, ведро, калтропы, крюк, котёл'],['Ремонтника','Колокольчик, лопата, трутница']].filter(([name])=>c.selections.tools.some(x=>x.toLowerCase().includes(name.toLowerCase()))||name==='Ремонтника'))]:[]),...(config.equipmentProfiles?.length?[block('Профили оружия',...config.equipmentProfiles.map(x=>`${x.match}: профиль ${WEAPONS[x.rule]?.name||x.rule}; владение - ${x.proficient?'да':'не подтверждено'}; магическая прибавка ${signed(x.magicBonus||0)}. Профиль - согласованное решение для предмета без характеристик в исходных данных.`))]:[])]
   ]};
   if(kind==='druid'){
@@ -504,8 +528,9 @@
   if(c.dragonborn)add('breath-weapon',c.dragonborn.uses,'Оружие дыхания');
   return items;
  }
- function build(raw,config={},catalog={}){
+ function build(raw,config={},catalog={},equipmentCatalog={}){
   const source=parse(raw),base=context(source,config,1,catalog),next=context(source,config,2,catalog);
+  base.equipmentItems=equipmentItems(base,equipmentCatalog);next.equipmentItems=equipmentItems(next,equipmentCatalog);
   const main=mainPages(base,source,config,catalog),appendix=advancement(base,next,source,config,catalog);
   for(const page of main.slice(1,-1))page.resourceSummary=resourceSummary(base,catalog);
   for(const page of appendix)page.resourceSummary=resourceSummary(next,catalog);

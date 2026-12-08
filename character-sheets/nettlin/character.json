@@ -486,11 +486,508 @@
           },
           {
             "title": "Снаряжение",
+            "rows": [
+              [
+                "Кожаный доспех",
+                "10 зм",
+                "10"
+              ],
+              [
+                "Щит",
+                "10 зм",
+                "6"
+              ],
+              [
+                "Серп (1)",
+                "1 зм",
+                "2"
+              ],
+              [
+                "Друидическая фокусировка: посох (1/2)",
+                "5 зм",
+                "4"
+              ],
+              [
+                "Рюкзак",
+                "2 зм",
+                "5"
+              ],
+              [
+                "Спальник",
+                "1 зм",
+                "7"
+              ],
+              [
+                "Масло (фляга) ×2",
+                "2 см",
+                "2"
+              ],
+              [
+                "Рационы (10 дн.)",
+                "5 зм",
+                "20"
+              ],
+              [
+                "Верёвка (10 клет.)",
+                "1 зм",
+                "5"
+              ],
+              [
+                "Трутница",
+                "5 см",
+                "1"
+              ],
+              [
+                "Факел ×10",
+                "1 см",
+                "10"
+              ],
+              [
+                "Бурдюк (полный)",
+                "2 см",
+                "5"
+              ],
+              [
+                "Набор травника",
+                "5 зм",
+                "3"
+              ],
+              [
+                "Инструменты каллиграфа",
+                "10 зм",
+                "5"
+              ],
+              [
+                "Книга",
+                "25 зм",
+                "5"
+              ],
+              [
+                "Священный символ",
+                "5 зм",
+                "—"
+              ],
+              [
+                "Пергамент (лист) ×10",
+                "1 зм",
+                "—"
+              ],
+              [
+                "Облачение",
+                "1 зм",
+                "4"
+              ],
+              [
+                "Амулет с зелёным самоцветом",
+                "—",
+                "—"
+              ]
+            ],
+            "header": [
+              "Название",
+              "Цена",
+              "Вес, фунты"
+            ],
+            "kind": "equipment",
+            "items": [
+              {
+                "id": "leatherArmor",
+                "name": "Кожаный доспех",
+                "quantity": 1,
+                "unitPriceCp": 1000,
+                "unitWeightLb": 10,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Кожаный доспех",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1000,
+                "weightLb": 10
+              },
+              {
+                "id": "shield",
+                "name": "Щит",
+                "quantity": 1,
+                "unitPriceCp": 1000,
+                "unitWeightLb": 6,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Щит",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1000,
+                "weightLb": 6
+              },
+              {
+                "id": "sickle",
+                "name": "Серп",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": "sickle",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Серп",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 2
+              },
+              {
+                "id": "druidStaff",
+                "name": "Друидическая фокусировка: посох",
+                "quantity": 1,
+                "unitPriceCp": 500,
+                "unitWeightLb": 4,
+                "priceRangeCp": null,
+                "weaponRule": "quarterstaff",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Друидическая фокусировка: боевой посох",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 4
+              },
+              {
+                "id": "backpack",
+                "name": "Рюкзак",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Рюкзак",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 5
+              },
+              {
+                "id": "bedroll",
+                "name": "Спальник",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 7,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Спальник",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 7
+              },
+              {
+                "id": "oil",
+                "name": "Масло (фляга)",
+                "quantity": 2,
+                "unitPriceCp": 10,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 2 фляги масла",
+                    "pack": "Набор путешественника",
+                    "quantity": 2
+                  }
+                ],
+                "priceCp": 20,
+                "weightLb": 2
+              },
+              {
+                "id": "rations",
+                "name": "Рационы",
+                "quantity": 10,
+                "unitPriceCp": 50,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": "days",
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Рационы на 10 дней",
+                    "pack": "Набор путешественника",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 20
+              },
+              {
+                "id": "rope",
+                "name": "Верёвка (10 клет.)",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Верёвка",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 5
+              },
+              {
+                "id": "tinderbox",
+                "name": "Трутница",
+                "quantity": 1,
+                "unitPriceCp": 50,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Трутница",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": 1
+              },
+              {
+                "id": "torch",
+                "name": "Факел",
+                "quantity": 10,
+                "unitPriceCp": 1,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 10 факелов",
+                    "pack": "Набор путешественника",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 10,
+                "weightLb": 10
+              },
+              {
+                "id": "waterskin",
+                "name": "Бурдюк (полный)",
+                "quantity": 1,
+                "unitPriceCp": 20,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Бурдюк",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 20,
+                "weightLb": 5
+              },
+              {
+                "id": "herbalismKit",
+                "name": "Набор травника",
+                "quantity": 1,
+                "unitPriceCp": 500,
+                "unitWeightLb": 3,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Набор травника",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 3
+              },
+              {
+                "id": "calligraphersSupplies",
+                "name": "Инструменты каллиграфа",
+                "quantity": 1,
+                "unitPriceCp": 1000,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Инструменты каллиграфа",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1000,
+                "weightLb": 5
+              },
+              {
+                "id": "book",
+                "name": "Книга",
+                "quantity": 1,
+                "unitPriceCp": 2500,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " молитвенник",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 2500,
+                "weightLb": 5
+              },
+              {
+                "id": "holySymbol",
+                "name": "Священный символ",
+                "quantity": 1,
+                "unitPriceCp": 500,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " священный символ",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": null
+              },
+              {
+                "id": "parchment",
+                "name": "Пергамент (лист)",
+                "quantity": 10,
+                "unitPriceCp": 10,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 10 листов пергамента",
+                    "pack": null,
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": null
+              },
+              {
+                "id": "robe",
+                "name": "Облачение",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 4,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " облачение",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 4
+              },
+              {
+                "id": "custom:амулет с зеленым самоцветом",
+                "name": "Амулет с зелёным самоцветом",
+                "quantity": 1,
+                "unitPriceCp": null,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "export",
+                "from": [
+                  {
+                    "text": "Амулет с зелёным самоцветом",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": null,
+                "weightLb": null
+              }
+            ],
+            "carryingCapacity": {
+              "strength": 8,
+              "size": "Маленький",
+              "effectiveSize": "Маленький",
+              "poundsPerStrength": 15,
+              "maxWeightLb": 120,
+              "appliesTo": "обычный облик",
+              "traits": [],
+              "source": "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#CarryingCapacity"
+            },
             "paragraphs": [
-              "<b>Доспех и оружие:</b> Кожаный доспех; Щит; Серп (одноручное); Друидическая фокусировка: боевой посох (универсальное, в одной или двух руках).",
-              "<b>Походное снаряжение:</b> Набор путешественника: Рюкзак, Спальник, 2 фляги масла, Рационы на 10 дней, Верёвка, Трутница, 10 факелов, Бурдюк; Набор травника; Личное: Амулет с зелёным самоцветом.",
-              "<b>Инструменты:</b> Предыстория: Инструменты каллиграфа, молитвенник, священный символ, 10 листов пергамента, облачение.",
-              "Деньги на старте: 17 зм."
+              "<b>Максимальная грузоподъёмность: 120 фунтов.</b>",
+              "Цена и вес — за всё указанное количество. Содержимое наборов учтено отдельными строками."
+            ],
+            "afterTable": [
+              "Деньги на старте: 17 зм.",
+              "Цены базовые, без скидки за набор. Прочерк — точное значение не указано."
             ]
           }
         ],

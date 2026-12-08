@@ -428,10 +428,408 @@
           },
           {
             "title": "Снаряжение",
+            "rows": [
+              [
+                "Кинжал ×2 (1)",
+                "4 зм",
+                "2"
+              ],
+              [
+                "Магическая фокусировка: посох (1/2)",
+                "5 зм",
+                "4"
+              ],
+              [
+                "Облачение",
+                "1 зм",
+                "4"
+              ],
+              [
+                "Книга заклинаний",
+                "—",
+                "3"
+              ],
+              [
+                "Рюкзак",
+                "2 зм",
+                "5"
+              ],
+              [
+                "Книга",
+                "25 зм",
+                "5"
+              ],
+              [
+                "Чернила",
+                "10 зм",
+                "—"
+              ],
+              [
+                "Писчее перо",
+                "2 мм",
+                "—"
+              ],
+              [
+                "Лампа",
+                "5 см",
+                "1"
+              ],
+              [
+                "Масло (фляга) ×10",
+                "1 зм",
+                "10"
+              ],
+              [
+                "Пергамент (лист) ×10",
+                "1 зм",
+                "—"
+              ],
+              [
+                "Трутница",
+                "5 см",
+                "1"
+              ],
+              [
+                "Драконьи шахматы",
+                "1 зм",
+                "—"
+              ],
+              [
+                "Отличная одежда",
+                "15 зм",
+                "6"
+              ],
+              [
+                "Духи",
+                "5 зм",
+                "—"
+              ]
+            ],
+            "header": [
+              "Название",
+              "Цена",
+              "Вес, фунты"
+            ],
+            "kind": "equipment",
+            "items": [
+              {
+                "id": "dagger",
+                "name": "Кинжал",
+                "quantity": 2,
+                "unitPriceCp": 200,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": "dagger",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "2 кинжала",
+                    "pack": null,
+                    "quantity": 2
+                  }
+                ],
+                "priceCp": 400,
+                "weightLb": 2
+              },
+              {
+                "id": "arcaneStaff",
+                "name": "Магическая фокусировка: посох",
+                "quantity": 1,
+                "unitPriceCp": 500,
+                "unitWeightLb": 4,
+                "priceRangeCp": null,
+                "weaponRule": "quarterstaff",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Магическая фокусировка: боевой посох",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 4
+              },
+              {
+                "id": "robe",
+                "name": "Облачение",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 4,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Облачение",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 4
+              },
+              {
+                "id": "spellbook",
+                "name": "Книга заклинаний",
+                "quantity": 1,
+                "unitPriceCp": null,
+                "unitWeightLb": 3,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "classes55",
+                "from": [
+                  {
+                    "text": "Книга заклинаний",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": null,
+                "weightLb": 3
+              },
+              {
+                "id": "backpack",
+                "name": "Рюкзак",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Рюкзак",
+                    "pack": "Набор учёного",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 5
+              },
+              {
+                "id": "book",
+                "name": "Книга",
+                "quantity": 1,
+                "unitPriceCp": 2500,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Книга",
+                    "pack": "Набор учёного",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 2500,
+                "weightLb": 5
+              },
+              {
+                "id": "ink",
+                "name": "Чернила",
+                "quantity": 1,
+                "unitPriceCp": 1000,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Чернила",
+                    "pack": "Набор учёного",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1000,
+                "weightLb": null
+              },
+              {
+                "id": "inkPen",
+                "name": "Писчее перо",
+                "quantity": 1,
+                "unitPriceCp": 2,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Писчее перо",
+                    "pack": "Набор учёного",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 2,
+                "weightLb": null
+              },
+              {
+                "id": "lamp",
+                "name": "Лампа",
+                "quantity": 1,
+                "unitPriceCp": 50,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Лампа",
+                    "pack": "Набор учёного",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": 1
+              },
+              {
+                "id": "oil",
+                "name": "Масло (фляга)",
+                "quantity": 10,
+                "unitPriceCp": 10,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 10 фляг масла",
+                    "pack": "Набор учёного",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 10
+              },
+              {
+                "id": "parchment",
+                "name": "Пергамент (лист)",
+                "quantity": 10,
+                "unitPriceCp": 10,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 10 листов пергамента",
+                    "pack": "Набор учёного",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": null
+              },
+              {
+                "id": "tinderbox",
+                "name": "Трутница",
+                "quantity": 1,
+                "unitPriceCp": 50,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Трутница",
+                    "pack": "Набор учёного",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": 1
+              },
+              {
+                "id": "dragonchess",
+                "name": "Драконьи шахматы",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Игровой набор",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": null
+              },
+              {
+                "id": "fineClothes",
+                "name": "Отличная одежда",
+                "quantity": 1,
+                "unitPriceCp": 1500,
+                "unitWeightLb": 6,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " отличная одежда",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 1500,
+                "weightLb": 6
+              },
+              {
+                "id": "perfume",
+                "name": "Духи",
+                "quantity": 1,
+                "unitPriceCp": 500,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " духи",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": null
+              }
+            ],
+            "carryingCapacity": {
+              "strength": 9,
+              "size": "Средний",
+              "effectiveSize": "Средний",
+              "poundsPerStrength": 15,
+              "maxWeightLb": 135,
+              "appliesTo": "обычный облик",
+              "traits": [],
+              "source": "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#CarryingCapacity"
+            },
             "paragraphs": [
-              "<b>Доспех и оружие:</b> 2 кинжала (одноручное); Магическая фокусировка: боевой посох (универсальное, в одной или двух руках).",
-              "<b>Походное снаряжение:</b> Облачение; Книга заклинаний; Набор учёного: Рюкзак, Книга, Чернила, Писчее перо, Лампа, 10 фляг масла, 10 листов пергамента, Трутница; Предыстория: Игровой набор, отличная одежда, духи.",
-              "Деньги на старте: 34 зм."
+              "<b>Максимальная грузоподъёмность: 135 фунтов.</b>",
+              "Цена и вес — за всё указанное количество. Содержимое наборов учтено отдельными строками."
+            ],
+            "afterTable": [
+              "Деньги на старте: 34 зм.",
+              "Цены базовые, без скидки за набор. Прочерк — точное значение не указано."
             ]
           }
         ],

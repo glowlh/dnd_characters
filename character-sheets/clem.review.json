@@ -8,7 +8,8 @@
     "https://www.dndbeyond.com/sources/dnd/br-2024/equipment",
     "https://roll20.net/compendium/dnd5e/Feats%3AInterception?expansion=32231",
     "https://roll20.net/compendium/dnd5e/Feats%3ATavern%20Brawler?expansion=32231",
-    "https://roll20.net/compendium/dnd5e/Backgrounds%3AGuard?expansion=32231"
+    "https://roll20.net/compendium/dnd5e/Backgrounds%3AGuard?expansion=32231",
+    "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#CarryingCapacity"
   ],
   "notes": [
     "Исходный файл содержит два JSON-экспорта подряд. Выбран первый (sourceDocumentIndex 0), поскольку в нём заполнена внешность. Игровые выборы и характеристики двух экспортов совпадают. Исходный файл сохранён.",

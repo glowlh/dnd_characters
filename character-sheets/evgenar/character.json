@@ -355,10 +355,483 @@
           },
           {
             "title": "Снаряжение",
+            "rows": [
+              [
+                "Секира (2)",
+                "30 зм",
+                "7"
+              ],
+              [
+                "Одноручный топор ×4 (1)",
+                "20 зм",
+                "8"
+              ],
+              [
+                "Рюкзак",
+                "2 зм",
+                "5"
+              ],
+              [
+                "Спальник",
+                "1 зм",
+                "7"
+              ],
+              [
+                "Масло (фляга) ×2",
+                "2 см",
+                "2"
+              ],
+              [
+                "Рационы (10 дн.)",
+                "5 зм",
+                "20"
+              ],
+              [
+                "Верёвка (10 клет.)",
+                "1 зм",
+                "5"
+              ],
+              [
+                "Трутница",
+                "5 см",
+                "1"
+              ],
+              [
+                "Факел ×10",
+                "1 см",
+                "10"
+              ],
+              [
+                "Бурдюк (полный)",
+                "2 см",
+                "5"
+              ],
+              [
+                "Копьё (1/2)",
+                "1 зм",
+                "3"
+              ],
+              [
+                "Лёгкий арбалет (2)",
+                "25 зм",
+                "5"
+              ],
+              [
+                "Болты ×20",
+                "1 зм",
+                "1,5"
+              ],
+              [
+                "Игральные карты",
+                "5 см",
+                "—"
+              ],
+              [
+                "Фонарь с капюшоном",
+                "5 зм",
+                "2"
+              ],
+              [
+                "Кандалы",
+                "2 зм",
+                "6"
+              ],
+              [
+                "Колчан",
+                "1 зм",
+                "1"
+              ],
+              [
+                "Дорожная одежда",
+                "2 зм",
+                "4"
+              ]
+            ],
+            "header": [
+              "Название",
+              "Цена",
+              "Вес, фунты"
+            ],
+            "kind": "equipment",
+            "items": [
+              {
+                "id": "greataxe",
+                "name": "Секира",
+                "quantity": 1,
+                "unitPriceCp": 3000,
+                "unitWeightLb": 7,
+                "priceRangeCp": null,
+                "weaponRule": "greataxe",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Секира",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 3000,
+                "weightLb": 7
+              },
+              {
+                "id": "handaxe",
+                "name": "Одноручный топор",
+                "quantity": 4,
+                "unitPriceCp": 500,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": "handaxe",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "4 одноручных топора",
+                    "pack": null,
+                    "quantity": 4
+                  }
+                ],
+                "priceCp": 2000,
+                "weightLb": 8
+              },
+              {
+                "id": "backpack",
+                "name": "Рюкзак",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Рюкзак",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 5
+              },
+              {
+                "id": "bedroll",
+                "name": "Спальник",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 7,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Спальник",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 7
+              },
+              {
+                "id": "oil",
+                "name": "Масло (фляга)",
+                "quantity": 2,
+                "unitPriceCp": 10,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 2 фляги масла",
+                    "pack": "Набор путешественника",
+                    "quantity": 2
+                  }
+                ],
+                "priceCp": 20,
+                "weightLb": 2
+              },
+              {
+                "id": "rations",
+                "name": "Рационы",
+                "quantity": 10,
+                "unitPriceCp": 50,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": "days",
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Рационы на 10 дней",
+                    "pack": "Набор путешественника",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 20
+              },
+              {
+                "id": "rope",
+                "name": "Верёвка (10 клет.)",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Верёвка",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 5
+              },
+              {
+                "id": "tinderbox",
+                "name": "Трутница",
+                "quantity": 1,
+                "unitPriceCp": 50,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Трутница",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": 1
+              },
+              {
+                "id": "torch",
+                "name": "Факел",
+                "quantity": 10,
+                "unitPriceCp": 1,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 10 факелов",
+                    "pack": "Набор путешественника",
+                    "quantity": 10
+                  }
+                ],
+                "priceCp": 10,
+                "weightLb": 10
+              },
+              {
+                "id": "waterskin",
+                "name": "Бурдюк (полный)",
+                "quantity": 1,
+                "unitPriceCp": 20,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " Бурдюк",
+                    "pack": "Набор путешественника",
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 20,
+                "weightLb": 5
+              },
+              {
+                "id": "spear",
+                "name": "Копьё",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 3,
+                "priceRangeCp": null,
+                "weaponRule": "spear",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": "Копьё",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 3
+              },
+              {
+                "id": "lightCrossbow",
+                "name": "Лёгкий арбалет",
+                "quantity": 1,
+                "unitPriceCp": 2500,
+                "unitWeightLb": 5,
+                "priceRangeCp": null,
+                "weaponRule": "lightCrossbow",
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " лёгкий арбалет",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 2500,
+                "weightLb": 5
+              },
+              {
+                "id": "bolts",
+                "name": "Болты",
+                "quantity": 20,
+                "unitPriceCp": 5,
+                "unitWeightLb": 0.075,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " 20 болтов",
+                    "pack": null,
+                    "quantity": 20
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 1.5
+              },
+              {
+                "id": "cards",
+                "name": "Игральные карты",
+                "quantity": 1,
+                "unitPriceCp": 50,
+                "unitWeightLb": null,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " игровой набор",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 50,
+                "weightLb": null
+              },
+              {
+                "id": "hoodedLantern",
+                "name": "Фонарь с капюшоном",
+                "quantity": 1,
+                "unitPriceCp": 500,
+                "unitWeightLb": 2,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " фонарь с капюшоном",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 500,
+                "weightLb": 2
+              },
+              {
+                "id": "manacles",
+                "name": "Кандалы",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 6,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " кандалы",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 6
+              },
+              {
+                "id": "quiver",
+                "name": "Колчан",
+                "quantity": 1,
+                "unitPriceCp": 100,
+                "unitWeightLb": 1,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " колчан",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 100,
+                "weightLb": 1
+              },
+              {
+                "id": "travelClothes",
+                "name": "Дорожная одежда",
+                "quantity": 1,
+                "unitPriceCp": 200,
+                "unitWeightLb": 4,
+                "priceRangeCp": null,
+                "weaponRule": null,
+                "quantityStyle": null,
+                "source": "equipment55",
+                "from": [
+                  {
+                    "text": " дорожная одежда",
+                    "pack": null,
+                    "quantity": 1
+                  }
+                ],
+                "priceCp": 200,
+                "weightLb": 4
+              }
+            ],
+            "carryingCapacity": {
+              "strength": 17,
+              "size": "Средний",
+              "effectiveSize": "Средний",
+              "poundsPerStrength": 15,
+              "maxWeightLb": 255,
+              "appliesTo": "обычный облик",
+              "traits": [],
+              "source": "https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#CarryingCapacity"
+            },
             "paragraphs": [
-              "<b>Доспех и оружие:</b> Секира (двуручное); 4 одноручных топора (одноручное); Предыстория: Копьё (универсальное, в одной или двух руках), лёгкий арбалет (двуручное), 20 болтов, игровой набор, фонарь с капюшоном, кандалы, колчан, дорожная одежда.",
-              "<b>Походное снаряжение:</b> Набор путешественника: Рюкзак, Спальник, 2 фляги масла, Рационы на 10 дней, Верёвка, Трутница, 10 факелов, Бурдюк.",
-              "Деньги на старте: 27 зм."
+              "<b>Максимальная грузоподъёмность: 255 фунтов.</b>",
+              "Цена и вес — за всё указанное количество. Содержимое наборов учтено отдельными строками."
+            ],
+            "afterTable": [
+              "Деньги на старте: 27 зм.",
+              "Цены базовые, без скидки за набор. Прочерк — точное значение не указано."
             ]
           }
         ],

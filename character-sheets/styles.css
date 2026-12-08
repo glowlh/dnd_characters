@@ -1162,3 +1162,16 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     .ability-resource { gap: 3pt; break-inside: avoid; }
     .ability-resource > span { max-width: 29mm; font-size: 7pt; }
 }
+
+/* Shared inventory tables. */
+.equipment-table { table-layout: fixed; }
+.equipment-table th:first-child { width: 60%; }
+.equipment-table th:nth-child(2), .equipment-table th:nth-child(3) { width: 20%; }
+.equipment-table :is(th, td):not(:first-child) { text-align: right; }
+.equipment-table td { overflow-wrap: anywhere; }
+.equipment-panel .data-table { margin-bottom: 0.6rem; }
+@media print {
+    #sheets .equipment-panel { break-inside: auto; page-break-inside: auto; }
+    .equipment-table thead { display: table-header-group; }
+    .equipment-table tr { break-inside: avoid; page-break-inside: avoid; }
+}

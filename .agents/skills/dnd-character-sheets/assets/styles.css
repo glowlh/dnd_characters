@@ -5,7 +5,6 @@
     overflow-wrap: normal;
     hyphens: none;
 }
-
 /* tools.html */
 .tools-guide { font: 1rem/1.6 system-ui, sans-serif; background: #f6f2eb; color: #29231e; }
 .tools-guide main { max-width: 52rem; margin: auto; padding: 1rem 1rem 3rem; }
@@ -1155,6 +1154,7 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     max-width: 9rem;
     font: 0.75rem/1.25 Arial, sans-serif;
 }
+.ability-resource[data-resource="origin-spell-free"] > span { white-space: pre-line; }
 .resource-summary-empty { font: 0.75rem/1.25 Arial, sans-serif; }
 @media screen and (max-width: 700px) {
     .header-with-resources { grid-template-columns: minmax(0, 1fr); }
@@ -1182,6 +1182,12 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
 /* combat-turn.html uses the shared guide cards and typography. */
 .combat-guide main { max-width: 64rem; }
 .combat-guide .guide-rules h3 { margin-top: 0; }
+.combat-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+}
+.combat-options > span { max-width: 100%; }
 .combat-budget {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1209,6 +1215,7 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     border-top: 1px solid #ded4c5;
 }
 .combat-guide .combat-note h3 { margin-top: 0; }
+.combat-guide .combat-note > h3:not(:first-child) { margin-top: 1.5rem; }
 .combat-closing { font-weight: 600; }
 @media screen {
     .combat-action-grid {
@@ -1238,7 +1245,7 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     .combat-guide h3 { font-size: 11pt; break-after: avoid; }
     .combat-guide header p { font-size: 9pt; }
     .combat-guide p, .combat-guide ul { margin-top: 5pt; }
-    .combat-guide .tool-index { display: none; }
+    .combat-guide nav { display: none !important; }
     .combat-guide .guide-rules { padding: 6pt; break-inside: avoid; page-break-inside: avoid; }
     .combat-guide .combat-section { margin-top: 10pt; }
     .combat-budget { gap: 5pt; margin: 7pt 0; }
@@ -1254,7 +1261,7 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
 
 /* Classic overview, enabled per character by overviewLayout. */
 .classic-overview { font: 12px/1.3 Arial, sans-serif; }
-.classic-overview .classic-header { position: relative; display: block; aspect-ratio: 1680 / 276; margin: 0 0 18px; isolation: isolate; color: #231f20; }
+.classic-overview .classic-header { position: relative; display: block; aspect-ratio: 1680 / 276; margin: 0 0 18px; isolation: isolate; color: #231f20; container-type: inline-size; }
 .classic-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/character-header.png") center / 100% 100% no-repeat; pointer-events: none; }
 .classic-header > div { padding: 0; }
 .classic-name { position: absolute; left: 8%; top: 40%; width: 32%; height: 30%; display: flex; align-items: center; isolation: isolate; }
@@ -1266,9 +1273,10 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
 }
 .classic-header h1 { margin: 0; font-size: 40px; }
 .classic-header span { font-size: 10px; }
-.classic-overview .classic-identity { position: absolute; left: 44%; top: 31%; width: 48%; height: 55%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; align-content: center; }
-.classic-identity .classic-field { align-items: flex-start; border: 0; padding: 0; text-align: left; }
-.classic-identity strong { font-size: 14px; }
+.classic-overview .classic-identity { position: absolute; left: 44%; top: 31%; width: 48%; height: 55%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; align-content: center; }
+.classic-identity .classic-field { align-items: flex-start; border: 0; padding: 0; gap: 2px; text-align: left; }
+.classic-identity .classic-field strong { font-size: clamp(10px, 1.5cqi, 14px); }
+.classic-identity .classic-field span { font-size: clamp(7px, 1cqi, 9px); }
 .classic-grid { display: grid; grid-template-columns: 1fr 1fr 1.08fr; gap: 12px; align-items: start; }
 .classic-column { display: grid; gap: 10px; min-width: 0; }
 .classic-panel { border: 1px solid currentColor; border-radius: 10px 3px; padding: 10px; min-width: 0; break-inside: avoid; }
@@ -1336,6 +1344,8 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     .classic-header .classic-name { display: block; }
     .classic-header .classic-name > span { position: static; display: block; width: auto; background: none; text-align: left; }
     .classic-overview .classic-identity { grid-template-columns: 1fr; }
+    .classic-identity .classic-field strong { font-size: 14px; }
+    .classic-identity .classic-field span { font-size: 9px; }
     .classic-grid { grid-template-columns: 1fr; }
     .classic-checks { grid-template-columns: 80px minmax(0, 1fr); }
     .classic-scores { gap: 16px; }
@@ -1371,6 +1381,7 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     .classic-field span { font-size: 6.5pt; }
     .classic-field strong { font-size: 16pt; }
     .classic-identity .classic-field strong { font-size: 9pt; }
+    .classic-identity .classic-field span { font-size: 6pt; }
     .classic-defenses strong { font-size: 17pt; }
     .classic-defenses .classic-field:last-child strong { font-size: 12pt; white-space: nowrap; }
     .classic-resources strong { font-size: 11pt; }
@@ -1382,5 +1393,3 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     .classic-trait h2 { font-size: 6.5pt; }
     #sheets > .classic-overview > footer { display: flex; margin-top: 6px; }
 }
-
-.ability-resource[data-resource="origin-spell-free"] > span { white-space: pre-line; }

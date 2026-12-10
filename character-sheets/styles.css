@@ -1237,21 +1237,25 @@ body:where(.class-quiz) { margin: 0; background: var(--page); color: var(--ink);
     [data-theme="dark"] .combat-guide :is(.combat-budget > div, .combat-note) { border-color: var(--dark-border); }
 }
 @media print {
-    .combat-guide { background: white; color: black; font-size: 9pt; line-height: 1.35; }
+    .combat-guide { background: white; color: black; font-size: 9pt; line-height: 1.3; }
     .combat-guide main { max-width: none; padding: 0; }
-    .combat-guide header { margin-bottom: 8pt; }
-    .combat-guide h1 { font-size: 22pt; }
-    .combat-guide h2 { font-size: 15pt; break-after: avoid; }
-    .combat-guide h3 { font-size: 11pt; break-after: avoid; }
-    .combat-guide header p { font-size: 9pt; }
-    .combat-guide p, .combat-guide ul { margin-top: 5pt; }
+    .combat-guide header { margin-bottom: 6pt; }
+    .combat-guide h1 { margin: 0; font-size: 22pt; }
+    .combat-guide h2 { margin: 6pt 0 4pt; font-size: 15pt; break-after: avoid; }
+    .combat-guide h3 { margin: 0 0 3pt; font-size: 11pt; break-after: avoid; }
+    .combat-guide header p { margin: 3pt 0; font-size: 9pt; }
+    .combat-guide :is(p, ul, ol) { margin: 3pt 0; }
+    .combat-guide :is(ul, ol) { padding-left: 14pt; }
     .combat-guide nav { display: none !important; }
-    .combat-guide .guide-rules { padding: 6pt; break-inside: avoid; page-break-inside: avoid; }
-    .combat-guide .combat-section { margin-top: 10pt; }
-    .combat-budget { gap: 5pt; margin: 7pt 0; }
-    .combat-budget > div { padding: 5pt; break-inside: avoid; }
+    .combat-guide .guide-rules { padding: 5pt; break-inside: avoid; page-break-inside: avoid; }
+    .combat-guide .combat-section { margin-top: 7pt; }
+    .combat-guide .combat-note { padding-top: 5pt; }
+    .combat-guide .combat-options { gap: 2pt 10pt; margin: 3pt 0 5pt; }
+    .combat-budget { gap: 4pt; margin: 5pt 0; }
+    .combat-budget > div { padding: 4pt; break-inside: avoid; }
     .combat-budget dd { font-size: 8pt; }
-    .combat-action-grid { gap: 6pt; margin-top: 6pt; }
+    .combat-action-grid { display: block; column-count: 2; column-gap: 5pt; margin-top: 4pt; }
+    .combat-action-grid > .guide-rules { display: flow-root; margin: 0 0 5pt; }
 }
 @media print {
     #sheets .equipment-panel { break-inside: auto; page-break-inside: auto; }

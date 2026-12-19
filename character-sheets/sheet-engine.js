@@ -8,12 +8,15 @@
   'Изобретатель':{kind:'artificer',die:8,ability:'int',prepared:[2,3],slots:[2,2],cantrips:2},
   'Волшебник':{kind:'wizard',die:6,ability:'int',prepared:[4,5],slots:[2,3],cantrips:3},
   'Друид':{kind:'druid',die:8,ability:'wis',prepared:[4,5],slots:[2,3],cantrips:2},
+  'Жрец':{kind:'cleric',die:8,ability:'wis',prepared:[4,5],slots:[2,3],cantrips:3},
+  'Колдун':{kind:'warlock',die:8,ability:'cha',prepared:[2,3],slots:[1,2],cantrips:2},
   'Монах':{kind:'monk',die:8,ability:'wis',prepared:[0,0],slots:[0,0],cantrips:0},
   'Варвар':{kind:'barbarian',die:12,ability:'str',prepared:[0,0],slots:[0,0],cantrips:0},
   'Воин':{kind:'fighter',die:10,ability:'str',prepared:[0,0],slots:[0,0],cantrips:0}
  };
  const WEAPONS={dagger:{name:'Кинжал',hands:'одноручное',inventoryName:/кинжал(?:а|ы|ов)?|нож(?:а|и|ей)?/iu,dice:'1d4',ability:'finesse',proficient:true,range:'20/60 футов',type:'колющий'},musket:{name:'Мушкет',hands:'двуручное',dice:'1d12',ability:'dex',proficient:false,range:'40/120 футов',type:'колющий'},lightCrossbow:{name:'Лёгкий арбалет',hands:'двуручное',inventoryName:/л[её]гкий арбалет/iu,dice:'1d8',ability:'dex',proficient:true,range:'80/320 футов',type:'колющий'},quarterstaff:{name:'Боевой посох',hands:'универсальное, в одной или двух руках',inventoryName:/(?:боевой )?посох/iu,dice:'1d6',ability:'str',proficient:true,range:'-',type:'дробящий'},sickle:{name:'Серп',hands:'одноручное',dice:'1d4',ability:'str',proficient:true,range:'-',type:'рубящий'}};
  Object.assign(WEAPONS,{
+  mace:{name:'Булава',hands:'одноручное',dice:'1d6',ability:'str',proficient:true,range:'-',type:'дробящий'},
   greataxe:{name:'Секира',hands:'двуручное',dice:'1d12',ability:'str',proficient:true,range:'-',type:'рубящий'},
   handaxe:{name:'Одноручный топор',hands:'одноручное',inventoryName:/одноручн(?:ый топор|ых топора|ых топоров)/iu,dice:'1d6',ability:'str',proficient:true,range:'20/60 футов',thrown:true,type:'рубящий'},
   flail:{name:'Цеп',hands:'одноручное',dice:'1d8',ability:'str',proficient:true,range:'-',type:'дробящий'},
@@ -63,6 +66,7 @@
   const owns = name => owned.toLowerCase().includes(name.toLowerCase());
   const bindings = (config.equipmentProfiles || []).filter(binding => owns(binding.match));
   const defaults = [
+   ['mace', /булава/iu],
    ['greataxe', /секира/iu],
    ['handaxe', /одноручн(?:ый топор|ых топора|ых топоров)/iu],
    ['flail', /(?:^|[\s,;])цеп(?=$|[\s,;])/imu],
@@ -117,6 +121,10 @@
   const druid=profile.kind==='druid';
   const magician=druid&&f.classDecision0==='Ведун';
   const natureBonus=magician?Math.max(1,stats.wis.mod):0;
+  const cleric=profile.kind==='cleric';
+  if(cleric&&!['Чудотворец','Защитник'].includes(f.classDecision0))throw Error('Выберите божественный орден жреца: Чудотворец или Защитник.');
+  const thaumaturge=cleric&&f.classDecision0==='Чудотворец';
+  const divineBonus=thaumaturge?Math.max(1,stats.wis.mod):0;
   const originMagic=druid?state.originMagic?.background:null;
   const originCantrips=unique((originMagic?.cantrips||[]).map(key=>config.cantripReplacements?.[key]??key));
   const halfElfSkills=species==='Полуэльф'?(config.halfElfSkills||selectedFields(f,'speciesSkill').map(name=>Object.keys(SKILLS).find(key=>SKILLS[key][0]===name))):[];
@@ -125,7 +133,7 @@
    const skill=s.skills?.[key]||{},ability=skill.baseStat||defaultAbility;
    const prof=!!skill.isProf||halfElfSkills.includes(key),expert=profile.kind==='bard'?level>=2&&expertise.includes(name):profile.kind==='wizard'?level>=2&&name===scholar:skill.isProf===2;
    const bonus=prof?(expert?pb*2:pb):profile.kind==='bard'&&level>=2?Math.floor(pb/2):0;
-   const total=stats[ability].mod+bonus+(['arcana','nature'].includes(key)?natureBonus:0);
+   const total=stats[ability].mod+bonus+(['arcana','nature'].includes(key)?natureBonus:0)+(['arcana','religion'].includes(key)?divineBonus:0);
    return [key,{key,name,ability,proficient:prof,expert,total,signed:signed(total)}];
   }));
   if(profile.kind==='wizard'&&level>=2&&(!scholar||!Object.values(skills).find(x=>x.name===scholar)?.proficient))throw Error('Для 2-го уровня волшебника задайте wizardScholar - навык экспертизы «Учёного» из числа освоенных.');
@@ -146,6 +154,10 @@
   const spellbook=profile.kind==='wizard'?unique(spellState?.spellbook??(source.root.spells?.book||[]).map(id=>keyForId(id)??id)):[];
   for(const key of [...cantrips,...prepared,...spellbook,...originCantrips,...(originMagic?.spell?[originMagic.spell]:[]),...(druid?['speak-with-animals']:[])])if(!spells[key])throw Error('Нет полного описания '+key+' в справочнике.');
   if(druid&&cantrips.length!==profile.cantrips+Number(magician))throw Error('Проверьте число заговоров друида и выбранный первобытный орден.');
+  if(cleric&&cantrips.length!==profile.cantrips+Number(thaumaturge))throw Error('Проверьте число заговоров жреца и божественный орден.');
+  const invocationRules=['eldritch-mind','agonizing-blast','repelling-blast'];
+  const invocations=profile.kind==='warlock'?unique([...(state.invocations||[]),...(level>=2?config.level2Invocations||[]:[])]):[];
+  if(profile.kind==='warlock'&&(cantrips.length!==2||invocations.length!==(level===1?1:3)||invocations.some(key=>!invocationRules.includes(key))||(level===1&&invocations.some(key=>key!=='eldritch-mind'))||(invocations.some(key=>key!=='eldritch-mind')&&!cantrips.includes('eldritch-blast'))))throw Error('Проверьте заговоры и воззвания колдуна: реализованы Потусторонний разум и усиления Мистического заряда со 2-го уровня.');
   const spellmod=stats[profile.ability].mod;
   const standardSpeedSpecies=['Гном','Дварф','Дварф (Дворф)','Дворф','Халфлинг (Полурослик)','Халфлинг','Полурослик','Человек','Эльф','Драконорождённый','Полуэльф'];
   const woodElf=species==='Эльф'&&[f.subrace,f.elfLineageUI].includes('Лесной эльф');
@@ -169,10 +181,12 @@
    resources:{inspiration:Math.max(1,stats.cha.mod),tinkering:Math.max(1,stats.int.mod),...(species==='Шифтер (Зверолюд)'?{shiftingTemp:2*pb}:{}),...(druid&&level===2?{wildShape:2}:{})},
    ...(profile.kind==='monk'?{monk:{focus:level>=2?level:0,die:'1d6',dc:8+pb+stats.wis.mod,grappleDc:8+pb+stats.dex.mod,dashCells:2*speed/5}}:{}),
    ...(profile.kind==='barbarian'?{barbarian:{rages:2,rageDamage:2}}:{}),
+   ...(cleric?{cleric:{thaumaturge,divineBonus,channelDivinity:level>=2?2:0}}:{}),
+   ...(profile.kind==='warlock'?{warlock:{invocations,slotLevel:1,cunning:level>=2?1:0,cunningRecovery:Math.ceil(profile.slots[level-1]/2)}}:{}),
    ...(species==='Драконорождённый'?{dragonborn:dragonbornRules(f.subrace||f.genericLineageUI,stats,pb)}:{}),
    ...(druid?{druid:{magician,natureBonus,forms:state.wildShapeForms||[],originCantrips,originSpell:originMagic?.spell,originAbility:ABILITIES[originMagic?.ability],originMod:stats[originMagic?.ability]?.mod,originDc:8+pb+(stats[originMagic?.ability]?.mod??0),originAttackSigned:signed(pb+(stats[originMagic?.ability]?.mod??0))}}:{}),
    narrative:{hook:f.characterHook||plain(s.text?.['notes-1']?.value?.data),reason:f.characterReason||plain(s.text?.quests?.value?.data),past:f.characterPast||plain(s.text?.background?.value?.data),weakness:effectStart>=0?weakness.slice(0,effectStart).trim():weakness,weaknessEffect,appearance:f.appearance||plain(s.text?.appearance?.value?.data)},
-   equipment,weaponRows,weaponProficiencies:profile.kind==='monk'?[['Простое оружие',true],['Воинское оружие со свойством «лёгкое»',true]]:[['Простое оружие',Boolean(value(s.prof?.['weapon-simple']))],['Воинское оружие',Boolean(value(s.prof?.['weapon-martial']))]],coins:Object.entries(coinNames).map(([key,label])=>[label,Number(config.startingCoins?.[key]??value(s.coins?.[key]))]),proficiencies:Object.entries(config.languageReplacements||{}).reduce((text,[from,to])=>text.replaceAll(from,to),plain(s.text?.prof?.value?.data)),
+   equipment,weaponRows,weaponProficiencies:profile.kind==='monk'?[['Простое оружие',true],['Воинское оружие со свойством «лёгкое»',true]]:[['Простое оружие',Boolean(value(s.prof?.['weapon-simple']))],['Воинское оружие',Boolean(value(s.prof?.['weapon-martial']))||(cleric&&!thaumaturge)]],coins:Object.entries(coinNames).map(([key,label])=>[label,Number(config.startingCoins?.[key]??value(s.coins?.[key]))]),proficiencies:Object.entries(config.languageReplacements||{}).reduce((text,[from,to])=>text.replaceAll(from,to),plain(s.text?.prof?.value?.data)),
    materials:{identifyNote:equipment.some(x=>/жемчуж/i.test(x))?'Проверьте, что записанная жемчужина стоит не менее 100 зм.':'В записанном инвентаре нет жемчужины для этого заклинания.'},
    selections:{speciesSkills:selectedFields(f,'speciesSkill').join(', '),skilled:selectedFields(f,'originSkilled').map(x=>x.replace(/^skill:/,'')).join(', '),tools:selectedFields(f,'tool'),backgroundBonuses:Object.entries(state.backgroundBonuses||{}).filter(([,n])=>n).map(([k,n])=>ABILITIES[k]+' '+signed(n)).join(', '),plans:jsonField(f.classDecision1,[]),active:jsonField(f.classDecision2,[])},rock,
    feats:{skilled:/Одар[её]нный/i.test(featText),crafter:/Мастеровой/i.test(featText),lucky:/Везучий/i.test(featText),alert},
@@ -200,8 +214,10 @@
   if(sp.level===0)return 'бесплатно';
   return isRitual(sp)?'ячейка · ритуал':'ячейка';
  }
- function spellBlock(key,catalog,freeCasting=false){
-  const sp=catalog[key],duration=String(sp.duration||''),concentrationTag=/^Концентрация(?:\s*[,;:]\s*|\s+|$)/i;
+ function spellBlock(key,catalog,freeCasting=false,ctx=null){
+  let sp=catalog[key];
+  if(key==='eldritch-blast'&&ctx?.warlock?.invocations.includes('agonizing-blast'))sp={...sp,body:sp.body.replace('<b>1d10</b>','<b>1d10 + {{abilities.cha.mod}}</b>').replace('На 1-м уровне ХАР к урону не добавляется.','ХАР от Мучительного взрыва уже включена.')};
+  const duration=String(sp.duration||''),concentrationTag=/^Концентрация(?:\s*[,;:]\s*|\s+|$)/i;
   return {title:sp.name,cost:freeCasting?'без ячейки':costMark(sp),paragraphs:[`<b>Концентрация:</b> ${concentrationTag.test(duration)?'да':'нет'}<br><b>${actionLabel(sp)} · ${freeCasting?'без ячейки':costLabel(sp)}.</b> ${sp.level===0?'Заговор':'Уровень '+sp.level} · ${sp.school}<br><b>Сотворение:</b> ${sp.castingTime} · <b>Дистанция:</b> ${sp.range}<br><b>Компоненты:</b> ${components(sp.components)}<br><b>Длительность:</b> ${withTurns(duration.replace(concentrationTag,''))}`,...sp.body.matchAll(/<p>(.*?)<\/p>/gs)].map(x=>Array.isArray(x)?x[1]:x)};
  }
  function summaryOf(sp,dc){
@@ -251,8 +267,15 @@
  }
  function mainPages(ctx,source,config,catalog){
   const c=ctx,kind=c.profile.kind;
-  const classFeature=kind==='druid'?block('Первобытный орден · '+(c.druid.magician?'Ведун':'Хранитель'),c.druid.magician?'<b>Пассивно · без затрат.</b> Один дополнительный заговор друида. К проверкам Интеллекта (Магия или Природа) добавляется модификатор Мудрости (минимум +1). Прибавка уже включена в таблицу навыков.':'<b>Пассивно · без затрат.</b> Владение воинским оружием и средними доспехами.'):turnAware({...((kind==='bard')?block('Бардовское вдохновение','<b>Бонусное действие · тратит 1 использование из {{resources.inspiration}} за долгий отдых.</b> Другое существо в пределах 60 футов, которое видит или слышит вас, получает кость d6 на 1 час. У существа одновременно может быть только одна такая кость.','В течение этого часа после провала проверки характеристики, броска атаки или спасброска существо может бросить d6 и прибавить результат к броску d20. Кость расходуется при броске.'):(kind==='wizard')?block('Знаток ритуалов','<b>Пассивно · без затрат.</b> Ритуальные заклинания можно сотворять ритуалом из книги заклинаний, даже если они не подготовлены; во время сотворения читайте их из книги.'):block('Магия вещей','<b>Основное действие (действие Магия) · тратит 1 использование из {{resources.tinkering}} за долгий отдых.</b> Инструменты ремонтника в руке. Создайте один разрешённый обычный предмет в свободном месте в пределах 5 футов. Он существует до вашего следующего долгого отдыха.','Блок и лебёдка, кувшин, свеча, бумага, лампа, сеть, ведро, леска, спальник, верёвка, ломик, бутылка, шипы, лопата, трутница, калтропы, масло, факел, кандалы, металлические шарики, флакон, колокольчик, мешок, фляга, корзина, одеяло, шест, кошель, капкан, крюк-кошка, пергамент.')),cost:kind==='wizard'?null:'использование'});
-  const spellUsage={...block('Использование заклинаний','<b>{{spellcasting.ability}} (модификатор {{spellcasting.modSigned}}) · Сл {{spellcasting.dc}} · атака d20 {{spellcasting.attackSigned}}.</b> Ячейки восстанавливаются после долгого отдыха. Список подготовленных заклинаний после отдыха остаётся прежним. Заговоры ячеек не расходуют.','<b>Вне боя ритуал отыгрывается практически мгновенно.</b> За столом ожидание пропускается, а в игровом мире проходит указанное время сотворения.',kind==='bard'?'Музыкальный инструмент служит фокусировкой заклинаний барда. При повышении уровня можно заменить один подготовленный спелл и один заговор на допустимые.':kind==='wizard'?'Магическая фокусировка заменяет недорогие материальные компоненты; материалы с указанной стоимостью и расходуемые - нет.':kind==='druid'?'Друидическая фокусировка заменяет недорогие материальные компоненты. Подготовленное заклинание с пометкой «Ритуал» можно сотворить без ячейки, добавив 10 минут к обычному времени сотворения. При получении уровня друида можно заменить один заговор друида другим из его списка.':'Держите в руке воровские инструменты, инструменты ремонтника или освоенные ремесленные инструменты: это обязательная материальная фокусировка классовых заклинаний. Дорогие и расходуемые материалы всё равно нужны. После долгого отдыха можно заменить один классовый заговор.','<b>Компоненты:</b> Вербальный - произнесение магических слов; Соматический - жесты рукой; Материальный - указанный предмет или допустимая фокусировка. Нужны все перечисленные; материалы с указанной стоимостью и расходуемые фокусировкой не заменяются.'),summary:true};
+  let classFeature=kind==='druid'?block('Первобытный орден · '+(c.druid.magician?'Ведун':'Хранитель'),c.druid.magician?'<b>Пассивно · без затрат.</b> Один дополнительный заговор друида. К проверкам Интеллекта (Магия или Природа) добавляется модификатор Мудрости (минимум +1). Прибавка уже включена в таблицу навыков.':'<b>Пассивно · без затрат.</b> Владение воинским оружием и средними доспехами.'):turnAware({...((kind==='bard')?block('Бардовское вдохновение','<b>Бонусное действие · тратит 1 использование из {{resources.inspiration}} за долгий отдых.</b> Другое существо в пределах 60 футов, которое видит или слышит вас, получает кость d6 на 1 час. У существа одновременно может быть только одна такая кость.','В течение этого часа после провала проверки характеристики, броска атаки или спасброска существо может бросить d6 и прибавить результат к броску d20. Кость расходуется при броске.'):(kind==='wizard')?block('Знаток ритуалов','<b>Пассивно · без затрат.</b> Ритуальные заклинания можно сотворять ритуалом из книги заклинаний, даже если они не подготовлены; во время сотворения читайте их из книги.'):block('Магия вещей','<b>Основное действие (действие Магия) · тратит 1 использование из {{resources.tinkering}} за долгий отдых.</b> Инструменты ремонтника в руке. Создайте один разрешённый обычный предмет в свободном месте в пределах 5 футов. Он существует до вашего следующего долгого отдыха.','Блок и лебёдка, кувшин, свеча, бумага, лампа, сеть, ведро, леска, спальник, верёвка, ломик, бутылка, шипы, лопата, трутница, калтропы, масло, факел, кандалы, металлические шарики, флакон, колокольчик, мешок, фляга, корзина, одеяло, шест, кошель, капкан, крюк-кошка, пергамент.')),cost:kind==='wizard'?null:'использование'});
+  let spellUsage={...block('Использование заклинаний','<b>{{spellcasting.ability}} (модификатор {{spellcasting.modSigned}}) · Сл {{spellcasting.dc}} · атака d20 {{spellcasting.attackSigned}}.</b> Ячейки восстанавливаются после долгого отдыха. Список подготовленных заклинаний после отдыха остаётся прежним. Заговоры ячеек не расходуют.','<b>Вне боя ритуал отыгрывается практически мгновенно.</b> За столом ожидание пропускается, а в игровом мире проходит указанное время сотворения.',kind==='bard'?'Музыкальный инструмент служит фокусировкой заклинаний барда. При повышении уровня можно заменить один подготовленный спелл и один заговор на допустимые.':kind==='wizard'?'Магическая фокусировка заменяет недорогие материальные компоненты; материалы с указанной стоимостью и расходуемые - нет.':kind==='druid'?'Друидическая фокусировка заменяет недорогие материальные компоненты. Подготовленное заклинание с пометкой «Ритуал» можно сотворить без ячейки, добавив 10 минут к обычному времени сотворения. При получении уровня друида можно заменить один заговор друида другим из его списка.':'Держите в руке воровские инструменты, инструменты ремонтника или освоенные ремесленные инструменты: это обязательная материальная фокусировка классовых заклинаний. Дорогие и расходуемые материалы всё равно нужны. После долгого отдыха можно заменить один классовый заговор.','<b>Компоненты:</b> Вербальный - произнесение магических слов; Соматический - жесты рукой; Материальный - указанный предмет или допустимая фокусировка. Нужны все перечисленные; материалы с указанной стоимостью и расходуемые фокусировкой не заменяются.'),summary:true};
+  if(kind==='cleric')classFeature=block('Божественный орден · '+(c.cleric.thaumaturge?'Чудотворец':'Защитник'),c.cleric.thaumaturge?'<b>Пассивное · бесплатно.</b> Дополнительный заговор жреца. Прибавка МДР (минимум +1) к проверкам ИНТ (Магия и Религия) уже учтена в навыках.':'<b>Пассивное · бесплатно.</b> Владение воинским оружием и тяжёлыми доспехами.');
+  if(kind==='warlock')classFeature=block('Таинственные воззвания · Потусторонний разум','<b>Пассивное · бесплатно.</b> Преимущество на спасброски ТЕЛ для удержания концентрации. На 1-м уровне выбрано одно воззвание; дополнительные появляются со 2-го.');
+  if(['cleric','warlock'].includes(kind))spellUsage={...block('Использование заклинаний',
+   '<b>{{spellcasting.ability}} · Сл {{spellcasting.dc}} · атака d20 {{spellcasting.attackSigned}}.</b> Заговоры бесплатны. На сотворение можно потратить максимум одну ячейку за ход. Одновременно поддерживается одна концентрация.',
+   kind==='warlock'?'Магия договора: {{spellcasting.slots}} ячейка(и) 1-го уровня. Ячейки восстанавливаются после долгого отдыха. Список подготовленных заклинаний в этой кампании остаётся прежним. Магическая сфера служит фокусировкой.':'Ячейки восстанавливаются после долгого отдыха. Список подготовленных заклинаний в этой кампании остаётся прежним. Священный символ служит фокусировкой.',
+   '<b>Компоненты:</b> Вербальный — магические слова; Соматический — жесты свободной рукой; Материальный — предмет или фокусировка. Рукой с материальным компонентом можно выполнять соматический. Дорогие и расходуемые материалы фокусировкой не заменяются.',
+   'Подготовленное ритуальное заклинание можно сотворить без ячейки, добавив 10 минут ко времени сотворения. Вне боя ожидание за столом пропускается, но в игровом мире время проходит.'),summary:true};
   const species=c.identity.species==='Халфлинг (Полурослик)'?block('Полурослик',
    '<b>Храбрость.</b> Преимущество на спасброски, чтобы избежать состояния «Испуганный» или прекратить его.',
    '<b>Проворство.</b> Можно пройти через пространство существа на одну категорию размера крупнее вас. Останавливаться в его пространстве нельзя.',
@@ -283,6 +306,7 @@
   if(['fighter','barbarian','monk'].includes(kind))combatRows.splice(combatRows.findIndex(row=>row[0]==='Ячейки 1-го уровня'),1);
   if(Number.isFinite(c.spellcasting.dc))combatRows.push(['Сл заклинаний',c.spellcasting.dc]);
   const combatBlock={...table('Боевые показатели',combatRows),paragraphs:['Долгий отдых возвращает все хиты, ячейки заклинаний и использования способностей.'],summary:true};
+  if(kind==='warlock')combatRows.find(row=>row[0]==='Ячейки 1-го уровня')[0]='Ячейки магии договора · 1-й уровень';
   if(['fighter','barbarian','monk'].includes(kind))combatBlock.paragraphs=['Долгий отдых возвращает все хиты и использования способностей.'];
   const attacksBlock={...table('Атаки',c.weaponRows.map(w=>[w.name,w.attackType,w.attackFormula,w.damage,w.type]),['Оружие','Тип атаки','Атака','Урон','Тип урона']),weaponHands:Object.fromEntries(c.weaponRows.filter(w=>w.rule!=='unarmed').map(w=>[w.name,WEAPONS[w.rule].hands==='двуручное'?'2':WEAPONS[w.rule].hands.startsWith('универсальное')?'1/2':'1'])),paragraphs:['ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз.',...(kind==='druid'&&c.weaponRows.some(w=>w.rule==='quarterstaff')?['Боевой посох в двух руках: 1d8'+(c.abilities.str.mod?signed(c.abilities.str.mod):'')+' дробящего урона. Со щитом посох держат одной рукой.']:[])]};
   const characterBlock=textBlock('Характер',c.narrative.hook,c.narrative.reason,c.narrative.past,c.narrative.weakness);
@@ -303,6 +327,16 @@
    gear.columns[1].push(block('Друидический язык',
     '<b>Пассивно · без затрат.</b> Можете оставлять скрытые сообщения на друидическом языке. Знающие язык замечают их автоматически. Остальным для обнаружения нужна проверка Интеллекта (Анализ) Сл 15. Без магии они не могут расшифровать сообщение.',
     '«Разговор с животными» всегда подготовлен и не занимает место в списке подготовленных заклинаний друида.'),speakWithAnimals);
+  }
+  if(['cleric','warlock'].includes(kind)){
+   if(gear.columns.length===1)gear.columns.push([]);
+   gear.columns[0][0].paragraphs.push(kind==='warlock'?'Доспехи: лёгкие. Щитами не владеете.':c.cleric.thaumaturge?'Доспехи: лёгкие, средние; щиты.':'Доспехи: лёгкие, средние, тяжёлые; щиты.');
+   gear.columns[1].push(kind==='cleric'?block('Доспех и руки',
+    'Кольчужная рубаха: КД 13 + ЛОВ (максимум +2). Надетый щит добавляет +2 КД; итог уже в боевых показателях.',
+    'Священный символ-эмблема закреплён на щите. Для заклинания с Соматическим, но без Материального компонента нужна свободная рука: уберите булаву перед сотворением. Щит надеть или снять — действие Использование.',
+    'Булава — одноручное простое оружие. Мастерства оружия у этого персонажа нет.'):block('Оружие и фокусировка',
+    'Кинжал — лёгкое, фехтовальное, метательное оружие; серп — лёгкое. Магическая сфера нужна для замены недорогих материальных компонентов, но не является книгой заклинаний.',
+    'Для Соматического компонента без Материального нужна свободная рука. Для дальнобойной атаки видящий вас дееспособный враг в 1 клетке создаёт помеху. Мастерства оружия у этого персонажа нет.'));
   }
   if(c.spellcasting.spellbook.length){
    const bookRows=c.spellcasting.spellbook.map(key=>{
@@ -352,6 +386,10 @@
   const spellPage={title:'Способности и заклинания · '+c.identity.name,subtitle:`${c.identity.className} ${c.level}-го уровня · заговоров ${c.spellcasting.cantrips.length} · подготовлено ${c.spellcasting.prepared.length}`,label:'Способности и заклинания · '+c.level+'-й уровень',badge:'',ctx:c,columns:[[],[]]};
   spellPage.columns[0].push({...table('Заклинания · краткий список',[...c.spellcasting.cantrips,...c.spellcasting.prepared].map(k=>{const sp=catalog[k];return [sp.name+(sp.level===0?' · заговор':' · '+sp.level+'-й ур.'),summaryOf(sp,c.spellcasting.dc),String(sp.castingTime).split(';')[0]];}),['Заклинание','Суть','Время']),summary:true},spellUsage,classFeature);
   let weights=[JSON.stringify(spellPage.columns[0]).length,0];for(const sp of all){const col=weights[0]<=weights[1]?0:1;spellPage.columns[col].push(sp);weights[col]+=JSON.stringify(sp).length;}
+  if(kind==='warlock'){
+   spellPage.columns[0].splice(spellPage.columns[0].indexOf(classFeature),1);
+   spellPage.columns[1].unshift(classFeature);
+  }
   return [page,spellPage,...(c.druid?.originSpell?[druidOriginPage(c,catalog)]:[]),gear];
  }
  function monkFeatures(c){
@@ -478,6 +516,19 @@
    'При 0 хитов фамильяр исчезает. Действием Магия его можно отпустить или временно убрать в карманное измерение и таким же действием вернуть в свободное место в пределах 6 клет. При исчезновении он оставляет снаряжение. У вас может быть только один фамильяр. Повторное сотворение позволяет сменить его облик.'),cost:'ячейка · использование'};
   return {title:c.identity.name+' · Дикий облик и спутник',subtitle:'Классовые способности друида',label:'Повышение уровня · 2-й уровень',badge:' · 2-й уровень',ctx:c,columns:[[shape],[companion]]};
  }
+ function clericChannel(c){
+  return [
+   {...block('Божественный канал','<b>Пассивное · общий ресурс.</b> Два использования на Божественную искру и Изгнание нежити вместе. Каждый эффект требует одного использования; все восстанавливаются после долгого отдыха.'),cost:'использование'},
+   {...block('Божественная искра','<b>Основное действие (Магия) · 1 использование Божественного канала.</b> Покажите священный символ другому видимому существу в пределах 6 клеток. Восстановите ему 1d8 + {{abilities.wis.mod}} хитов либо потребуйте спасбросок ТЕЛ Сл {{spellcasting.dc}}: при провале — столько же урона <i>некротией</i> или <i>излучением</i> на выбор, при успехе — половина с округлением вниз.'),cost:'использование'},
+   {...turnAware(block('Изгнание нежити','<b>Основное действие (Магия) · 1 использование Божественного канала.</b> Покажите священный символ. Выбранная вами Нежить в пределах 6 клеток совершает спасбросок МДР Сл {{spellcasting.dc}}. При провале на 1 минуту получает состояния «Испуганный» и «Недееспособный» и старается уйти как можно дальше от вас.',
+    'Цель не может совершать действия, бонусные действия и реакции, не может добровольно приближаться к вам; пока видит вас, проверки характеристик и атаки — с помехой. Эффект на цели заканчивается при любом полученном ею уроне, вашей смерти или вашем состоянии «Недееспособный».')),cost:'использование'}
+  ];
+ }
+ function invocationBlock(key){
+  if(key==='agonizing-blast')return block('Мучительный взрыв · Мистический заряд','<b>Пассивное · бесплатно.</b> Добавляйте ХАР ({{abilities.cha.signed}}) к броскам урона Мистического заряда.');
+  if(key==='repelling-blast')return block('Отталкивающий заряд · Мистический заряд','<b>Пассивное · бесплатно.</b> При попадании Мистическим зарядом по существу Большого или меньшего размера можете оттолкнуть его на расстояние до 2 клеток прямо от себя.');
+  throw Error('Нет описания воззвания '+key);
+ }
  function advancement(base,next,source,config,catalog){
   if(next.profile.kind==='fighter')return fighterAdvancement(base,next);
   if(next.profile.kind==='barbarian')return barbarianAdvancement(base,next);
@@ -488,10 +539,18 @@
   const left=[{...table('Что изменяется',[['Максимум хитов',base.vitality.hpMax+' → '+next.vitality.hpMax+' (прирост '+gain+')'],['Ячейки 1-го уровня',base.spellcasting.slots+' → '+next.spellcasting.slots],['Подготовленные заклинания',base.spellcasting.prepared.length+' → '+next.spellcasting.prepared.length]]),paragraphs:['Прирост фиксированный; при броске вместо него - кость класса и модификатор Телосложения.'],summary:true}];
   if(next.profile.kind==='bard')left.push(block('Компетентность','Выбранные навыки: <b>{{expertiseNames}}</b>. Бонус владения при проверках с ними удваивается. Итоговые бонусы уже включают модификаторы характеристик.'),block('Мастер на все руки','При проверке с навыком без владения, если PB ещё не прибавлен, добавьте половину PB с округлением вниз. Сейчас это <b>{{halfProficiency}}</b>. Это не владение; инициатива и спасброски не получают эту прибавку.'));
   if(next.profile.kind==='wizard')left.push(block('Учёный','Экспертность в навыке <b>{{scholarName}}</b>: бонус владения при его проверках удваивается. Итоговые бонусы уже пересчитаны в таблице ниже.'));
+  if(next.profile.kind==='cleric')left.push(...clericChannel(next));
+  if(next.profile.kind==='warlock')left.push(
+   ...next.warlock.invocations.filter(key=>!base.warlock.invocations.includes(key)).map(key=>invocationBlock(key)),
+   {...turnAware(block('Магическая хитрость','<b>Вне боя · 1 использование за долгий отдых.</b> Проведите обряд длительностью 1 минута. Восстановите до {{warlock.cunningRecovery}} потраченной ячейки Магии договора — половину максимального числа с округлением вверх.')),cost:'использование'});
   if(changed.length)left.push({...table('Итоговые бонусы навыков',changed.map(k=>[base.skills[k].name,base.skills[k].signed,next.skills[k].signed]),['Навык','Ур. 1','Ур. 2']),summary:true});
   if(next.profile.kind==='artificer')left.push(block('Реплики магических предметов','Известно <b>{{plansCount}}</b> схем; одновременно поддерживаются до двух реплик. По окончании долгого отдыха с инструментами ремонтника создайте до двух разных предметов по известным схемам. При необходимости настройка возможна сразу при создании. При превышении лимита исчезает старейший предмет.','Известные схемы: {{planNames}}. Сейчас созданы: <b>{{activeNames}}</b>. Известная схема не означает, что её реплика уже создана.'));
   next.expertiseNames=next.expertise.join(', ');next.halfProficiency=Math.floor(next.pb/2);next.scholarName=config.wizardScholar||'';next.plansCount=next.selections.plans.length;next.planNames=next.selections.plans.map(x=>x.scheme+(x.detail?': '+x.detail:'')).join('; ');next.activeNames=next.selections.active.join('; ')||'не записаны';
   const right=[...fresh.map(k=>spellBlock(k,catalog)),{...block('Без изменений','КД, инициатива, скорость, тёмное зрение, Сл и атака магии, характеристики и число заговоров при этом переходе не меняются - смотрите основной лист.'),summary:true}];
+  if(next.profile.kind==='warlock'){
+   left[0].rows.find(row=>row[0]==='Ячейки 1-го уровня')[0]='Ячейки магии договора · 1-й уровень';
+   right.unshift(spellBlock('eldritch-blast',catalog,false,next),block('Мистический заряд · 2-й уровень','<b>Пассивное · бесплатно.</b> При попадании Мистическим зарядом урон теперь 1d10 + {{abilities.cha.mod}} <i>силовым полем</i>. Существо Большого или меньшего размера можно также оттолкнуть на 2 клетки прямо от себя. «Сглаз» при попадании добавляет отдельные 1d6 урона <i>некротией</i>, если поддерживается концентрация.'));
+  }
   const pages=[{title:next.identity.name+' · 2-й уровень',subtitle:'Изменения к основному листу 1-го уровня',label:'Повышение уровня · 1 → 2',badge:' · 2-й уровень',ctx:next,columns:[left,right]}];
   if(next.profile.kind==='druid')pages.push(druidShapePage(next));
   if(next.profile.kind==='artificer'){
@@ -509,7 +568,9 @@
   const items=[];
   const add=(key,count,label)=>{if(count>0)items.push({key,count,label});};
   const kind=c.profile.kind;
-  add('spell-slots-1',c.spellcasting.slots,'Ячейки заклинаний 1-го уровня');
+  add('spell-slots-1',c.spellcasting.slots,kind==='warlock'?'Ячейки магии договора · 1-й уровень':'Ячейки заклинаний 1-го уровня');
+  if(c.cleric)add('channel-divinity',c.cleric.channelDivinity,'Божественный канал');
+  if(c.warlock)add('magical-cunning',c.warlock.cunning,'Магическая хитрость');
   if(kind==='bard')add('bardic-inspiration',c.resources.inspiration,'Бардовское вдохновение · d6');
   if(kind==='artificer'){
    add('magical-tinkering',c.resources.tinkering,'Магия вещей');

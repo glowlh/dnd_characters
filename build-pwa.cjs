@@ -12,6 +12,7 @@ const files = [
   'assets/character-header.png',
   'assets/aelt-profile.png', 'assets/naestriel-profile.png', 'assets/nettlin-profile.png', 'assets/vega-profile.png',
   'assets/clem-profile.png', 'assets/evgenar-profile.png', 'assets/irelis-profile.png',
+  'assets/ari-profile.png', 'assets/ren-profile.png',
   'character-sheets/styles.css', 'character-sheets/sheet-engine.js',
   'character-sheets/sheet-ui.js', 'character-sheets/theme.js',
 ];
@@ -26,13 +27,14 @@ for (const folder of fs.readdirSync(path.join(root, 'character-sheets'), {withFi
 
 // Keep the party data available when party.html is opened directly or offline.
 const party = files.filter(file => file.startsWith('character-sheets/') && file.endsWith('/character.json')).map(file => {
-  const {main} = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+  const {main,meta} = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
   const blocks = main.flatMap(page => page.columns.flat());
   const combat = new Map(blocks.find(block => block.title === 'Боевые показатели').rows);
   const magic = blocks.find(block => block.title === 'Использование заклинаний');
   return {
     name: main[0].title,
     href: file.replace(/character\.json$/, 'index.html'),
+    ...(meta?.reserve?{reserve:true}:{}),
     abilities: main[0].scores,
     perception: Number(combat.get('Пассивное Восприятие')),
     hp: Number(combat.get('Максимум хитов')),

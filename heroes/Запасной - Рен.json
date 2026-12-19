@@ -1,0 +1,59 @@
+{
+  "jsonType": "character",
+  "version": "2",
+  "edition": "2024",
+  "data": "{\"name\":{\"value\":\"Рен\"},\"info\":{\"charClass\":{\"value\":\"Колдун\"},\"level\":{\"value\":1},\"race\":{\"value\":\"Халфлинг (Полурослик)\"},\"background\":{\"value\":\"Шарлатан\"},\"size\":{\"value\":\"small\"},\"playerName\":{\"value\":\"\"}},\"stats\":{\"str\":{\"score\":8},\"dex\":{\"score\":14},\"con\":{\"score\":14},\"int\":{\"score\":10},\"wis\":{\"score\":12},\"cha\":{\"score\":17}},\"skills\":{\"acrobatics\":{\"baseStat\":\"dex\",\"isProf\":0},\"investigation\":{\"baseStat\":\"int\",\"isProf\":1},\"athletics\":{\"baseStat\":\"str\",\"isProf\":0},\"perception\":{\"baseStat\":\"wis\",\"isProf\":0},\"survival\":{\"baseStat\":\"wis\",\"isProf\":0},\"performance\":{\"baseStat\":\"cha\",\"isProf\":0},\"intimidation\":{\"baseStat\":\"cha\",\"isProf\":1},\"history\":{\"baseStat\":\"int\",\"isProf\":0},\"sleight of hand\":{\"baseStat\":\"dex\",\"isProf\":1},\"arcana\":{\"baseStat\":\"int\",\"isProf\":1},\"medicine\":{\"baseStat\":\"wis\",\"isProf\":0},\"deception\":{\"baseStat\":\"cha\",\"isProf\":1},\"nature\":{\"baseStat\":\"int\",\"isProf\":0},\"insight\":{\"baseStat\":\"wis\",\"isProf\":1},\"religion\":{\"baseStat\":\"int\",\"isProf\":0},\"stealth\":{\"baseStat\":\"dex\",\"isProf\":0},\"persuasion\":{\"baseStat\":\"cha\",\"isProf\":1},\"animal handling\":{\"baseStat\":\"wis\",\"isProf\":0}},\"saves\":{\"str\":{\"isProf\":false},\"dex\":{\"isProf\":false},\"con\":{\"isProf\":false},\"int\":{\"isProf\":false},\"wis\":{\"isProf\":true},\"cha\":{\"isProf\":true}},\"prof\":{\"weapon-simple\":{\"value\":true},\"weapon-martial\":{\"value\":false}},\"vitality\":{\"speed\":{\"value\":30},\"shield\":{\"value\":false}},\"coins\":{\"gp\":{\"value\":30}},\"text\":{\"equipment\":{\"value\":{\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Кожаный доспех\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Серп\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"2 кинжала\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Магическая фокусировка: сфера\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Книга\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Набор учёного: Рюкзак, Книга, Чернила, Писчее перо, Лампа, 10 фляг масла, 10 листов пергамента, Трутница\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Предыстория: Набор для фальсификаций, Костюм, Отличная одежда\"}]}]}}},\"prof\":{\"value\":{\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Инструменты: Набор для фальсификаций. Языки: Общий, Полуросличий, Гномий\"}]}]}}},\"feats\":{\"value\":{\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Одарённый. Три дополнительных владения навыками: Анализ, Проницательность и Убеждение; включены в таблицу.\"}]}]}}}}}",
+  "dndBratislavaBuilder": {
+    "fields": {
+      "characterName": "Рен",
+      "className": "Колдун",
+      "race": "Халфлинг (Полурослик)",
+      "background": "Шарлатан",
+      "abilityMethod": "Стандартный массив",
+      "classSkill0": "Магия",
+      "classSkill1": "Запугивание",
+      "originSkilled0": "Анализ",
+      "originSkilled1": "Проницательность",
+      "originSkilled2": "Убеждение",
+      "characterHook": "Рен — полурослик в аккуратном жилете с чернильными пятнами на манжетах. Представляется «специалистом по трудным письмам» и всегда носит запасное имя.",
+      "characterPast": "Составлял поддельные родословные и любовные письма во Флане. Однажды получил ответ на письмо, которого не отправлял: незнакомый голос предложил тайное знание в обмен на доставку одного запечатанного послания. С тех пор слова Рена обрели силу.",
+      "characterReason": "Хочет найти адресата странного письма и понять, с кем заключил договор. Дороги у Флана — единственная зацепка; надёжная компания сейчас важнее заработка.",
+      "characterWeakness": "Когда ему не верят, добавляет лишние подробности и иногда сам запутывается в собственной истории."
+    },
+    "state": {
+      "baseAbilities": {
+        "str": 8,
+        "dex": 13,
+        "con": 14,
+        "int": 10,
+        "wis": 12,
+        "cha": 15
+      },
+      "backgroundBonuses": {
+        "dex": 1,
+        "cha": 2
+      },
+      "finalAbilities": {
+        "str": 8,
+        "dex": 14,
+        "con": 14,
+        "int": 10,
+        "wis": 12,
+        "cha": 17
+      },
+      "invocations": [
+        "eldritch-mind"
+      ],
+      "spells": {
+        "cantrips": [
+          "eldritch-blast",
+          "minor-illusion"
+        ],
+        "prepared": [
+          "hex",
+          "armor-of-agathys"
+        ]
+      }
+    }
+  }
+}

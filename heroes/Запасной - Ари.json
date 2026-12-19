@@ -1,0 +1,60 @@
+{
+  "jsonType": "character",
+  "version": "2",
+  "edition": "2024",
+  "data": "{\"name\":{\"value\":\"Ари\"},\"info\":{\"charClass\":{\"value\":\"Жрец\"},\"level\":{\"value\":1},\"race\":{\"value\":\"Человек\"},\"background\":{\"value\":\"Странник\"},\"size\":{\"value\":\"medium\"},\"playerName\":{\"value\":\"\"}},\"stats\":{\"str\":{\"score\":12},\"dex\":{\"score\":14},\"con\":{\"score\":14},\"int\":{\"score\":8},\"wis\":{\"score\":17},\"cha\":{\"score\":10}},\"skills\":{\"acrobatics\":{\"baseStat\":\"dex\",\"isProf\":0},\"investigation\":{\"baseStat\":\"int\",\"isProf\":0},\"athletics\":{\"baseStat\":\"str\",\"isProf\":0},\"perception\":{\"baseStat\":\"wis\",\"isProf\":1},\"survival\":{\"baseStat\":\"wis\",\"isProf\":0},\"performance\":{\"baseStat\":\"cha\",\"isProf\":0},\"intimidation\":{\"baseStat\":\"cha\",\"isProf\":0},\"history\":{\"baseStat\":\"int\",\"isProf\":0},\"sleight of hand\":{\"baseStat\":\"dex\",\"isProf\":0},\"arcana\":{\"baseStat\":\"int\",\"isProf\":0},\"medicine\":{\"baseStat\":\"wis\",\"isProf\":1},\"deception\":{\"baseStat\":\"cha\",\"isProf\":0},\"nature\":{\"baseStat\":\"int\",\"isProf\":0},\"insight\":{\"baseStat\":\"wis\",\"isProf\":1},\"religion\":{\"baseStat\":\"int\",\"isProf\":1},\"stealth\":{\"baseStat\":\"dex\",\"isProf\":1},\"persuasion\":{\"baseStat\":\"cha\",\"isProf\":0},\"animal handling\":{\"baseStat\":\"wis\",\"isProf\":0}},\"saves\":{\"str\":{\"isProf\":false},\"dex\":{\"isProf\":false},\"con\":{\"isProf\":false},\"int\":{\"isProf\":false},\"wis\":{\"isProf\":true},\"cha\":{\"isProf\":true}},\"prof\":{\"weapon-simple\":{\"value\":true},\"weapon-martial\":{\"value\":false}},\"vitality\":{\"speed\":{\"value\":30},\"shield\":{\"value\":true}},\"coins\":{\"gp\":{\"value\":57}},\"text\":{\"equipment\":{\"value\":{\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Кольчужная рубаха\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Щит\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Булава\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Священный символ: эмблема\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Рюкзак\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Одеяло\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Святая вода\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Лампа\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Рационы на 7 дней\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Облачение\"}]},{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Трутница\"}]}]}}},\"prof\":{\"value\":{\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Инструменты: Воровские инструменты. Языки: Общий, Эльфийский, Дварфийский\"}]}]}}},\"feats\":{\"value\":{\"data\":{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Везучий. Два очка везения; восстанавливаются после долгого отдыха. При броске d20 для проверки характеристики, атаки или спасброска можно потратить одно очко, чтобы получить преимущество. Когда существо бросает d20 для атаки по вам, можно потратить одно очко, чтобы дать ему помеху. Действие и реакция не требуются.\"}]}]}}}}}",
+  "dndBratislavaBuilder": {
+    "fields": {
+      "characterName": "Ари",
+      "className": "Жрец",
+      "race": "Человек",
+      "background": "Странник",
+      "abilityMethod": "Стандартный массив",
+      "classDecision0": "Чудотворец",
+      "humanOriginFeat": "Бдительный",
+      "speciesSkill0": "Восприятие",
+      "classSkill0": "Религия",
+      "classSkill1": "Медицина",
+      "characterHook": "Ари — человек в потёртом синем плаще, с короткими непослушными волосами. Перед дорогой проверяет, у всех ли есть вода; свой бурдюк обычно забывает.",
+      "characterPast": "Детство прошло в бедных кварталах Флана: ночлег при постоялых дворах, мелкие поручения за еду и помощь заблудившимся путникам. Теперь Ари служит Селунэ и считает, что свет прежде всего нужен тому, кто остался один.",
+      "characterReason": "Ищет пропавшую посыльную с письмами для старых друзей. Помогает отряду и надеется найти след на дорогах у Флана.",
+      "characterWeakness": "Не умеет спокойно принимать благодарность: сразу перечисляет, что ещё можно было сделать лучше."
+    },
+    "state": {
+      "baseAbilities": {
+        "str": 12,
+        "dex": 13,
+        "con": 14,
+        "int": 8,
+        "wis": 15,
+        "cha": 10
+      },
+      "backgroundBonuses": {
+        "dex": 1,
+        "wis": 2
+      },
+      "finalAbilities": {
+        "str": 12,
+        "dex": 14,
+        "con": 14,
+        "int": 8,
+        "wis": 17,
+        "cha": 10
+      },
+      "spells": {
+        "cantrips": [
+          "guidance",
+          "sacred-flame",
+          "light",
+          "spare-the-dying"
+        ],
+        "prepared": [
+          "bless",
+          "healing-word",
+          "cure-wounds",
+          "guiding-bolt"
+        ]
+      }
+    }
+  }
+}

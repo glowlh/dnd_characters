@@ -18,7 +18,7 @@
       <div class="masthead"><span>Dungeons &amp; Dragons</span><span>5e</span></div>
       <header>
         <h1>Сводка группы</h1>
-        <p>Первый уровень</p>
+        <p>Первый уровень · запасные отмечены в таблице и не входят в расчёт силы группы.</p>
       </header>
       <div class="party-table-wrap" tabindex="0" role="region" aria-label="Характеристики группы">
         <table class="data-table party-table" aria-label="Характеристики группы на первом уровне">
@@ -199,6 +199,47 @@
     "spellDc": null
   },
   {
+    "name": "Ари",
+    "href": "character-sheets/mira/index.html",
+    "reserve": true,
+    "abilities": [
+      {
+        "name": "Сила",
+        "score": 12,
+        "mod": "+1"
+      },
+      {
+        "name": "Ловкость",
+        "score": 14,
+        "mod": "+2"
+      },
+      {
+        "name": "Телосложение",
+        "score": 14,
+        "mod": "+2"
+      },
+      {
+        "name": "Интеллект",
+        "score": 8,
+        "mod": "−1"
+      },
+      {
+        "name": "Мудрость",
+        "score": 17,
+        "mod": "+3"
+      },
+      {
+        "name": "Харизма",
+        "score": 10,
+        "mod": "+0"
+      }
+    ],
+    "perception": 15,
+    "hp": 10,
+    "armorClass": 17,
+    "spellDc": 13
+  },
+  {
     "name": "Наэстриель",
     "href": "character-sheets/naestriel/index.html",
     "abilities": [
@@ -279,6 +320,47 @@
     "spellDc": 12
   },
   {
+    "name": "Рен",
+    "href": "character-sheets/ren/index.html",
+    "reserve": true,
+    "abilities": [
+      {
+        "name": "Сила",
+        "score": 8,
+        "mod": "−1"
+      },
+      {
+        "name": "Ловкость",
+        "score": 14,
+        "mod": "+2"
+      },
+      {
+        "name": "Телосложение",
+        "score": 14,
+        "mod": "+2"
+      },
+      {
+        "name": "Интеллект",
+        "score": 10,
+        "mod": "+0"
+      },
+      {
+        "name": "Мудрость",
+        "score": 12,
+        "mod": "+1"
+      },
+      {
+        "name": "Харизма",
+        "score": 17,
+        "mod": "+3"
+      }
+    ],
+    "perception": 11,
+    "hp": 10,
+    "armorClass": 13,
+    "spellDc": 13
+  },
+  {
     "name": "Вега",
     "href": "character-sheets/vega/index.html",
     "abilities": [
@@ -321,16 +403,17 @@
 ]
   </script>
   <script>
-    const party = JSON.parse(document.getElementById('party-data').textContent);
+    const characters = JSON.parse(document.getElementById('party-data').textContent);
+    const party = characters.filter(character => !character.reserve);
     const rows = document.getElementById('party-rows');
 
-    for (const character of party) {
+    for (const character of characters) {
       const row = rows.insertRow();
       const heading = document.createElement('th');
       heading.scope = 'row';
       const link = document.createElement('a');
       link.href = character.href;
-      link.textContent = character.name;
+      link.textContent = character.name + (character.reserve ? ' (запасной)' : '');
       heading.append(link);
       row.append(heading);
 

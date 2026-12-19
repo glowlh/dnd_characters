@@ -27,7 +27,7 @@ function packageSheets(input,configFile,output){
    paragraphs:block.paragraphs.map(text=>text.replace(/{{\s*([a-zA-Z0-9_.]+)\s*}}/g,(_,key)=>escape(engine.get(ctx,key))))
   }:block))
  }));
- const data={main:preparePages(views.main),appendix:preparePages(views.appendix)};
+ const data={main:preparePages(views.main),appendix:preparePages(views.appendix),...(config.reserve?{meta:{reserve:true}}:{})};
  const template=fs.readFileSync(path.join(assetDir,'page-template.html'),'utf8');
  const snapshot=inline(data);
  const render=mode=>template.replaceAll('@@MODE@@',()=>mode)

@@ -47,7 +47,11 @@
  }
  function blockView(block){
   const fragment=instantiate('section-template',{title:block.title}),view=fragment.querySelector('.panel'),body=fragment.querySelector('[data-slot="content"]');
-  if(block.cost){const mark=document.createElement('span');mark.className='cost-mark';mark.textContent=engine.normalize(block.cost);view.append(mark);}
+  if(block.cost){
+   const heading=view.querySelector('h2'),row=document.createElement('div');row.className='panel-heading';
+   const mark=document.createElement('span');mark.className='cost-mark';mark.textContent=engine.normalize(block.cost);
+   heading.before(row);row.append(heading,mark);
+  }
   if(block.kind==='equipment')view.classList.add('equipment-panel');
   if(block.summary)view.classList.add('summary');
   if(block.rows?.length)view.classList.add('with-table');

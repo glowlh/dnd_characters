@@ -226,6 +226,9 @@ header p {
     padding: 2px 5px;
     background: #fff
 }
+.panel-heading { display: flex; align-items: flex-start; gap: 0.5rem; break-after: avoid; }
+.panel-heading > h2 { flex: 1; min-width: 0; }
+.panel-heading > .cost-mark { position: static; flex: none; }
 
 .panel.summary {
     background: #dadada;

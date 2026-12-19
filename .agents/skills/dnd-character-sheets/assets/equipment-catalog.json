@@ -543,6 +543,49 @@
       "weightLb": 58.5,
       "aliases": [],
       "source": "equipment55"
+    },
+    "mace": {
+      "name": "Булава",
+      "priceCp": 500,
+      "weightLb": 4,
+      "aliases": [],
+      "source": "equipment55",
+      "weaponRule": "mace"
+    },
+    "chainShirt": {
+      "name": "Кольчужная рубаха",
+      "priceCp": 5000,
+      "weightLb": 20,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "holyEmblem": {
+      "name": "Священный символ: эмблема",
+      "priceCp": 500,
+      "weightLb": null,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "arcaneOrb": {
+      "name": "Магическая фокусировка: сфера",
+      "priceCp": 2000,
+      "weightLb": 3,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "blanket": {
+      "name": "Одеяло",
+      "priceCp": 50,
+      "weightLb": 3,
+      "aliases": [],
+      "source": "equipment55"
+    },
+    "holyWater": {
+      "name": "Святая вода",
+      "priceCp": 2500,
+      "weightLb": 1,
+      "aliases": [],
+      "source": "equipment55"
     }
   }
 }

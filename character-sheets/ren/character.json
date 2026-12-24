@@ -207,7 +207,7 @@
         ],
         [
           {
-            "title": "Атаки",
+            "title": "Оружие и щиты",
             "rows": [
               [
                 "Серп",
@@ -225,12 +225,13 @@
               ]
             ],
             "header": [
-              "Оружие",
-              "Тип атаки",
-              "Атака",
+              "Предмет",
+              "Тип",
+              "Атака / КД",
               "Урон",
               "Тип урона"
             ],
+            "kind": "armament",
             "weaponHands": {
               "Серп": "1",
               "Кинжал": "1"
@@ -476,6 +477,7 @@
                 "unitWeightLb": 10,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -496,6 +498,7 @@
                 "unitWeightLb": 2,
                 "priceRangeCp": null,
                 "weaponRule": "sickle",
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -516,6 +519,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": "dagger",
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -536,6 +540,7 @@
                 "unitWeightLb": 3,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -556,6 +561,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -581,6 +587,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -601,6 +608,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -621,6 +629,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -641,6 +650,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -661,6 +671,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -681,6 +692,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -701,6 +713,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -721,6 +734,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -741,6 +755,7 @@
                 "unitWeightLb": 4,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -761,6 +776,7 @@
                 "unitWeightLb": 6,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -799,7 +815,7 @@
             "title": "Оружие и фокусировка",
             "paragraphs": [
               "Кинжал — лёгкое, фехтовальное, метательное оружие; серп — лёгкое. Магическая сфера нужна для замены недорогих материальных компонентов, но не является книгой заклинаний.",
-              "Для Соматического компонента без Материального нужна свободная рука. Для дальнобойной атаки видящий вас дееспособный враг в 1 клетке создаёт помеху. Мастерства оружия у этого персонажа нет."
+              "Для Соматического компонента без Материального нужна свободная рука. Для дальнобойной атаки видящий вас дееспособный враг в 1 клетке создаёт помеху."
             ]
           }
         ]

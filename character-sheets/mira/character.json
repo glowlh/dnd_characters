@@ -207,7 +207,7 @@
         ],
         [
           {
-            "title": "Атаки",
+            "title": "Оружие и щиты",
             "rows": [
               [
                 "Булава",
@@ -215,20 +215,30 @@
                 "d20 + СИЛ (+1) + НАВ (+2)",
                 "1d6+1",
                 "дробящий"
+              ],
+              [
+                "Щит",
+                "Защита",
+                "+2 КД",
+                "—",
+                "—"
               ]
             ],
             "header": [
-              "Оружие",
-              "Тип атаки",
-              "Атака",
+              "Предмет",
+              "Тип",
+              "Атака / КД",
               "Урон",
               "Тип урона"
             ],
+            "kind": "armament",
             "weaponHands": {
-              "Булава": "1"
+              "Булава": "1",
+              "Щит": "1"
             },
             "paragraphs": [
-              "ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз."
+              "ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз.",
+              "Щит занимает одну руку. Его +2 КД действует, пока он надет, при владении щитами. В боевых показателях учтён только надетый щит."
             ]
           },
           {
@@ -454,7 +464,7 @@
                 "20"
               ],
               [
-                "Щит",
+                "Щит (1)",
                 "10 зм",
                 "6"
               ],
@@ -519,6 +529,7 @@
                 "unitWeightLb": 20,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -539,6 +550,7 @@
                 "unitWeightLb": 6,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": "1",
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -559,6 +571,7 @@
                 "unitWeightLb": 4,
                 "priceRangeCp": null,
                 "weaponRule": "mace",
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -579,6 +592,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -599,6 +613,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -619,6 +634,7 @@
                 "unitWeightLb": 3,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -639,6 +655,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -659,6 +676,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -679,6 +697,7 @@
                 "unitWeightLb": 2,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": "days",
                 "source": "equipment55",
                 "from": [
@@ -699,6 +718,7 @@
                 "unitWeightLb": 4,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -719,6 +739,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -758,7 +779,7 @@
             "paragraphs": [
               "Кольчужная рубаха: КД 13 + ЛОВ (максимум +2). Надетый щит добавляет +2 КД; итог уже в боевых показателях.",
               "Священный символ-эмблема закреплён на щите. Для заклинания с Соматическим, но без Материального компонента нужна свободная рука: уберите булаву перед сотворением. Щит надеть или снять — действие Использование.",
-              "Булава — одноручное простое оружие. Мастерства оружия у этого персонажа нет."
+              "Булава — простое оружие; бонус владения уже включён в формулу атаки."
             ]
           }
         ]
@@ -856,8 +877,5 @@
         ]
       ]
     }
-  ],
-  "meta": {
-    "reserve": true
-  }
+  ]
 }

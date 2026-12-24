@@ -136,6 +136,7 @@
     },
     "shield": {
       "name": "Щит",
+      "hands": "1",
       "priceCp": 1000,
       "weightLb": 6,
       "aliases": [],

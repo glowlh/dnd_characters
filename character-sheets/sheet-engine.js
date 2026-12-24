@@ -243,7 +243,7 @@
    const [id,rule]=match||['custom:'+norm(name),{name:name.charAt(0).toUpperCase()+name.slice(1),priceCp:null,weightLb:null,source:'export'}];
    const priceCp=explicitPrice!==null&&quantity===1?explicitPrice:rule.priceCp;
    const key=id+'|'+priceCp;
-   if(!items.has(key))items.set(key,{id,name:rule.name,quantity:0,unitPriceCp:priceCp,unitWeightLb:rule.weightLb,priceRangeCp:rule.priceRangeCp||null,weaponRule:rule.weaponRule||null,quantityStyle:rule.quantityStyle||null,source:rule.source,from:[]});
+   if(!items.has(key))items.set(key,{id,name:rule.name,quantity:0,unitPriceCp:priceCp,unitWeightLb:rule.weightLb,priceRangeCp:rule.priceRangeCp||null,weaponRule:rule.weaponRule||null,hands:rule.hands||null,quantityStyle:rule.quantityStyle||null,source:rule.source,from:[]});
    const item=items.get(key);item.quantity+=quantity;item.from.push({text:raw,pack:pack||null,quantity});
   }
   for(const line of c.equipment)for(let part of line.split(';')){
@@ -258,7 +258,8 @@
   const money=cp=>cp===null?'—':cp%100===0?number(cp/100)+' зм':cp%10===0?number(cp/10)+' см':number(cp)+' мм';
   const rows=c.equipmentItems.map(item=>{
    let name=item.quantityStyle==='days'?'Рационы ('+item.quantity+' дн.)':item.name+(item.quantity>1?' ×'+item.quantity:'');
-   if(item.weaponRule){const hands=WEAPONS[item.weaponRule].hands;name+=' ('+(hands==='двуручное'?'2':hands.startsWith('универсальное')?'1/2':'1')+')';}
+   if(item.hands)name+=' ('+item.hands+')';
+   else if(item.weaponRule){const hands=WEAPONS[item.weaponRule].hands;name+=' ('+(hands==='двуручное'?'2':hands.startsWith('универсальное')?'1/2':'1')+')';}
    const price=item.priceCp===null&&item.priceRangeCp?item.priceRangeCp.map(cp=>money(cp*item.quantity)).join('–'):money(item.priceCp);
    return [name,price,item.weightLb===null?'—':number(item.weightLb)];
   });
@@ -308,7 +309,8 @@
   const combatBlock={...table('Боевые показатели',combatRows),paragraphs:['Долгий отдых возвращает все хиты, ячейки заклинаний и использования способностей.'],summary:true};
   if(kind==='warlock')combatRows.find(row=>row[0]==='Ячейки 1-го уровня')[0]='Ячейки магии договора · 1-й уровень';
   if(['fighter','barbarian','monk'].includes(kind))combatBlock.paragraphs=['Долгий отдых возвращает все хиты и использования способностей.'];
-  const attacksBlock={...table('Атаки',c.weaponRows.map(w=>[w.name,w.attackType,w.attackFormula,w.damage,w.type]),['Оружие','Тип атаки','Атака','Урон','Тип урона']),weaponHands:Object.fromEntries(c.weaponRows.filter(w=>w.rule!=='unarmed').map(w=>[w.name,WEAPONS[w.rule].hands==='двуручное'?'2':WEAPONS[w.rule].hands.startsWith('универсальное')?'1/2':'1'])),paragraphs:['ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз.',...(kind==='druid'&&c.weaponRows.some(w=>w.rule==='quarterstaff')?['Боевой посох в двух руках: 1d8'+(c.abilities.str.mod?signed(c.abilities.str.mod):'')+' дробящего урона. Со щитом посох держат одной рукой.']:[])]};
+  const shields=c.equipmentItems.filter(item=>item.id==='shield');
+  const attacksBlock={...table('Оружие и щиты',[...c.weaponRows.map(w=>[w.name,w.attackType,w.attackFormula,w.damage,w.type]),...shields.map(item=>[item.name,'Защита','+2 КД','—','—'])],['Предмет','Тип','Атака / КД','Урон','Тип урона']),kind:'armament',weaponHands:Object.fromEntries([...c.weaponRows.filter(w=>w.rule!=='unarmed').map(w=>[w.name,WEAPONS[w.rule].hands==='двуручное'?'2':WEAPONS[w.rule].hands.startsWith('универсальное')?'1/2':'1']),...shields.map(item=>[item.name,item.hands])]),paragraphs:['ЛОВ - модификатор Ловкости; СИЛ - Силы; НАВ - бонус владения этим оружием (без владения 0); МАГ - магическая прибавка. Бросьте d20 и прибавьте каждое число из формулы один раз.',...(shields.length?['Щит занимает одну руку. Его +2 КД действует, пока он надет, при владении щитами. В боевых показателях учтён только надетый щит.']:[]),...(kind==='druid'&&c.weaponRows.some(w=>w.rule==='quarterstaff')?['Боевой посох в двух руках: 1d8'+(c.abilities.str.mod?signed(c.abilities.str.mod):'')+' дробящего урона. Со щитом посох держат одной рукой.']:[])]};
   const characterBlock=textBlock('Характер',c.narrative.hook,c.narrative.reason,c.narrative.past,c.narrative.weakness);
   if(kind==='fighter'&&c.narrative.appearance)characterBlock.text.unshift(c.narrative.appearance);
   if(c.narrative.weaknessEffect)characterBlock.paragraphs=['<i>{{narrative.weaknessEffect}}</i>'];
@@ -334,9 +336,9 @@
    gear.columns[1].push(kind==='cleric'?block('Доспех и руки',
     'Кольчужная рубаха: КД 13 + ЛОВ (максимум +2). Надетый щит добавляет +2 КД; итог уже в боевых показателях.',
     'Священный символ-эмблема закреплён на щите. Для заклинания с Соматическим, но без Материального компонента нужна свободная рука: уберите булаву перед сотворением. Щит надеть или снять — действие Использование.',
-    'Булава — одноручное простое оружие. Мастерства оружия у этого персонажа нет.'):block('Оружие и фокусировка',
+    'Булава — простое оружие; бонус владения уже включён в формулу атаки.'):block('Оружие и фокусировка',
     'Кинжал — лёгкое, фехтовальное, метательное оружие; серп — лёгкое. Магическая сфера нужна для замены недорогих материальных компонентов, но не является книгой заклинаний.',
-    'Для Соматического компонента без Материального нужна свободная рука. Для дальнобойной атаки видящий вас дееспособный враг в 1 клетке создаёт помеху. Мастерства оружия у этого персонажа нет.'));
+    'Для Соматического компонента без Материального нужна свободная рука. Для дальнобойной атаки видящий вас дееспособный враг в 1 клетке создаёт помеху.'));
   }
   if(c.spellcasting.spellbook.length){
    const bookRows=c.spellcasting.spellbook.map(key=>{
@@ -354,7 +356,7 @@
    gear.columns[0][0].paragraphs.push('Доспехи и щиты: владения нет.');
    gear.columns[1].push(block('Свойства оружия',
     'Копьё — универсальное оружие: можно держать одной или двумя руками. Двумя руками урон 1d8 + {{abilities.dex.mod}} <i>колющего</i>, одной — {{monk.die}} + {{abilities.dex.mod}}. Метание — 4/12 клет. Боевыми искусствами для атаки и урона используется Ловкость.',
-    'Кинжалы — лёгкое, фехтовальное, метательное оружие. Метание — 4/12 клет. Боевые искусства позволяют наносить {{monk.die}} + {{abilities.dex.mod}} урона <i>колющего</i>. Мастерства оружия у монаха нет.',
+    'Кинжалы — лёгкое, фехтовальное, метательное оружие. Метание — 4/12 клет. Боевые искусства позволяют наносить {{monk.die}} + {{abilities.dex.mod}} урона <i>колющего</i>.',
     'Первое число дальности — обычная дистанция, второе — предельная. За пределами обычной дистанции дальнобойная атака совершается с помехой; за пределами максимальной невозможна. Видящий вас дееспособный враг в пределах 1 клет. также создаёт помеху дальнобойным атакам.',
     'Лёгкое оружие позволяет после атаки им действием Атака атаковать другим лёгким оружием бонусным действием. К этой дополнительной атаке положительный модификатор Ловкости не добавляется: урон {{monk.die}}. Бонусный безоружный удар от Боевых искусств наносит полный урон и не требует предварительной атаки. За ход доступно только одно бонусное действие.'));
    return [page,monkFeatures(c),gear];

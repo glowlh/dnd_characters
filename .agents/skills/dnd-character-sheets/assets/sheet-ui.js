@@ -21,7 +21,7 @@
    for(let index=0;index<3;index++)columns.append(document.createElement('col'));
    table.prepend(columns);
   }
-  if(block.header?.includes('Урон')&&block.header?.includes('Тип атаки'))table.classList.add('attacks-table');
+  if(block.kind==='armament'||block.header?.includes('Урон')&&block.header?.includes('Тип атаки'))table.classList.add('attacks-table');
   if(block.header?.length){const row=document.createElement('tr');for(const h of block.header){const th=document.createElement('th');th.textContent=engine.normalize(h);if(['Урон','Время','Тип урона'].includes(h))th.className='align-right';row.append(th);}table.tHead.append(row);}else table.tHead.remove();
   const span=block.header?.length||Math.max(0,...block.rows.filter(Array.isArray).map(r=>r.length));
   for(const values of block.rows){
@@ -109,7 +109,7 @@
   article.append(header);
 
   const skills = blocks.find(block => block.title.startsWith('Навыки'));
-  const attacks = blocks.find(block => block.title === 'Атаки');
+  const attacks = blocks.find(block => block.kind === 'armament' || block.title === 'Атаки');
   const character = blocks.find(block => block.title === 'Характер');
   const gearBlocks = pages.flatMap(sheet => sheet.columns.flat());
   const equipment = gearBlocks.find(block => block.kind === 'equipment');
@@ -176,7 +176,7 @@
   }
   center.append(resources);
 
-  const attackPanel = classicPanel('Атаки');
+  const attackPanel = classicPanel(attacks.title);
   const attackNotes = attacks.rows.length > 2
    ? classicPanel('Как читать атаки', 'classic-attack-notes')
    : attackPanel;
@@ -194,7 +194,8 @@
     weaponName.className = 'weapon-name';
     weaponName.prepend(mark);
    }
-   row.append(weaponName, textParagraph(type), textParagraph(formula), textParagraph(damage + ' · ' + damageType));
+   row.append(weaponName, textParagraph(type), textParagraph(formula));
+   if(damage!=='—'||damageType!=='—')row.append(textParagraph(damage + ' · ' + damageType));
    attackPanel.append(row);
   }
   for (const text of attacks.paragraphs || []){

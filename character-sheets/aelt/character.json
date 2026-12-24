@@ -37,6 +37,7 @@
           "mod": "+0"
         }
       ],
+      "layout": "classic",
       "columns": [
         [
           {
@@ -210,7 +211,7 @@
         ],
         [
           {
-            "title": "Атаки",
+            "title": "Оружие и щиты",
             "rows": [
               [
                 "Боевой посох",
@@ -228,12 +229,13 @@
               ]
             ],
             "header": [
-              "Оружие",
-              "Тип атаки",
-              "Атака",
+              "Предмет",
+              "Тип",
+              "Атака / КД",
               "Урон",
               "Тип урона"
             ],
+            "kind": "armament",
             "weaponHands": {
               "Боевой посох": "1/2",
               "Кинжал": "1"
@@ -264,8 +266,7 @@
             ]
           }
         ]
-      ],
-      "layout": "classic"
+      ]
     },
     {
       "title": "Способности и заклинания · Аэльт",
@@ -521,6 +522,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": "dagger",
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -541,6 +543,7 @@
                 "unitWeightLb": 4,
                 "priceRangeCp": null,
                 "weaponRule": "quarterstaff",
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -561,6 +564,7 @@
                 "unitWeightLb": 4,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -581,6 +585,7 @@
                 "unitWeightLb": 3,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "classes55",
                 "from": [
@@ -601,6 +606,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -621,6 +627,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -641,6 +648,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -661,6 +669,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -681,6 +690,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -701,6 +711,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -721,6 +732,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -741,6 +753,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -761,6 +774,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -781,6 +795,7 @@
                 "unitWeightLb": 6,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -801,6 +816,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [

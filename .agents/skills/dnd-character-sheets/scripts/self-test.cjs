@@ -32,6 +32,14 @@ const wiser=structuredClone(clericSheet);wiser.stats.wis.score=19;wiser.stats.co
 const wiserViews=E.build({...clericRoot,data:JSON.stringify(wiser)},clericRules,spells);
 assert.equal(wiserViews.base.spellcasting.dc,14);assert.equal(wiserViews.base.skills.religion.total,5);assert.equal(wiserViews.base.skills.arcana.total,3);
 assert.equal(wiserViews.next.vitality.hpMax,19);assert.equal(wiserViews.base.combat.ac,15);
+const armamentOf=view=>view.main.flatMap(p=>p.columns.flat()).find(b=>b.kind==='armament');
+assert.deepEqual(armamentOf(cleric).rows.find(row=>row[0]==='Щит'),['Щит','Защита','+2 КД','—','—']);
+assert.equal(armamentOf(cleric).weaponHands['Щит'],'1');
+assert(cleric.main.flatMap(p=>p.columns.flat()).find(b=>b.kind==='equipment').rows.some(row=>row[0]==='Щит (1)'));
+assert(armamentOf(wiserViews).rows.some(row=>row[0]==='Щит'),'Unworn shield remains in inventory without raising AC');
+const noShield=structuredClone(clericRoot);const noShieldSheet=structuredClone(wiser);
+noShieldSheet.text.equipment.value.data.content[0].content[0].text='Кольчужная рубаха; Булава';noShield.data=JSON.stringify(noShieldSheet);
+assert(!armamentOf(E.build(noShield,clericRules,spells)).rows.some(row=>row[0]==='Щит'));
 const protector=structuredClone(clericRoot);protector.dndBratislavaBuilder.fields.classDecision0='Защитник';protector.dndBratislavaBuilder.state.spells.cantrips.pop();
 const protectorViews=E.build(protector,clericRules,spells);assert.equal(protectorViews.base.skills.religion.total,1);assert(protectorViews.base.weaponProficiencies[1][1]);
 assert.throws(()=>E.build({...clericRoot,dndBratislavaBuilder:{...clericRoot.dndBratislavaBuilder,fields:{}}},clericRules,spells),/божественный орден/);
@@ -113,9 +121,9 @@ assert(!monk.main.flatMap(p=>p.columns.flat()).some(b=>b.title==='Шквал у�
 assert(monk.appendix.flatMap(p=>p.columns.flat()).some(b=>b.title==='Шквал ударов'));
 assert.throws(()=>E.build(monkRoot,{},spells),/два дополнительных навыка/);
 const fasterMonk=E.build(monkRoot,{...monkRules,speedFeet:35},spells);assert.equal(fasterMonk.next.monk.dashCells,18);
-const fighterHands=fighter.main.flatMap(p=>p.columns.flat()).find(b=>b.title==='Атаки').weaponHands;
+const fighterHands=fighter.main.flatMap(p=>p.columns.flat()).find(b=>b.kind==='armament').weaponHands;
 assert.equal(fighterHands['Двуручный меч'],'2');assert.equal(fighterHands['Цеп'],'1');assert.equal(fighterHands['Копьё'],'1/2');
-const monkHands=monk.main.flatMap(p=>p.columns.flat()).find(b=>b.title==='Атаки').weaponHands;
+const monkHands=monk.main.flatMap(p=>p.columns.flat()).find(b=>b.kind==='armament').weaponHands;
 assert.equal(monkHands['Кинжал'],'1');assert.equal(monkHands['Копьё'],'1/2');assert(!Object.hasOwn(monkHands,'Безоружный удар'));
 const stockSheet=JSON.parse(JSON.stringify(monkSheet));
 stockSheet.text.equipment.value.data.content=['5 кинжалов','Набор путешественника: Рюкзак, Спальник, 2 фляги масла, Рационы на 10 дней, Верёвка, Трутница, 10 факелов, Бурдюк','Предыстория: 2 кинжала, спальник, 2 кошеля','20 болтов','Магическая фокусировка: боевой посох','Жемчужина (100 зм)','Неописанный подарок'].map(text=>({type:'paragraph',content:[{type:'text',text}]}));
@@ -145,8 +153,8 @@ assert.deepEqual(replacement.next.spellcasting.cantrips,replacement.base.spellca
 const sections=first.main.flatMap(p=>p.columns.flat());
 assert(!sections.some(b=>b.title==='Дистанции оружия'||b.title==='Владение оружием'));
 assert(!sections.some(b=>b.span===2),'широкие блоки больше не используются');
-assert.deepEqual(sections.find(b=>b.title==='Атаки').header,['Оружие','Тип атаки','Атака','Урон','Тип урона']);
-assert.equal(sections.find(b=>b.title==='Атаки').rows[0][1],'Ближняя; метание 4/12 клет.');
+assert.deepEqual(sections.find(b=>b.kind==='armament').header,['Предмет','Тип','Атака / КД','Урон','Тип урона']);
+assert.equal(sections.find(b=>b.kind==='armament').rows[0][1],'Ближняя; метание 4/12 клет.');
 assert.deepEqual(first.base.weaponProficiencies,[['Простое оружие',true],['Воинское оружие',false]]);
 // New layout: two columns, skills grouped by ability, action labels, attack types.
 assert.equal(first.main[0].columns.length,2);
@@ -162,9 +170,9 @@ assert.deepEqual(first.main[1].columns[0].slice(0,2).map(block=>block.title),[
 assert.equal(first.main[0].columns[0][1].rows[0].header,'Сила −1');
 assert.equal(first.main[0].columns[0][1].rows.filter(r=>r.header).length,6);
 assert(first.main[0].columns[0][1].paragraphs[0].startsWith('● - владение'));
-assert.equal(first.main[0].columns[1][0].title,'Атаки');
-assert.equal(sections.find(b=>b.title==='Атаки').rows[0][3],'1d4+2');
-assert.equal(sections.find(b=>b.title==='Атаки').rows[0][4],'колющий');
+assert.equal(first.main[0].columns[1][0].title,'Оружие и щиты');
+assert.equal(sections.find(b=>b.kind==='armament').rows[0][3],'1d4+2');
+assert.equal(sections.find(b=>b.kind==='armament').rows[0][4],'колющий');
 assert(sections.find(b=>b.title==='Владения и языки').paragraphs.join(' ').includes('простое оружие - владение есть'));
 assert.deepEqual(first.main.map(p=>p.label.split(' · ')[0]),['Основной лист','Способности и заклинания','Снаряжение']);
 assert(!first.main[0].columns.flat().some(b=>b.title==='Бардовское вдохновение'),'классовая черта ушла на страницу способностей');

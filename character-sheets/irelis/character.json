@@ -37,6 +37,7 @@
           "mod": "+1"
         }
       ],
+      "layout": "classic",
       "columns": [
         [
           {
@@ -202,7 +203,7 @@
         ],
         [
           {
-            "title": "Атаки",
+            "title": "Оружие и щиты",
             "rows": [
               [
                 "Копьё",
@@ -227,12 +228,13 @@
               ]
             ],
             "header": [
-              "Оружие",
-              "Тип атаки",
-              "Атака",
+              "Предмет",
+              "Тип",
+              "Атака / КД",
               "Урон",
               "Тип урона"
             ],
+            "kind": "armament",
             "weaponHands": {
               "Копьё": "1/2",
               "Кинжал": "1"
@@ -262,8 +264,7 @@
             ]
           }
         ]
-      ],
-      "layout": "classic"
+      ]
     },
     {
       "title": "Способности · Ирелис",
@@ -423,6 +424,7 @@
                 "unitWeightLb": 3,
                 "priceRangeCp": null,
                 "weaponRule": "spear",
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -443,6 +445,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": "dagger",
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -468,6 +471,7 @@
                 "unitWeightLb": 6,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -488,6 +492,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -508,6 +513,7 @@
                 "unitWeightLb": 7,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -533,6 +539,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -553,6 +560,7 @@
                 "unitWeightLb": 2,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": "days",
                 "source": "equipment55",
                 "from": [
@@ -573,6 +581,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -593,6 +602,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -613,6 +623,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -633,6 +644,7 @@
                 "unitWeightLb": 5,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -653,6 +665,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -673,6 +686,7 @@
                 "unitWeightLb": null,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -693,6 +707,7 @@
                 "unitWeightLb": 1,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -713,6 +728,7 @@
                 "unitWeightLb": 4,
                 "priceRangeCp": null,
                 "weaponRule": null,
+                "hands": null,
                 "quantityStyle": null,
                 "source": "equipment55",
                 "from": [
@@ -751,7 +767,7 @@
             "title": "Свойства оружия",
             "paragraphs": [
               "Копьё — универсальное оружие: можно держать одной или двумя руками. Двумя руками урон 1d8 + 3 <i>колющего</i>, одной — 1d6 + 3. Метание — 4/12 клет. Боевыми искусствами для атаки и урона используется Ловкость.",
-              "Кинжалы — лёгкое, фехтовальное, метательное оружие. Метание — 4/12 клет. Боевые искусства позволяют наносить 1d6 + 3 урона <i>колющего</i>. Мастерства оружия у монаха нет.",
+              "Кинжалы — лёгкое, фехтовальное, метательное оружие. Метание — 4/12 клет. Боевые искусства позволяют наносить 1d6 + 3 урона <i>колющего</i>.",
               "Первое число дальности — обычная дистанция, второе — предельная. За пределами обычной дистанции дальнобойная атака совершается с помехой; за пределами максимальной невозможна. Видящий вас дееспособный враг в пределах 1 клет. также создаёт помеху дальнобойным атакам.",
               "Лёгкое оружие позволяет после атаки им действием Атака атаковать другим лёгким оружием бонусным действием. К этой дополнительной атаке положительный модификатор Ловкости не добавляется: урон 1d6. Бонусный безоружный удар от Боевых искусств наносит полный урон и не требует предварительной атаки. За ход доступно только одно бонусное действие."
             ]
